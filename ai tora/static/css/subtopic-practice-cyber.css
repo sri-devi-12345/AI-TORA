@@ -1,0 +1,246 @@
+/* =========================================
+   AI TORA — CYBER SUBTOPIC PRACTICE
+   ========================================= */
+
+body.quiz-page {
+    margin: 0;
+    min-height: 100vh;
+    color: #e5e7eb;
+    background:
+        radial-gradient(ellipse at 15% 10%, rgba(0, 210, 255, 0.07), transparent 35%),
+        radial-gradient(ellipse at 85% 85%, rgba(130, 70, 255, 0.08), transparent 35%),
+        #090d16;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* Main page */
+.subtopic-practice-container {
+    width: min(920px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 45px 0 70px;
+}
+
+/* Header */
+.subtopic-practice-header {
+    margin-bottom: 32px;
+    padding: 26px;
+    background: #111927;
+    border: 1px solid #263449;
+    border-left: 3px solid #00c8e8;
+    border-radius: 14px;
+}
+
+.subtopic-practice-header a {
+    color: #55dff5;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.subtopic-practice-header h1 {
+    color: #f1f5f9;
+    font-size: clamp(24px, 4vw, 34px);
+    margin: 22px 0 10px;
+}
+
+.subtopic-practice-header p {
+    color: #a8b4c5;
+    line-height: 1.6;
+}
+
+/* Question cards — no white backgrounds */
+.subtopic-question {
+    position: relative;
+    margin-bottom: 20px;
+    padding: 25px;
+    background: #111927 !important;
+    border: 1px solid #263449;
+    border-radius: 14px;
+    transition: border-color 0.2s ease;
+}
+
+.subtopic-question:hover {
+    border-color: #28758a;
+}
+
+.subtopic-question h3 {
+    color: #edf4fc !important;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.7;
+    margin: 0 0 20px;
+}
+
+/* Options — always visible */
+.subtopic-option {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 48px;
+    margin: 10px 0;
+    padding: 12px 15px;
+    color: #d4deeb !important;
+    background: #172334 !important;
+    border: 1px solid #304158;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.subtopic-option span {
+    color: inherit !important;
+    line-height: 1.5;
+}
+
+.subtopic-option input {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    accent-color: #ff941f;
+    cursor: pointer;
+}
+
+/* Subtle hover */
+.subtopic-option:hover {
+    background: #1c2b3e !important;
+    border-color: #4a91a5;
+}
+
+/* Orange neon selected option */
+.subtopic-option:has(input:checked) {
+    color: #fff2df !important;
+    background: rgba(255, 139, 31, 0.12) !important;
+    border: 1px solid #ff941f;
+    box-shadow:
+        0 0 5px rgba(255, 148, 31, 0.35),
+        inset 0 0 12px rgba(255, 148, 31, 0.06);
+}
+
+/* Hint */
+.subtopic-question details {
+    margin-top: 17px;
+    padding: 12px 14px;
+    background: #0d1521;
+    border: 1px solid #263449;
+    border-radius: 8px;
+}
+
+.subtopic-question summary {
+    color: #61d9ed;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.subtopic-question details p {
+    color: #aab8c9;
+    line-height: 1.6;
+}
+
+/* Submit button */
+.subtopic-submit {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 12px;
+    color: #07111a;
+    background: #35c9df;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.subtopic-submit:hover {
+    background: #63def0;
+    transform: translateY(-2px);
+}
+
+.subtopic-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+/* Empty state */
+.subtopic-practice-container > p {
+    padding: 25px;
+    color: #b8c5d5;
+    background: #111927;
+    border: 1px solid #263449;
+    border-radius: 12px;
+}
+
+/* =========================================
+   CENTRE MODAL — REPLACES BROWSER ALERTS
+   ========================================= */
+
+.practice-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(2, 6, 14, 0.78);
+    backdrop-filter: blur(5px);
+}
+
+.practice-modal {
+    width: min(420px, 100%);
+    padding: 30px 25px;
+    text-align: center;
+    background: #111927;
+    border: 1px solid #36516a;
+    border-top: 3px solid #35c9df;
+    border-radius: 15px;
+}
+
+.practice-modal.success {
+    border-top-color: #ff941f;
+}
+
+.practice-modal h2 {
+    margin: 0 0 12px;
+    color: #f1f5f9;
+    font-size: 22px;
+}
+
+.practice-modal p {
+    margin: 0 0 22px;
+    color: #b5c2d2;
+    line-height: 1.6;
+}
+
+.practice-modal button {
+    width: 100%;
+    min-height: 44px;
+    color: #07111a;
+    background: #35c9df;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.practice-modal.success button {
+    color: #1a1005;
+    background: #ff941f;
+}
+
+@media (max-width: 600px) {
+    .subtopic-practice-container {
+        width: calc(100% - 22px);
+        padding-top: 20px;
+    }
+
+    .subtopic-practice-header,
+    .subtopic-question {
+        padding: 18px;
+    }
+
+    .subtopic-question h3 {
+        font-size: 16px;
+    }
+}

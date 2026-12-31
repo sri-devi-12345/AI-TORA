@@ -1,0 +1,468 @@
+
+/* =========================================================
+   AI TORA — SHARED NAVBAR
+   Consistent navigation across all pages
+   ========================================================= */
+
+:root {
+    --tora-nav-accent: #ff8a24;
+    --tora-nav-text: #f5f5f7;
+    --tora-nav-muted: #a7adbb;
+    --tora-nav-background: #090b12;
+    --tora-nav-border: rgba(255, 255, 255, 0.08);
+
+    --tora-nav-font-size: 13px;
+    --tora-nav-font-weight: 500;
+    --tora-nav-gap: 24px;
+
+    --tora-header-height: 76px;
+    --tora-header-padding: 28px;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.tora-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: var(--tora-nav-background);
+    border-bottom: 1px solid var(--tora-nav-border);
+}
+
+.tora-header,
+.tora-header * {
+    box-sizing: border-box;
+}
+
+.tora-header-container {
+    width: 100%;
+    max-width: 1244px;
+    min-height: var(--tora-header-height);
+    margin: 0 auto;
+    padding: 0 var(--tora-header-padding);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+/* =========================================================
+   LOGO
+   ========================================================= */
+
+.tora-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex: 0 0 auto;
+
+    text-decoration: none;
+    line-height: 0;
+}
+
+.tora-brand-logo {
+    display: block;
+    width: auto;
+    max-width: 180px;
+    height: 56px;
+    object-fit: contain;
+}
+
+/* =========================================================
+   DESKTOP NAVIGATION
+   ========================================================= */
+
+.tora-primary-nav {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: var(--tora-nav-gap);
+
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+    background: transparent;
+}
+
+/* =========================================================
+   NAVIGATION LINKS
+   ========================================================= */
+
+.tora-nav-link {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+
+    min-height: 44px;
+    padding: 0;
+    margin: 0;
+
+    color: var(--tora-nav-muted);
+    font-family: inherit;
+    font-size: var(--tora-nav-font-size);
+    font-weight: var(--tora-nav-font-weight);
+    line-height: 1.5;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+/* Orange underline */
+
+.tora-nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 5px;
+
+    width: 100%;
+    height: 2px;
+
+    background: var(--tora-nav-accent);
+
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.22s ease;
+}
+
+/* Hover and keyboard focus */
+
+.tora-nav-link:hover,
+.tora-nav-link:focus-visible {
+    color: var(--tora-nav-accent);
+    background: transparent;
+    box-shadow: none;
+}
+
+.tora-nav-link:hover::after,
+.tora-nav-link:focus-visible::after {
+    transform: scaleX(1);
+}
+
+/* Active page */
+
+.tora-nav-link.is-active,
+.tora-nav-link[aria-current="page"] {
+    color: var(--tora-nav-accent);
+}
+
+.tora-nav-link.is-active::after,
+.tora-nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+}
+
+/* =========================================================
+   ACCOUNT ACTIONS
+   ========================================================= */
+
+.tora-header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--tora-nav-gap);
+    flex-shrink: 0;
+    margin-left: auto;
+}
+/* Sign In */
+
+.tora-sign-in {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    padding: 0;
+
+    color: var(--tora-nav-text);
+    font-family: inherit;
+    font-size: var(--tora-nav-font-size);
+    font-weight: var(--tora-nav-font-weight);
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+
+    transition: color 0.2s ease;
+}
+
+.tora-sign-in:hover,
+.tora-sign-in:focus-visible {
+    color: var(--tora-nav-accent);
+    background: transparent;
+}
+
+/* Get Started — preserve the existing button design */
+
+.tora-get-started {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+
+    min-height: 40px;
+    padding: 10px 18px;
+
+    color: #111318;
+    font-family: inherit;
+    font-size: var(--tora-nav-font-size);
+    font-weight: 600;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    background: var(--tora-nav-accent);
+    border: 1px solid var(--tora-nav-accent);
+    border-radius: 8px;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.tora-get-started:hover,
+.tora-get-started:focus-visible {
+    color: var(--tora-nav-accent);
+    background: transparent;
+    border-color: var(--tora-nav-accent);
+}
+
+/* =========================================================
+   MOBILE MENU BUTTON
+   ========================================================= */
+
+.tora-menu-toggle {
+    display: none;
+
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+
+    color: var(--tora-nav-text);
+    background: transparent;
+    border: 1px solid var(--tora-nav-border);
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.tora-menu-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+
+    background: currentColor;
+    border-radius: 2px;
+
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.tora-menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(4px) rotate(45deg);
+}
+
+.tora-menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+    :root {
+        --tora-nav-gap: 15px;
+        --tora-header-padding: 20px;
+    }
+
+    .tora-header-container {
+        gap: 16px;
+    }
+
+    .tora-header-actions {
+        gap: 12px;
+    }
+
+    .tora-nav-link,
+    .tora-sign-in {
+        font-size: 12px;
+    }
+
+    .tora-brand-logo {
+        max-width: 135px;
+        height: 42px;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 760px) {
+    :root {
+        --tora-header-height: 68px;
+        --tora-header-padding: 16px;
+    }
+
+    .tora-header-container {
+        position: relative;
+        min-height: var(--tora-header-height);
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .tora-brand-logo {
+        max-width: 125px;
+        height: 38px;
+    }
+
+    .tora-menu-toggle {
+        display: inline-flex;
+        margin-left: auto;
+        order: 2;
+    }
+
+    .tora-header-actions {
+        order: 3;
+        gap: 10px;
+    }
+
+    .tora-primary-nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 1001;
+
+        display: none;
+        flex: 0 0 100%;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 0;
+
+        max-height: calc(100vh - 80px);
+        overflow-y: auto;
+
+        margin: 0;
+        padding: 8px 16px;
+
+        background: var(--tora-nav-background);
+        border: 1px solid var(--tora-nav-border);
+        border-top: 0;
+    }
+
+    .tora-primary-nav.is-open {
+        display: flex;
+    }
+
+    .tora-primary-nav .tora-nav-link {
+        justify-content: flex-start;
+        width: 100%;
+        min-height: 46px;
+        padding: 0;
+    }
+
+    .tora-primary-nav .tora-nav-link::after {
+        left: 0;
+        bottom: 5px;
+        width: 44px;
+        transform-origin: left;
+    }
+
+    .tora-header-actions .tora-nav-link,
+    .tora-sign-in {
+        min-height: 40px;
+        font-size: 12px;
+    }
+
+    .tora-get-started {
+        min-height: 38px;
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 380px) {
+    :root {
+        --tora-header-padding: 10px;
+    }
+
+    .tora-header-container {
+        gap: 8px;
+    }
+
+    .tora-brand-logo {
+        max-width: 105px;
+        height: 34px;
+    }
+
+    .tora-header-actions {
+        gap: 8px;
+    }
+
+    .tora-get-started {
+        padding: 8px 10px;
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+.tora-header a:focus-visible,
+.tora-header button:focus-visible {
+    outline: 2px solid var(--tora-nav-accent);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tora-header *,
+    .tora-header *::before,
+    .tora-header *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/* Active page: orange underline */
+.tora-primary-nav .tora-nav-link.active {
+    color: #ff8a24;
+}
+
+.tora-primary-nav .tora-nav-link.active::after {
+    width: 100%;
+}

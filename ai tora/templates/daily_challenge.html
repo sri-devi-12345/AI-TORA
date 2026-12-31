@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b12">
+  <title>Daily Coding Challenge | AI Tora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ai-tora-home.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}">
+</head>
+<body class="tora-home">
+  <header class="tora-header">
+    <div class="tora-header-container">
+      <a class="tora-brand" href="{{ url_for('home') }}" aria-label="AI Tora Home">
+        <img src="{{ url_for('static', filename='images/ai-tora-logo.png') }}" alt="AI Tora" class="tora-brand-logo">
+      </a>
+      <button class="tora-menu-toggle" type="button" aria-expanded="false" aria-controls="tora-primary-nav" aria-label="Open navigation menu"><span></span><span></span></button>
+      <nav class="tora-primary-nav" id="tora-primary-nav" aria-label="Main navigation">
+        <a class="tora-nav-link" href="{{ url_for('home') }}">Home</a>
+        <a class="tora-nav-link" href="{{ url_for('ai_assistant') }}">🤖 AI Tutor</a>
+        <a class="tora-nav-link" href="{{ url_for('learn') }}">Learn</a>
+        <a class="tora-nav-link" href="{{ url_for('quizzes') }}">Quizzes</a>
+        <a class="tora-nav-link" href="{{ url_for('leaderboard') }}">Leaderboard</a>
+        <a class="tora-nav-link" href="{{ url_for('profile') }}">Profile</a>
+      </nav>
+      <div class="tora-header-actions"></div>
+    </div>
+  </header>
+
+  <main class="daily-challenge-page">
+    <a class="challenge-secondary-button" href="{{ url_for('home') }}">← Back to dashboard</a>
+    <section class="challenge-hero">
+      <span class="challenge-eyebrow">AI TORA · DAILY CODING ARENA</span>
+      <h1>Your skills. <span class="accent-text">Your challenge.</span></h1>
+      <p>One practical coding mission, selected from the lessons you have opened. Think, build, and show Tora how you solve problems.</p>
+      <div class="challenge-meta-row">
+        <span>⚡ Reward: 10 XP</span>
+        <span>◷ 15–30 minutes</span>
+        <span>✦ Personalised to your learning</span>
+      </div>
+    </section>
+
+    {% if challenge_error %}
+      <section class="challenge-result-panel is-error"><h3>Challenge unavailable</h3><p>{{ challenge_error }}</p><p>Please refresh this page in a moment.</p></section>
+    {% elif not challenge %}
+      <section class="challenge-task-card" style="margin-top:1.2rem">
+        <span class="challenge-eyebrow">YOUR FIRST MISSION</span>
+        <h2>Open a lesson to unlock your challenge</h2>
+        <p>Tora creates challenges only from lessons you have actually opened. Visit a programming lesson first, then come back here.</p>
+        <p><strong>Lessons opened so far:</strong> {{ studied_count }}</p>
+        <a class="challenge-submit-button" href="{{ url_for('learn') }}">Explore lessons ↗</a>
+      </section>
+    {% else %}
+      {% set task = challenge.data %}
+      <div class="challenge-layout">
+        <section class="challenge-task-card">
+          <span class="challenge-eyebrow">MISSION OF THE DAY</span>
+          <h2>{{ task.title }}</h2>
+          <div class="challenge-meta-row">
+            <span class="challenge-language-badge">{{ task.language }}</span>
+            <span class="challenge-difficulty">{{ task.difficulty }}</span>
+            <span>{{ task.topic }}</span>
+          </div>
+          <p>{{ task.description }}</p>
+          <h3>What your solution should do</h3>
+          <ul>{% for requirement in task.requirements %}<li>{{ requirement }}</li>{% endfor %}</ul>
+          <button type="button" class="challenge-hint-button" id="showChallengeHint">Need a hint?</button>
+          <div class="challenge-hint-panel" id="challengeHint" hidden><h3>Small hint</h3><p>{{ task.hint }}</p></div>
+          <p class="challenge-review-note">Based on your opened lessons: {{ studied_topics|join(', ') }}.</p>
+        </section>
+
+        <section class="challenge-workspace">
+          <span class="challenge-eyebrow">YOUR WORKSPACE</span>
+          <h2>Write your solution</h2>
+          <p>Use {{ task.language }}. Tora will review your code against the requirements and give feedback.</p>
+          <textarea id="challengeCode" spellcheck="false" aria-label="Your code solution" placeholder="Write your complete solution here..." autocomplete="off" autocapitalize="off"></textarea>
+          <div class="challenge-button-row">
+            <button type="button" class="challenge-submit-button" id="submitChallenge" data-challenge-id="{{ challenge.challenge_id }}">Submit solution ↗</button>
+            <button type="button" class="challenge-secondary-button" id="resetChallenge">Reset code</button>
+          </div>
+          <p class="challenge-review-note">Important: this version uses AI static code review. Your code is not executed on the server.</p>
+        </section>
+      </div>
+      <section class="challenge-result-panel" id="challengeResult" aria-live="polite" hidden></section>
+      {% if challenge.passed %}<section class="challenge-result-panel is-success"><h3>✓ Today's challenge completed</h3><p>You have already earned the 10 XP reward for this challenge.</p></section>{% endif %}
+    {% endif %}
+  </main>
+
+  <dialog class="revision-dialog challenge-congrats-dialog" id="challengeCongratsDialog">
+    <div class="challenge-congrats-content">
+      <span class="challenge-congrats-icon">🏆</span>
+      <span class="personal-panel-kicker">MISSION ACCOMPLISHED</span>
+      <h2>Brilliant work, coder!</h2>
+      <p id="challengeCongratsMessage">You completed every instruction in today's challenge.</p>
+      <strong class="challenge-congrats-xp">⚡ +10 XP</strong>
+      <button type="button" class="revision-submit" id="closeChallengeCongrats">Keep learning</button>
+    </div>
+  </dialog>
+
+  <footer class="site-footer section-shell">
+    <a class="brand brand--footer" href="{{ url_for('home') }}"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-name">AI<span>TORA</span><small>LEARNING SYSTEM</small></span></a>
+    <p>Built for curious minds. Powered by progress.</p>
+    <span class="footer-meta">© <span id="current-year"></span> AI Tora / KEEP EVOLVING<span class="orange-dot">.</span></span>
+  </footer>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.tora-menu-toggle');
+    const nav = document.querySelector('.tora-primary-nav');
+    toggle?.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      nav?.classList.toggle('is-open', !open);
+    });
+    const hintButton = document.getElementById('showChallengeHint');
+    const hint = document.getElementById('challengeHint');
+    hintButton?.addEventListener('click', () => {
+      hint.hidden = !hint.hidden;
+      hintButton.textContent = hint.hidden ? 'Need a hint?' : 'Hide hint';
+    });
+    const code = document.getElementById('challengeCode');
+    document.getElementById('resetChallenge')?.addEventListener('click', () => { if (code) code.value = ''; });
+    const submit = document.getElementById('submitChallenge');
+    const result = document.getElementById('challengeResult');
+    submit?.addEventListener('click', async () => {
+      if (!code.value.trim()) { result.hidden = false; result.className = 'challenge-result-panel is-error'; result.textContent = 'Write your solution first.'; return; }
+      submit.disabled = true;
+      submit.textContent = 'Tora is reviewing…';
+      result.hidden = false;
+      result.className = 'challenge-result-panel';
+      result.textContent = 'Checking your code against the challenge requirements…';
+      try {
+        const response = await fetch('{{ url_for("submit_daily_challenge") }}', {
+          method: 'POST', headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({challenge_id: submit.dataset.challengeId, code: code.value})
+        });
+        const data = await response.json();
+        if (!response.ok || !data.success) throw new Error(data.message || 'Could not review your code.');
+        result.className = 'challenge-result-panel ' + (data.passed ? 'is-success' : 'is-error');
+        result.innerHTML = `<h3>${data.passed ? '✓ Challenge completed!' : 'Keep improving!'}</h3><p>${escapeHtml(data.feedback || data.message)}</p>${(data.requirement_checks || []).length ? '<h4>Instruction-by-instruction review</h4><ul>' + data.requirement_checks.map(x => '<li>'+(x.met ? '✓ ' : '✕ ')+escapeHtml(x.instruction)+': '+escapeHtml(x.evidence)+'</li>').join('') + '</ul>' : ''}${(data.criteria_checks || []).length ? '<h4>Quality checks</h4><ul>' + data.criteria_checks.map(x => '<li>'+(x.met ? '✓ ' : '✕ ')+escapeHtml(x.criterion)+': '+escapeHtml(x.evidence)+'</li>').join('') + '</ul>' : ''}${(data.strengths || []).length ? '<h4>What you did well</h4><ul>' + data.strengths.map(x => '<li>'+escapeHtml(x)+'</li>').join('') + '</ul>' : ''}${(data.improvements || []).length ? '<h4>What to improve</h4><ul>' + data.improvements.map(x => '<li>'+escapeHtml(x)+'</li>').join('') + '</ul>' : ''}${data.passed ? `<div class="challenge-xp-reward">⚡ +${data.xp_awarded} XP · Total ${data.xp_total} XP</div>` : ''}`;
+        if (data.passed) {
+          submit.disabled = true; submit.textContent = 'Completed ✓';
+          const congrats = document.getElementById('challengeCongratsDialog');
+          const congratsMessage = document.getElementById('challengeCongratsMessage');
+          if (congratsMessage) congratsMessage.textContent = 'You checked off every instruction and quality requirement. You earned 10 XP. Keep that momentum going!';
+          congrats?.showModal();
+        }
+      } catch (error) {
+        result.className = 'challenge-result-panel is-error';
+        result.textContent = error.message;
+        submit.disabled = false;
+      }
+      if (!submit.disabled) submit.textContent = 'Submit solution ↗';
+    });
+    function escapeHtml(value) { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c])); }
+    // After a successful challenge, take the learner back to the dashboard.
+    // The homepage reads the committed XP ledger from SQLite when it loads,
+    // so its XP card immediately displays the newly earned points.
+    const congratsDialog = document.getElementById('challengeCongratsDialog');
+    document.getElementById('closeChallengeCongrats')?.addEventListener('click', () => {
+      if (congratsDialog) congratsDialog.close();
+      window.location.assign('{{ url_for("home") }}');
+    });
+    const year = document.getElementById('current-year'); if (year) year.textContent = new Date().getFullYear();
+  });
+  </script>
+</body>
+</html>

@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Leaderboard | AI Tora</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/leaderboard.css') }}"
+    >
+   <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/navbar.css') }}"
+    >
+</head>
+
+<body class="cyber-leaderboard">
+
+    <!-- =========================================
+         NAVBAR
+         Paste your existing AI Tora navbar here.
+    ========================================== -->
+<header class="tora-header">
+    <div class="tora-header-container">
+
+        <!-- Logo -->
+        <a class="tora-brand"
+           href="{{ url_for('home') }}"
+           aria-label="AI Tora Home">
+            <img
+                src="{{ url_for('static', filename='images/ai-tora-logo.png') }}"
+                alt="AI Tora"
+                class="tora-brand-logo">
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+            class="tora-menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="tora-primary-nav"
+            aria-label="Open navigation menu">
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Main Navigation -->
+        <nav class="tora-primary-nav"
+             id="tora-primary-nav"
+             aria-label="Main navigation">
+
+            
+            <a class="tora-nav-link"
+               href="{{ url_for('home') }}">Home</a>
+
+
+            <a class="tora-nav-link"
+               href="{{ url_for('ai_assistant') }}">🤖 AI Tutor</a>
+
+            <a class="tora-nav-link"
+               href="{{ url_for('learn') }}">Learn</a>
+
+            
+            <a class="tora-nav-link"
+               href="{{ url_for('quizzes') }}">Quizzes</a>
+
+            
+            {% if session.get('account_id') %}
+            <a class="tora-nav-link {% if request.endpoint == 'leaderboard' %}active{% endif %}" href="{{ url_for('leaderboard') }}">Leaderboard</a>
+                
+            <a class="tora-nav-link" href="{{ url_for('profile') }}">Profile</a>
+            {% endif %}
+
+        </nav>
+
+        <!-- Right Corner: Guest Buttons Only -->
+        <div class="tora-header-actions">
+
+            {% if not session.get('account_id') %}
+                <a class="tora-sign-in"
+                   href="{{ url_for('login') }}">Sign In</a>
+
+                <a class="tora-get-started"
+                   href="{{ url_for('signup') }}">Get Started</a>
+            {% endif %}
+
+        </div>
+
+    </div>
+</header>
+
+
+    <!-- =========================================
+         CYBER BACKGROUND
+    ========================================== -->
+
+    <div class="cyber-background">
+        <div class="cyber-grid"></div>
+        <div class="cyber-glow blue-glow"></div>
+        <div class="cyber-glow orange-glow"></div>
+    </div>
+
+
+    <main class="leaderboard-page">
+
+        <!-- =====================================
+             HERO SECTION
+        ====================================== -->
+
+        <section class="lb-hero">
+
+            <div class="hero-left">
+
+                <div class="system-label">
+                    <span class="live-indicator"></span>
+                    AI TORA // RANKING SYSTEM ONLINE
+                </div>
+
+                <span class="hero-eyebrow">
+                    THE COMPETITIVE LEARNING NETWORK
+                </span>
+
+                <h1>
+                    KNOWLEDGE
+                    <span>IS POWER.</span>
+                    <br>
+                    <strong>PROVE IT.</strong>
+                </h1>
+
+                <p>
+                    Every quiz is a challenge. Every score is progress.
+                    Compete with fellow learners and climb the AI Tora rankings.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="{{ url_for('quizzes') }}" class="cyber-btn primary">
+                        ENTER THE CHALLENGE
+                        <span>↗</span>
+                    </a>
+
+                    <a href="{{ url_for('progress') }}" class="cyber-btn secondary">
+                        MY PERFORMANCE
+                    </a>
+
+                </div>
+
+                <div class="hero-stats">
+
+                    <div>
+                        <strong>{{ leaderboard|length if leaderboard else 0 }}</strong>
+                        <span>ACTIVE RANKINGS</span>
+                    </div>
+
+                    <div class="stat-divider"></div>
+
+                    <div>
+                        <strong>∞</strong>
+                        <span>ROOM TO GROW</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- HERO VISUAL -->
+
+            <div class="hero-right">
+
+                <div class="scanner-ring ring-one"></div>
+                <div class="scanner-ring ring-two"></div>
+                <div class="scanner-ring ring-three"></div>
+
+                <div class="hero-core">
+
+                    <div class="core-top">
+                        <span>AI TORA</span>
+                        <span class="core-online">● ONLINE</span>
+                    </div>
+
+                    <div class="core-trophy">🏆</div>
+
+                    <span class="core-title">RANKING CORE</span>
+
+                    <div class="core-bars">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <span class="core-bottom">
+                        KNOWLEDGE // COMPETITION // GROWTH
+                    </span>
+
+                </div>
+
+                <div class="floating-data data-one">
+                    <span>01</span>
+                    <small>TOP RANK</small>
+                </div>
+
+                <div class="floating-data data-two">
+                    <span>XP+</span>
+                    <small>GAIN POINTS</small>
+                </div>
+
+                <div class="floating-data data-three">
+                    <span>↗</span>
+                    <small>LEVEL UP</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        {% if leaderboard %}
+
+        <!-- =====================================
+             CHAMPION SPOTLIGHT
+        ====================================== -->
+
+        <section class="lb-section champion-section">
+
+            <div class="section-heading">
+
+                <span class="section-tag orange-tag">
+                    ★ ELITE LEARNER
+                </span>
+
+                <h2>
+                    THE <span>CHAMPION</span>
+                </h2>
+
+                <p>
+                    The learner currently dominating the ranking system.
+                </p>
+
+            </div>
+
+
+            <article class="champion-card">
+
+                <div class="champion-scan"></div>
+
+                <div class="champion-side-label">
+                    AI TORA // RANK 001
+                </div>
+
+                <div class="champion-crown">♛</div>
+
+                <div class="champion-avatar">
+                    {{ leaderboard[0].player_name[0]|upper }}
+                </div>
+
+                <div class="champion-info">
+
+                    <span class="champion-badge">
+                        #01 // TOP PERFORMER
+                    </span>
+
+                    <h3>
+                        {{ leaderboard[0].player_name }}
+                    </h3>
+
+                    <p>
+                        {{ leaderboard[0].category }}
+                    </p>
+
+                    <div class="champion-points">
+
+                        <strong>
+                            {{ leaderboard[0].score }}
+                        </strong>
+
+                        <span>POINTS</span>
+
+                    </div>
+
+                    <div class="champion-message">
+                        YOU'RE NOT JUST LEARNING. YOU'RE LEADING.
+                    </div>
+
+                </div>
+
+                <div class="champion-decoration">
+                    <span>★</span>
+                    <span>✦</span>
+                    <span>★</span>
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- =====================================
+             PODIUM
+        ====================================== -->
+
+        {% if leaderboard|length >= 3 %}
+
+        <section class="lb-section podium-section">
+
+            <div class="section-heading">
+
+                <span class="section-tag blue-tag">
+                    TOP THREE // ELITE ZONE
+                </span>
+
+                <h2>
+                    THE <span>PODIUM</span>
+                </h2>
+
+                <p>
+                    Three positions. One competitive arena.
+                </p>
+
+            </div>
+
+
+            <div class="podium-grid">
+
+                <!-- SECOND PLACE -->
+
+                <article class="podium-card second-place">
+
+                    <div class="podium-rank-label">02</div>
+
+                    <div class="podium-medal">🥈</div>
+
+                    <div class="podium-avatar">
+                        {{ leaderboard[1].player_name[0]|upper }}
+                    </div>
+
+                    <h3>{{ leaderboard[1].player_name }}</h3>
+
+                    <span class="podium-category">
+                        {{ leaderboard[1].category }}
+                    </span>
+
+                    <div class="podium-points">
+                        {{ leaderboard[1].score }}
+                        <small>PTS</small>
+                    </div>
+
+                    <div class="podium-platform">
+                        SECOND PLACE
+                    </div>
+
+                </article>
+
+
+                <!-- FIRST PLACE -->
+
+                <article class="podium-card first-place">
+
+                    <div class="podium-rank-label">01</div>
+
+                    <div class="podium-medal">🏆</div>
+
+                    <div class="podium-avatar">
+                        {{ leaderboard[0].player_name[0]|upper }}
+                    </div>
+
+                    <h3>{{ leaderboard[0].player_name }}</h3>
+
+                    <span class="podium-category">
+                        {{ leaderboard[0].category }}
+                    </span>
+
+                    <div class="podium-points">
+                        {{ leaderboard[0].score }}
+                        <small>PTS</small>
+                    </div>
+
+                    <div class="podium-platform">
+                        CHAMPION
+                    </div>
+
+                </article>
+
+
+                <!-- THIRD PLACE -->
+
+                <article class="podium-card third-place">
+
+                    <div class="podium-rank-label">03</div>
+
+                    <div class="podium-medal">🥉</div>
+
+                    <div class="podium-avatar">
+                        {{ leaderboard[2].player_name[0]|upper }}
+                    </div>
+
+                    <h3>{{ leaderboard[2].player_name }}</h3>
+
+                    <span class="podium-category">
+                        {{ leaderboard[2].category }}
+                    </span>
+
+                    <div class="podium-points">
+                        {{ leaderboard[2].score }}
+                        <small>PTS</small>
+                    </div>
+
+                    <div class="podium-platform">
+                        THIRD PLACE
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- =====================================
+             FULL RANKINGS
+        ====================================== -->
+
+        <section class="lb-section rankings-section">
+
+            <div class="section-heading">
+
+                <span class="section-tag orange-tag">
+                    LIVE PERFORMANCE DATABASE
+                </span>
+
+                <h2>
+                    ALL <span>RANKINGS</span>
+                </h2>
+
+                <p>
+                    Search the leaderboard and explore the competition.
+                </p>
+
+            </div>
+
+
+            <!-- FILTER CONTROLS -->
+
+            <div class="ranking-controls">
+
+                <div class="search-box">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="leaderSearch"
+                        placeholder="Search learner..."
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <select id="categoryFilter">
+                    <option value="all">ALL CATEGORIES</option>
+                </select>
+
+
+                <select id="sortRanking">
+
+                    <option value="rank">DEFAULT RANK</option>
+                    <option value="score-high">HIGHEST SCORE</option>
+                    <option value="score-low">LOWEST SCORE</option>
+                    <option value="name">NAME A-Z</option>
+
+                </select>
+
+
+                <button
+                    type="button"
+                    class="reset-filter"
+                    id="resetRanking"
+                >
+                    RESET ↻
+                </button>
+
+            </div>
+
+
+            <!-- RESULT COUNT -->
+
+            <div class="ranking-result-bar">
+
+                <span>
+                    DATABASE RESULTS:
+                    <strong id="resultCount">
+                        {{ leaderboard|length }}
+                    </strong>
+                </span>
+
+                <span class="database-status">
+                    ● DATABASE CONNECTED
+                </span>
+
+            </div>
+
+
+            <!-- RANKING TABLE -->
+
+            <div class="ranking-table-wrapper">
+
+                <table class="ranking-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>RANK</th>
+                            <th>LEARNER</th>
+                            <th>CATEGORY</th>
+                            <th>SCORE</th>
+                            <th>PERFORMANCE</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="rankingBody">
+
+                        {% for player in leaderboard %}
+
+                        <tr
+                            class="ranking-row"
+                            data-name="{{ player.player_name|lower }}"
+                            data-category="{{ player.category|lower }}"
+                            data-score="{{ player.score }}"
+                            data-rank="{{ loop.index }}"
+                        >
+
+                            <td>
+
+                                {% if loop.index == 1 %}
+
+                                    <span class="rank-chip rank-gold">
+                                        #01
+                                    </span>
+
+                                {% elif loop.index == 2 %}
+
+                                    <span class="rank-chip rank-silver">
+                                        #02
+                                    </span>
+
+                                {% elif loop.index == 3 %}
+
+                                    <span class="rank-chip rank-bronze">
+                                        #03
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="rank-chip">
+                                        #{{ "%02d"|format(loop.index) }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td>
+
+                                <div class="ranking-player">
+
+                                    <div class="ranking-avatar">
+                                        {{ player.player_name[0]|upper }}
+                                    </div>
+
+                                    <strong>
+                                        {{ player.player_name }}
+                                    </strong>
+
+                                </div>
+
+                            </td>
+
+
+                            <td>
+                                <span class="category-chip">
+                                    {{ player.category }}
+                                </span>
+                            </td>
+
+
+                            <td>
+
+                                <strong class="ranking-score">
+                                    {{ player.score }}
+                                </strong>
+
+                                <small>PTS</small>
+
+                            </td>
+
+
+                            <td>
+
+                                <div class="performance-track">
+
+                                    <div
+                                        class="performance-fill"
+                                        data-score="{{ player.score }}"
+                                    ></div>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+
+                        <tr id="noRankingResults" hidden>
+                            <td colspan="5" class="no-results">
+                                NO MATCH FOUND // TRY ANOTHER SEARCH
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             MOTIVATION / ACTION AREA
+        ====================================== -->
+
+        <section class="lb-section next-move-section">
+
+            <div class="next-move-card">
+
+                <div class="next-move-content">
+
+                    <span class="section-tag orange-tag">
+                        YOUR NEXT MISSION
+                    </span>
+
+                    <h2>
+                        THE NEXT RANK
+                        <span>IS YOURS.</span>
+                    </h2>
+
+                    <p>
+                        Don't stop at watching others succeed.
+                        Learn a new topic, challenge yourself,
+                        and make your move.
+                    </p>
+
+                    <div class="next-move-actions">
+
+                        <a
+                            href="{{ url_for('learn') }}"
+                            class="cyber-btn secondary"
+                        >
+                            EXPLORE COURSES
+                        </a>
+
+                        <a
+                            href="{{ url_for('quizzes') }}"
+                            class="cyber-btn primary"
+                        >
+                            START CHALLENGE ↗
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="next-move-visual">
+
+                    <div class="level-circle">
+                        <span>UP</span>
+                        <strong>↑</strong>
+                    </div>
+
+                    <div class="level-caption">
+                        KEEP EVOLVING
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        {% else %}
+
+
+        <!-- =====================================
+             EMPTY LEADERBOARD
+        ====================================== -->
+
+        <section class="empty-leaderboard">
+
+            <div class="empty-orbit">
+                <span>🏆</span>
+            </div>
+
+            <span class="section-tag orange-tag">
+                RANKING SYSTEM // WAITING
+            </span>
+
+            <h2>
+                THE ARENA IS
+                <span>WAITING FOR YOU.</span>
+            </h2>
+
+            <p>
+                No rankings have been recorded yet.
+                Complete your first quiz to enter the competition.
+            </p>
+
+            <a
+                href="{{ url_for('quizzes') }}"
+                class="cyber-btn primary"
+            >
+                CLAIM YOUR FIRST RANK ↗
+            </a>
+
+        </section>
+
+        {% endif %}
+
+    </main>
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="cyber-footer">
+
+        <div class="footer-inner">
+
+            <div class="footer-brand">
+
+                <strong>AI TORA<span>.</span></strong>
+
+                <p>
+                    Learn smarter. Build your future.
+                </p>
+
+            </div>
+
+            <div class="footer-status">
+                <span></span>
+                AI LEARNING NETWORK ONLINE
+            </div>
+
+            <div class="footer-copy">
+                © 2026 AI Tora. All rights reserved.
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================================
+         INTERACTIVE RANKING CONTROLS
+    ========================================== -->
+
+    <script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const searchInput = document.getElementById("leaderSearch");
+        const categoryFilter = document.getElementById("categoryFilter");
+        const sortSelect = document.getElementById("sortRanking");
+        const resetButton = document.getElementById("resetRanking");
+        const rankingBody = document.getElementById("rankingBody");
+        const resultCount = document.getElementById("resultCount");
+        const noResults = document.getElementById("noRankingResults");
+
+        if (!rankingBody) return;
+
+        const rows = Array.from(
+            rankingBody.querySelectorAll(".ranking-row")
+        );
+
+        // Build category filter from actual leaderboard data.
+
+        const categories = [
+            ...new Set(
+                rows.map(row => row.dataset.category).filter(Boolean)
+            )
+        ].sort();
+
+        categories.forEach(category => {
+
+            const option = document.createElement("option");
+
+            option.value = category;
+            option.textContent = category.toUpperCase();
+
+            categoryFilter.appendChild(option);
+
+        });
+
+
+        // Search, filter and sort.
+
+        function updateLeaderboard() {
+
+            const search = searchInput.value.trim().toLowerCase();
+            const selectedCategory = categoryFilter.value;
+            const sortMode = sortSelect.value;
+
+            let visibleRows = [];
+
+            rows.forEach(row => {
+
+                const name = row.dataset.name || "";
+                const category = row.dataset.category || "";
+
+                const matchesSearch = name.includes(search);
+                const matchesCategory =
+                    selectedCategory === "all" ||
+                    category === selectedCategory;
+
+                const visible = matchesSearch && matchesCategory;
+
+                row.hidden = !visible;
+
+                if (visible) {
+                    visibleRows.push(row);
+                }
+
+            });
+
+
+            // Sorting.
+
+            visibleRows.sort((a, b) => {
+
+                const scoreA = Number(a.dataset.score) || 0;
+                const scoreB = Number(b.dataset.score) || 0;
+
+                if (sortMode === "score-high") {
+                    return scoreB - scoreA;
+                }
+
+                if (sortMode === "score-low") {
+                    return scoreA - scoreB;
+                }
+
+                if (sortMode === "name") {
+                    return a.dataset.name.localeCompare(b.dataset.name);
+                }
+
+                return Number(a.dataset.rank) - Number(b.dataset.rank);
+
+            });
+
+
+            // Reorder only existing rows.
+
+            visibleRows.forEach(row => {
+                rankingBody.insertBefore(row, noResults);
+            });
+
+
+            // Update result count.
+
+            resultCount.textContent = visibleRows.length;
+
+            noResults.hidden = visibleRows.length !== 0;
+
+        }
+
+
+        searchInput.addEventListener("input", updateLeaderboard);
+
+        categoryFilter.addEventListener("change", updateLeaderboard);
+
+        sortSelect.addEventListener("change", updateLeaderboard);
+
+
+        resetButton.addEventListener("click", function () {
+
+            searchInput.value = "";
+            categoryFilter.value = "all";
+            sortSelect.value = "rank";
+
+            updateLeaderboard();
+
+        });
+
+
+        // Animate performance bars.
+
+        document.querySelectorAll(".performance-fill").forEach(bar => {
+
+            const score = Number(bar.dataset.score) || 0;
+
+            const width = Math.max(
+                0,
+                Math.min(100, score)
+            );
+
+            requestAnimationFrame(() => {
+                bar.style.width = width + "%";
+            });
+
+        });
+
+
+        // Reveal sections as the learner scrolls.
+
+        const animatedSections = document.querySelectorAll(
+            ".lb-section, .empty-leaderboard"
+        );
+
+        if ("IntersectionObserver" in window) {
+
+            const observer = new IntersectionObserver(entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("section-visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+                threshold: 0.12
+            });
+
+            animatedSections.forEach(section => {
+                section.classList.add("section-reveal");
+                observer.observe(section);
+            });
+
+        }
+
+    });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,196 @@
+/* ==========================================================
+   AI TORA — GLOBAL DESIGN SYSTEM
+   Lavender + Premium Dashboard
+   ========================================================== */
+
+:root {
+    /* Brand colours */
+    --tora-primary: #7655F7;
+    --tora-primary-dark: #5B3BD5;
+    --tora-primary-light: #EEE9FF;
+    --tora-lavender: #F6F3FF;
+    --tora-violet: #A58BFF;
+
+    /* Surfaces */
+    --tora-bg: #FAF9FF;
+    --tora-surface: #FFFFFF;
+    --tora-surface-soft: #F5F2FF;
+
+    /* Text */
+    --tora-text: #282341;
+    --tora-text-secondary: #716D89;
+    --tora-text-muted: #9B97B1;
+
+    /* Borders */
+    --tora-border: #EAE5FA;
+    --tora-border-strong: #DAD0FF;
+
+    /* Status colours */
+    --tora-success: #24B887;
+    --tora-warning: #FFB454;
+    --tora-danger: #EF6685;
+    --tora-info: #63A8F8;
+
+    /* Shadows */
+    --tora-shadow-sm:
+        0 4px 14px rgba(57, 38, 116, 0.05);
+
+    --tora-shadow-md:
+        0 10px 30px rgba(57, 38, 116, 0.08);
+
+    --tora-shadow-lg:
+        0 20px 50px rgba(57, 38, 116, 0.12);
+
+    --tora-shadow-purple:
+        0 10px 25px rgba(118, 85, 247, 0.22);
+
+    /* Rounded corners */
+    --tora-radius-sm: 10px;
+    --tora-radius-md: 16px;
+    --tora-radius-lg: 22px;
+    --tora-radius-xl: 30px;
+    --tora-radius-pill: 999px;
+
+    /* Spacing */
+    --tora-space-1: 4px;
+    --tora-space-2: 8px;
+    --tora-space-3: 12px;
+    --tora-space-4: 16px;
+    --tora-space-5: 20px;
+    --tora-space-6: 24px;
+    --tora-space-8: 32px;
+    --tora-space-10: 40px;
+    --tora-space-12: 48px;
+
+    /* Animation */
+    --tora-transition:
+        0.25s ease;
+
+    --tora-transition-slow:
+        0.4s ease;
+
+    /* Layout */
+    --tora-content-width: 1240px;
+    --tora-navbar-height: 76px;
+}
+
+/* Global box sizing */
+body {
+    --tora-page-background: var(--tora-bg);
+}
+
+/* Reusable AI Tora cards */
+.tora-card {
+    background: var(--tora-surface);
+    border: 1px solid var(--tora-border);
+    border-radius: var(--tora-radius-lg);
+    box-shadow: var(--tora-shadow-sm);
+
+    transition:
+        transform var(--tora-transition),
+        box-shadow var(--tora-transition),
+        border-color var(--tora-transition);
+}
+
+.tora-card:hover {
+    border-color: var(--tora-border-strong);
+    box-shadow: var(--tora-shadow-md);
+}
+
+/* Reusable primary button */
+.tora-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 13px 22px;
+
+    color: #FFFFFF;
+    background:
+        linear-gradient(
+            135deg,
+            var(--tora-primary),
+            var(--tora-primary-dark)
+        );
+
+    border: 0;
+    border-radius: var(--tora-radius-md);
+
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    box-shadow: var(--tora-shadow-purple);
+
+    transition:
+        transform var(--tora-transition),
+        box-shadow var(--tora-transition);
+}
+
+.tora-btn-primary:hover {
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: var(--tora-shadow-lg);
+}
+
+.tora-btn-primary:focus-visible {
+    outline: 3px solid var(--tora-violet);
+    outline-offset: 3px;
+}
+
+/* Reusable section heading */
+.tora-section-heading {
+    margin-bottom: var(--tora-space-8);
+}
+
+.tora-section-heading h2 {
+    margin: 0 0 var(--tora-space-3);
+
+    color: var(--tora-text);
+
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.8px;
+}
+
+.tora-section-heading p {
+    max-width: 680px;
+    margin: 0;
+
+    color: var(--tora-text-secondary);
+
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Reusable content container */
+.tora-container {
+    width: min(
+        var(--tora-content-width),
+        calc(100% - 48px)
+    );
+
+    margin-right: auto;
+    margin-left: auto;
+}
+
+/* Accessible keyboard focus */
+.tora-card a:focus-visible,
+.tora-card button:focus-visible {
+    outline: 3px solid var(--tora-primary);
+    outline-offset: 3px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .tora-card,
+    .tora-btn-primary {
+        transition: none;
+    }
+}
+
+/* END AI TORA GLOBAL DESIGN SYSTEM */

@@ -1,0 +1,105 @@
+/* =========================================================
+   SHARED AI TORA FOOTER — used by all Learn pages
+   ========================================================= */
+.tora-shared-footer {
+    position: relative;
+    width: 100%;
+    margin-top: 72px;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    background:
+        radial-gradient(ellipse at 12% 0%, rgba(255, 107, 53, 0.07), transparent 34rem),
+        linear-gradient(145deg, #090b12, #080a10);
+    color: #f4f6fb;
+}
+
+.tora-shared-footer-inner {
+    width: min(1160px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 30px 0 22px;
+    display: grid;
+    grid-template-columns: minmax(180px, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 22px 36px;
+}
+
+.tora-shared-footer-brand > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #f4f6fb;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    text-decoration: none;
+}
+
+.tora-shared-footer-logo {
+    display: block;
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+.tora-shared-footer-period {
+    color: #ff6b35;
+}
+
+.tora-shared-footer-brand p {
+    margin: 7px 0 0 48px;
+    color: #929bab;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.tora-shared-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px 22px;
+}
+
+.tora-shared-footer-links a {
+    color: #929bab;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 180ms ease;
+}
+
+.tora-shared-footer-links a:hover,
+.tora-shared-footer-links a:focus-visible {
+    color: #ff8a4f;
+}
+
+.tora-shared-footer-copy {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-top: 17px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    color: #687487;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+}
+
+@media (max-width: 680px) {
+    .tora-shared-footer {
+        margin-top: 48px;
+    }
+
+    .tora-shared-footer-inner {
+        width: calc(100% - 36px);
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+        padding: 25px 0 18px;
+    }
+
+    .tora-shared-footer-links {
+        justify-content: flex-start;
+        gap: 12px 18px;
+    }
+
+    .tora-shared-footer-copy {
+        grid-column: auto;
+    }
+}

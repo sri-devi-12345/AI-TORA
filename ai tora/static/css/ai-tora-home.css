@@ -1,0 +1,3730 @@
+
+/* ==========================================
+   AI TORA — CYBERPUNK HOMEPAGE
+   Palette: Midnight / Neon Orange / Cyan
+   ========================================== */
+
+:root {
+  color-scheme: dark;
+  --tora-bg: #090b12;
+  --tora-panel: #10141e;
+  --tora-panel-2: #141a25;
+  --tora-ink: #f5f7fb;
+  --tora-muted: #9ba5b7;
+  --tora-dim: #687487;
+  --tora-orange: #ff6b35;
+  --tora-orange-bright: #ff8a4f;
+  --tora-cyan: #43e8ef;
+  --tora-line: rgba(180, 196, 220, .14);
+  --tora-line-hot: rgba(255, 107, 53, .48);
+  --tora-font: "Space Grotesk", Inter, system-ui, sans-serif;
+  --tora-mono: "DM Mono", monospace;
+  --tora-shell: 1180px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+}
+
+body.tora-home {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: var(--tora-bg);
+  color: var(--tora-ink);
+  font-family: var(--tora-font);
+  line-height: 1.55;
+}
+
+.tora-home a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tora-home button {
+  font: inherit;
+}
+
+.tora-home ::selection {
+  background: var(--tora-orange);
+  color: var(--tora-bg);
+}
+
+.section-shell,
+.site-header {
+  width: min(var(--tora-shell), calc(100% - 64px));
+  margin-inline: auto;
+}
+
+/* Background effects */
+
+.grid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .19;
+  background-image:
+    linear-gradient(rgba(133,155,186,.09) 1px, transparent 1px),
+    linear-gradient(90deg,rgba(133,155,186,.09) 1px,transparent 1px);
+  background-size: 58px 58px;
+  mask-image: linear-gradient(to bottom, #000, transparent 80%);
+}
+
+.ambient {
+  position: absolute;
+  z-index: -1;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  filter: blur(115px);
+  opacity: .13;
+  pointer-events: none;
+}
+
+.ambient--orange {
+  top: 170px;
+  left: -230px;
+  background: var(--tora-orange);
+}
+
+.ambient--cyan {
+  top: 310px;
+  right: -220px;
+  background: var(--tora-cyan);
+}
+
+/* Header and branding */
+
+.site-header {
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  border-bottom: 1px solid var(--tora-line);
+  position: relative;
+  z-index: 10;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: 1px solid var(--tora-orange);
+  transform: rotate(45deg);
+  box-shadow: 0 0 22px rgba(255,107,53,.12);
+}
+
+.brand-mark i {
+  width: 3px;
+  display: block;
+  background: var(--tora-orange);
+  transform: rotate(-45deg);
+}
+
+.brand-mark i:nth-child(1) { height: 9px; }
+.brand-mark i:nth-child(2) { height: 17px; }
+.brand-mark i:nth-child(3) { height: 12px; }
+
+.brand-name {
+  font-size: 18px;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: .11em;
+}
+
+.brand-name > span {
+  color: var(--tora-orange);
+}
+
+.brand-name small {
+  display: block;
+  margin-top: 5px;
+  font: 8px var(--tora-mono);
+  color: var(--tora-dim);
+  letter-spacing: .17em;
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(15px, 2.3vw, 30px);
+}
+
+.nav-link {
+  padding: 10px 0;
+  font-size: 12px;
+  color: var(--tora-muted) !important;
+  position: relative;
+  transition: color .2s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  right: 100%;
+  background: var(--tora-orange);
+  transition: right .2s ease;
+}
+
+.nav-link.is-active {
+  color: var(--tora-ink) !important;
+}
+
+.nav-link.is-active::after {
+  right: 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  white-space: nowrap;
+}
+
+.sign-in-link,
+.profile-link {
+  font-size: 12px;
+  color: var(--tora-muted) !important;
+}
+
+.profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile-dot,
+.live-label i,
+.status-pulse {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  border-radius: 50%;
+  background: var(--tora-cyan);
+  box-shadow: 0 0 12px var(--tora-cyan);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+/* Buttons */
+
+.button {
+  display: inline-flex;
+  min-height: 48px;
+  padding: 0 19px;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .015em;
+  transition:
+    border-color .2s,
+    background .2s,
+    transform .2s,
+    box-shadow .2s;
+}
+
+.button--small {
+  min-height: 39px;
+  padding-inline: 14px;
+}
+
+.button--primary {
+  color: #101015 !important;
+  background: var(--tora-orange);
+  box-shadow: 0 0 28px rgba(255,107,53,.12);
+}
+
+.button--quiet {
+  padding-inline: 5px;
+  color: var(--tora-muted) !important;
+}
+
+.button--outline {
+  border-color: var(--tora-line-hot);
+  color: var(--tora-ink) !important;
+}
+
+.play-icon {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--tora-line);
+  border-radius: 50%;
+  font-size: 9px;
+  color: var(--tora-cyan);
+}
+
+/* Hero */
+
+.hero {
+  min-height: 580px;
+  display: grid;
+  grid-template-columns: 1.03fr .97fr;
+  align-items: center;
+  gap: 28px;
+  padding-block: 70px 55px;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow,
+.section-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--tora-muted);
+  font: 10px var(--tora-mono);
+  letter-spacing: .13em;
+}
+
+.status-pulse {
+  width: 6px;
+  height: 6px;
+  background: var(--tora-orange);
+  box-shadow: 0 0 10px var(--tora-orange);
+}
+
+.eyebrow-line {
+  width: 42px;
+  height: 1px;
+  background: var(--tora-line-hot);
+  margin-left: 4px;
+}
+
+.hero h1 {
+  margin: 23px 0 20px;
+  font-size: clamp(55px, 6.8vw, 88px);
+  font-weight: 600;
+  line-height: .99;
+  letter-spacing: -.075em;
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.4px var(--tora-orange);
+}
+
+.hero-description {
+  max-width: 465px;
+  margin: 0;
+  color: var(--tora-muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 23px;
+  margin-top: 30px;
+}
+
+.hero-proof {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 42px;
+}
+
+.proof-avatars {
+  display: flex;
+  padding-left: 3px;
+}
+
+.proof-avatars span {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  margin-left: -3px;
+  border: 2px solid var(--tora-bg);
+  border-radius: 50%;
+  background: #1b2634;
+  color: var(--tora-cyan);
+  font: 9px var(--tora-mono);
+}
+
+.proof-avatars span:nth-child(2) {
+  color: var(--tora-orange);
+  background: #2b211e;
+}
+
+.proof-avatars span:nth-child(3) {
+  color: #d2d9e4;
+}
+
+.hero-proof p {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.7;
+  color: var(--tora-muted);
+}
+
+.hero-proof strong {
+  color: var(--tora-ink);
+  font-weight: 500;
+}
+
+/* Robot illustration */
+
+.hero-visual {
+  position: relative;
+  height: 430px;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+}
+
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: rgba(255,107,53,.055);
+  filter: blur(25px);
+}
+
+.visual-topline {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  right: 5px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--tora-dim);
+  font: 9px var(--tora-mono);
+  letter-spacing: .1em;
+}
+
+.live-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--tora-cyan);
+}
+
+.live-label i {
+  width: 5px;
+  height: 5px;
+}
+
+.orbit {
+  position: absolute;
+  border: 1px solid rgba(255,107,53,.25);
+  border-radius: 50%;
+  transform: rotate(-25deg);
+}
+
+.orbit--outer {
+  width: 360px;
+  height: 185px;
+}
+
+.orbit--inner {
+  width: 300px;
+  height: 145px;
+  border-color: rgba(67,232,239,.2);
+  transform: rotate(48deg);
+}
+
+.orbit-node {
+  position: absolute;
+  z-index: 3;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.orbit-node--one {
+  top: 95px;
+  right: 96px;
+  background: var(--tora-cyan);
+  box-shadow: 0 0 15px var(--tora-cyan);
+}
+
+.orbit-node--two {
+  bottom: 90px;
+  left: 92px;
+  background: var(--tora-orange);
+  box-shadow: 0 0 15px var(--tora-orange);
+}
+
+.core-glow {
+  position: absolute;
+  width: 210px;
+  height: 250px;
+  background: radial-gradient(
+    ellipse,
+    rgba(255,107,53,.18),
+    transparent 70%
+  );
+}
+
+.tora-bot {
+  position: relative;
+  z-index: 2;
+  width: 170px;
+  height: 270px;
+  margin-top: 23px;
+  filter: drop-shadow(0 18px 28px rgba(0,0,0,.45));
+}
+
+.bot-antenna {
+  position: absolute;
+  top: 0;
+  left: 83px;
+  width: 2px;
+  height: 26px;
+  background: #9ba8b9;
+}
+
+.bot-antenna i {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--tora-orange);
+  box-shadow: 0 0 13px var(--tora-orange);
+}
+
+.bot-ear {
+  position: absolute;
+  top: 58px;
+  width: 16px;
+  height: 30px;
+  border: 1px solid var(--tora-cyan);
+  background: #18232d;
+}
+
+.bot-ear--left { left: 0; }
+.bot-ear--right { right: 0; }
+
+.bot-head {
+  position: absolute;
+  top: 23px;
+  left: 11px;
+  width: 148px;
+  height: 116px;
+  overflow: hidden;
+  border: 1px solid #718294;
+  border-radius: 28px 28px 21px 21px;
+  background: linear-gradient(145deg, #263747, #111822 65%);
+  box-shadow:
+    inset 0 0 25px rgba(67,232,239,.08),
+    0 0 0 5px rgba(14,20,30,.9);
+}
+
+.bot-forehead {
+  height: 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 13px;
+  border-bottom: 1px solid rgba(155,170,190,.14);
+  color: var(--tora-cyan);
+  font: 9px var(--tora-mono);
+  letter-spacing: .15em;
+}
+
+.forehead-light {
+  width: 23px;
+  height: 3px;
+  background: var(--tora-orange);
+  box-shadow: 0 0 9px var(--tora-orange);
+}
+
+.bot-face {
+  display: flex;
+  justify-content: center;
+  gap: 27px;
+  padding-top: 20px;
+}
+
+.bot-eye {
+  display: block;
+  width: 23px;
+  height: 18px;
+  border: 2px solid var(--tora-cyan);
+  border-radius: 8px 8px 11px 11px;
+  background: var(--tora-cyan);
+  box-shadow: 0 0 18px rgba(67,232,239,.65);
+}
+
+.bot-mouth {
+  width: 24px;
+  height: 3px;
+  margin: 12px auto 0;
+  background: var(--tora-orange);
+  box-shadow: 0 0 9px rgba(255,107,53,.7);
+}
+
+.bot-neck {
+  position: absolute;
+  top: 139px;
+  left: 68px;
+  width: 34px;
+  height: 15px;
+  background: #526171;
+  border-inline: 1px solid #8190a0;
+}
+
+.bot-body {
+  position: absolute;
+  top: 151px;
+  left: 30px;
+  width: 110px;
+  height: 105px;
+  border: 1px solid #657587;
+  border-radius: 23px 23px 17px 17px;
+  background: linear-gradient(145deg, #263442, #111822 70%);
+}
+
+.body-core {
+  position: absolute;
+  top: 22px;
+  left: 39px;
+  width: 30px;
+  height: 30px;
+  display: block;
+  border: 1px solid var(--tora-orange);
+  transform: rotate(45deg);
+}
+
+.body-core::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  background: var(--tora-orange);
+  box-shadow: 0 0 11px var(--tora-orange);
+}
+
+.body-line {
+  position: absolute;
+  top: 67px;
+  left: 21px;
+  width: 66px;
+  height: 2px;
+  background: #425364;
+}
+
+.body-port {
+  position: absolute;
+  bottom: 13px;
+  left: 48px;
+  width: 13px;
+  height: 4px;
+  background: var(--tora-cyan);
+  box-shadow: 0 0 8px var(--tora-cyan);
+}
+
+.bot-arm {
+  position: absolute;
+  top: 166px;
+  width: 18px;
+  height: 65px;
+  border: 1px solid #637587;
+  border-radius: 9px;
+  background: #1b2733;
+}
+
+.bot-arm--left {
+  left: 13px;
+  transform: rotate(9deg);
+}
+
+.bot-arm--right {
+  right: 13px;
+  transform: rotate(-9deg);
+}
+
+/* Floating data panels */
+
+.data-chip {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 13px;
+  border: 1px solid var(--tora-line);
+  background: rgba(12,16,24,.92);
+  box-shadow: 0 12px 35px rgba(0,0,0,.2);
+}
+
+.data-chip--top {
+  top: 85px;
+  right: -1px;
+}
+
+.data-chip--bottom {
+  bottom: 68px;
+  left: 0;
+}
+
+.chip-icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(67,232,239,.3);
+  color: var(--tora-cyan);
+  font-size: 18px;
+}
+
+.data-chip small {
+  display: block;
+  color: var(--tora-dim);
+  font: 8px var(--tora-mono);
+  letter-spacing: .1em;
+}
+
+.data-chip strong {
+  display: block;
+  margin-top: 3px;
+  font: 10px var(--tora-mono);
+  letter-spacing: .07em;
+}
+
+.data-chip--top > i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--tora-cyan);
+}
+
+.chip-bars {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  height: 29px;
+  padding: 3px 7px;
+  border: 1px solid rgba(255,107,53,.3);
+}
+
+.chip-bars i {
+  display: block;
+  width: 3px;
+  background: var(--tora-orange);
+}
+
+.chip-bars i:nth-child(1) { height: 7px; }
+.chip-bars i:nth-child(2) { height: 13px; }
+.chip-bars i:nth-child(3) { height: 18px; }
+.chip-bars i:nth-child(4) { height: 22px; }
+
+.orange-dot { color: var(--tora-orange); }
+
+.visual-index {
+  position: absolute;
+  bottom: 5px;
+  right: 4px;
+  color: var(--tora-muted);
+  font: 10px var(--tora-mono);
+}
+
+.visual-index span {
+  color: var(--tora-orange);
+  margin-inline: 5px;
+}
+
+/* Statistics strip */
+
+.metrics {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  align-items: center;
+  gap: 20px;
+  padding-block: 28px;
+  border-top: 1px solid var(--tora-line);
+  border-bottom: 1px solid var(--tora-line);
+}
+
+.metric-intro .section-kicker { font-size: 9px; }
+
+.metric-intro p {
+  margin: 8px 0 0;
+  color: var(--tora-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.metric-intro strong {
+  color: var(--tora-ink);
+  font-weight: 500;
+}
+
+.metric {
+  min-height: 58px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 25px;
+  border-left: 1px solid var(--tora-line);
+}
+
+.metric > strong {
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: -.06em;
+}
+
+.metric > strong span { color: var(--tora-orange); }
+
+.metric > span {
+  margin-top: 6px;
+  color: var(--tora-muted);
+  font-size: 10px;
+}
+
+/* Course cards */
+
+.courses-section {
+  padding-block: 105px 100px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.section-heading h2,
+.loop-copy h2 {
+  margin: 11px 0 0;
+  font-size: clamp(34px, 4vw, 49px);
+  line-height: 1.08;
+  letter-spacing: -.06em;
+  font-weight: 600;
+}
+
+.accent-text { color: var(--tora-orange); }
+
+.text-link {
+  padding-bottom: 7px;
+  color: var(--tora-cyan) !important;
+  font-size: 11px;
+}
+
+.text-link span { margin-left: 8px; }
+
+.section-description {
+  max-width: 560px;
+  margin: 15px 0 30px;
+  color: var(--tora-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.course-card {
+  min-height: 246px;
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border: 1px solid var(--tora-line);
+  border-radius: 8px;
+  background: linear-gradient(145deg, rgba(20,26,37,.94), rgba(12,16,24,.92));
+  position: relative;
+  overflow: hidden;
+}
+
+.course-card::before {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  top: -75px;
+  right: -60px;
+  border-radius: 50%;
+  background: var(--tora-orange);
+  filter: blur(65px);
+  opacity: .13;
+}
+
+.course-card--featured { border-color: var(--tora-line-hot); }
+
+.course-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.course-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,107,53,.27);
+  background: rgba(255,107,53,.07);
+  color: var(--tora-orange);
+  font-size: 20px;
+}
+
+.course-arrow {
+  color: var(--tora-dim);
+  font-size: 18px;
+}
+
+.course-category {
+  margin-top: 23px;
+  color: var(--tora-cyan);
+  font: 9px var(--tora-mono);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.course-card h3 {
+  margin: 8px 0 6px;
+  font-size: 19px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+
+.course-card p {
+  margin: 0;
+  color: var(--tora-muted);
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+.course-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 19px;
+  color: var(--tora-dim);
+  font: 9px var(--tora-mono);
+}
+
+.card-progress-mark {
+  display: flex;
+  gap: 3px;
+}
+
+.card-progress-mark i {
+  width: 12px;
+  height: 3px;
+  background: #313b4b;
+}
+
+.card-progress-mark i:first-child { background: var(--tora-orange); }
+
+/* Learn / practise / progress steps */
+
+.learning-loop {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 75px;
+  padding-block: 72px;
+  border-top: 1px solid var(--tora-line);
+  border-bottom: 1px solid var(--tora-line);
+}
+
+.loop-copy h2 {
+  margin-top: 18px;
+  font-size: clamp(43px, 5vw, 62px);
+}
+
+.loop-copy p {
+  max-width: 370px;
+  margin: 20px 0 26px;
+  color: var(--tora-muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.loop-steps { border-top: 1px solid var(--tora-line); }
+
+.loop-step {
+  min-height: 80px;
+  display: grid;
+  grid-template-columns: 33px 42px 1fr 18px;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--tora-line);
+}
+
+.step-number {
+  color: var(--tora-dim);
+  font: 10px var(--tora-mono);
+}
+
+.step-symbol {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--tora-line);
+  color: var(--tora-orange);
+  font-size: 19px;
+}
+
+.step-copy strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.step-copy small {
+  display: block;
+  margin-top: 4px;
+  color: var(--tora-muted);
+  font-size: 10px;
+}
+
+.step-arrow { color: var(--tora-dim); }
+
+/* AI assistant callout */
+
+.assistant-banner {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-top: 85px;
+  margin-bottom: 90px;
+  padding: 30px;
+  border: 1px solid rgba(67,232,239,.2);
+  background: linear-gradient(
+    110deg,
+    rgba(67,232,239,.055),
+    rgba(15,20,29,.9) 55%,
+    rgba(255,107,53,.06)
+  );
+}
+
+.assistant-orb {
+  position: relative;
+  flex: 0 0 68px;
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(67,232,239,.5);
+  border-radius: 50%;
+  color: var(--tora-cyan);
+  font: 12px var(--tora-mono);
+}
+
+.assistant-orb i,
+.assistant-orb b {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tora-orange);
+}
+
+.assistant-orb i { top: 2px; right: 11px; }
+.assistant-orb b { bottom: 6px; left: 2px; background: var(--tora-cyan); }
+
+.assistant-copy { flex: 1; }
+
+.assistant-copy h2 {
+  margin: 7px 0 5px;
+  font-size: 23px;
+  letter-spacing: -.04em;
+}
+
+.assistant-copy p {
+  margin: 0;
+  color: var(--tora-muted);
+  font-size: 11px;
+}
+
+/* Footer */
+
+.site-footer {
+  min-height: 105px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid var(--tora-line);
+}
+
+.brand--footer .brand-mark {
+  width: 28px;
+  height: 28px;
+}
+
+.brand--footer .brand-name { font-size: 14px; }
+.brand--footer .brand-name small { font-size: 7px; }
+
+.site-footer > p {
+  margin: 0;
+  color: var(--tora-dim);
+  font-size: 10px;
+}
+
+.footer-meta {
+  color: var(--tora-dim);
+  font: 8px var(--tora-mono);
+  letter-spacing: .06em;
+}
+
+.footer-separator {
+  margin-inline: 8px;
+  color: var(--tora-orange);
+}
+
+/* WEBSITE-ONLY — REMOVE WHEN CONVERTING TO APP:
+   Hover interactions are limited to mouse/trackpad devices. */
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover { color: var(--tora-ink) !important; }
+  .nav-link:hover::after { right: 0; }
+
+  .button--primary:hover {
+    background: var(--tora-orange-bright);
+    box-shadow: 0 0 30px rgba(255,107,53,.23);
+    transform: translateY(-2px);
+  }
+
+  .button--outline:hover {
+    border-color: var(--tora-orange);
+    background: rgba(255,107,53,.07);
+    transform: translateY(-2px);
+  }
+
+  .button--quiet:hover,
+  .text-link:hover {
+    color: var(--tora-ink) !important;
+  }
+
+  .course-card {
+    transition: border-color .2s, transform .2s, background .2s;
+  }
+
+  .course-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--tora-line-hot);
+    background: linear-gradient(145deg, #171e2a, #0d1119);
+  }
+
+  .course-card:hover .course-arrow,
+  .loop-step:hover .step-arrow {
+    color: var(--tora-orange);
+  }
+
+  .loop-step:hover .step-symbol {
+    border-color: var(--tora-line-hot);
+  }
+
+  .loop-step { transition: background .2s; }
+  .loop-step:hover { background: rgba(255,255,255,.015); }
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+  .section-shell,
+  .site-header {
+    width: min(var(--tora-shell), calc(100% - 42px));
+  }
+
+  .site-header { gap: 18px; }
+  .primary-nav { gap: 14px; }
+  .nav-link { font-size: 11px; }
+  .header-actions { gap: 12px; }
+
+  .hero { gap: 8px; }
+  .hero h1 { font-size: clamp(53px, 7vw, 74px); }
+
+  .hero-visual {
+    transform: scale(.92);
+    transform-origin: center;
+  }
+
+  .learning-loop { gap: 40px; }
+}
+
+/* Mobile navigation and layout */
+
+@media (max-width: 760px) {
+  .section-shell,
+  .site-header {
+    width: calc(100% - 36px);
+  }
+
+  .site-header { min-height: 76px; }
+  .brand-name { font-size: 16px; }
+
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    margin-left: auto;
+    border: 1px solid var(--tora-line);
+    background: transparent;
+  }
+
+  .menu-toggle span {
+    width: 16px;
+    height: 1px;
+    display: block;
+    margin-inline: auto;
+    background: var(--tora-orange);
+  }
+
+  .primary-nav {
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    display: none;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 15px;
+    border: 1px solid var(--tora-line);
+    background: #0d1119;
+  }
+
+  .primary-nav.is-open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nav-link {
+    padding: 13px 4px;
+    border-bottom: 1px solid var(--tora-line);
+  }
+
+  .nav-link:last-child { border-bottom: 0; }
+  .nav-link::after { display: none; }
+
+  .header-actions { gap: 10px; }
+
+  .sign-in-link,
+  .profile-link {
+    display: none;
+  }
+
+  .button--small {
+    min-height: 36px;
+    padding-inline: 11px;
+    font-size: 10px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding-block: 58px 35px;
+  }
+
+  .hero-copy { max-width: 600px; }
+  .hero h1 { font-size: clamp(57px, 12vw, 82px); }
+  .hero-description { font-size: 14px; }
+
+  .hero-visual {
+    width: min(100%, 490px);
+    margin: 14px auto 0;
+    transform: none;
+    height: 385px;
+  }
+
+  .orbit--outer { width: 320px; }
+  .orbit--inner { width: 265px; }
+  .data-chip--top { right: 0; }
+  .data-chip--bottom { left: 0; bottom: 52px; }
+
+  .metrics {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding-block: 22px;
+  }
+
+  .metric-intro {
+    grid-column: 1 / -1;
+    margin-bottom: 6px;
+  }
+
+  .metric { padding-left: 12px; }
+  .metric:first-of-type { border-left: 0; padding-left: 0; }
+  .metric > strong { font-size: 25px; }
+  .metric > span { font-size: 9px; }
+
+  .courses-section { padding-block: 75px; }
+  .section-heading h2 { font-size: 38px; }
+  .section-description { font-size: 12px; }
+  .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .course-card { padding: 18px; }
+
+  .learning-loop {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding-block: 55px;
+  }
+
+  .loop-copy h2 { font-size: 55px; }
+
+  .assistant-banner {
+    margin-block: 60px;
+    padding: 23px;
+    flex-wrap: wrap;
+    gap: 17px;
+  }
+
+  .assistant-orb {
+    flex-basis: 54px;
+    width: 54px;
+    height: 54px;
+  }
+
+  .assistant-copy { flex-basis: calc(100% - 75px); }
+  .assistant-copy h2 { font-size: 20px; }
+  .assistant-banner .button { margin-left: 71px; }
+
+  .site-footer {
+    padding-block: 24px;
+    flex-wrap: wrap;
+  }
+
+  .site-footer > p {
+    order: 3;
+    width: 100%;
+  }
+
+  .footer-meta { margin-left: auto; }
+}
+
+/* Small phones */
+
+@media (max-width: 480px) {
+  .section-shell,
+  .site-header {
+    width: calc(100% - 30px);
+  }
+
+  .brand-mark { width: 30px; height: 30px; }
+  .brand-name { font-size: 14px; }
+  .brand-name small { font-size: 7px; }
+
+  .hero { padding-top: 48px; }
+  .eyebrow { font-size: 8px; letter-spacing: .08em; }
+  .eyebrow-line { width: 20px; }
+  .hero h1 { font-size: 58px; }
+
+  .hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .hero-proof { margin-top: 30px; }
+
+  .hero-visual {
+    height: 330px;
+    transform: scale(.91);
+    width: 110%;
+    margin-left: -5%;
+  }
+
+  .orbit--outer { width: 290px; height: 160px; }
+  .orbit--inner { width: 245px; height: 130px; }
+  .data-chip { padding: 9px; }
+  .data-chip--top { top: 58px; }
+  .data-chip--bottom { bottom: 38px; }
+  .data-chip small { font-size: 7px; }
+  .data-chip strong { font-size: 9px; }
+
+  .metrics { gap: 8px; }
+  .metric > strong { font-size: 22px; }
+  .metric > span { font-size: 8px; }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .section-heading h2 { font-size: 35px; }
+  .course-grid { grid-template-columns: 1fr; }
+  .course-card { min-height: 220px; }
+
+  .loop-step {
+    grid-template-columns: 25px 36px 1fr 14px;
+    gap: 9px;
+  }
+
+  .step-copy small {
+    max-width: 230px;
+    line-height: 1.5;
+  }
+
+  .assistant-banner { align-items: flex-start; }
+  .assistant-copy h2 { font-size: 18px; }
+  .assistant-banner .button { margin-left: 0; width: 100%; }
+
+  .site-footer { gap: 14px; }
+  .footer-meta { width: 100%; margin-left: 0; }
+}
+
+/* Accessibility: respect reduced-motion preferences. */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+/* =========================================
+   AI TORA ROBOT — IDLE ANIMATION
+   WEBSITE-ONLY — REMOVE WHEN CONVERTING TO APP
+========================================= */
+
+@keyframes tora-bot-float {
+    0%, 100% {
+        transform: translateY(0) rotate(-1deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(1deg);
+    }
+}
+
+@keyframes tora-antenna-pulse {
+    0%, 100% {
+        box-shadow: 0 0 8px var(--cyan);
+        opacity: 0.8;
+    }
+
+    50% {
+        box-shadow: 0 0 20px var(--cyan);
+        opacity: 1;
+    }
+}
+
+@keyframes tora-arm-move {
+    0%, 100% {
+        transform: rotate(-3deg);
+    }
+
+    50% {
+        transform: rotate(3deg);
+    }
+}
+
+/* Gentle floating movement */
+.tora-bot {
+    animation: tora-bot-float 3.5s ease-in-out infinite;
+    transform-origin: center bottom;
+}
+
+/* Antenna light pulses gently */
+.tora-bot .bot-antenna i {
+    animation: tora-antenna-pulse 2s ease-in-out infinite;
+}
+
+/* Subtle arm movement */
+.tora-bot .bot-arm--left {
+    transform-origin: top right;
+    animation: tora-arm-move 2.8s ease-in-out infinite;
+}
+
+.tora-bot .bot-arm--right {
+    transform-origin: top left;
+    animation: tora-arm-move 2.8s ease-in-out infinite reverse;
+}
+
+/* Respect accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+    .tora-bot,
+    .tora-bot .bot-antenna i,
+    .tora-bot .bot-arm--left,
+    .tora-bot .bot-arm--right {
+        animation: none !important;
+    }
+}
+/* =========================================
+   TORA — CUTE, HAPPY ROBOT FACE
+   WEBSITE-ONLY — REMOVE WHEN CONVERTING TO APP
+========================================= */
+
+/* Keep the original robot head and layout */
+.tora-bot .bot-head {
+    overflow: hidden;
+    border-radius: 28px 28px 21px 21px;
+}
+
+/* Position the eyes properly */
+.tora-bot .bot-face {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 27px;
+    padding-top: 20px;
+}
+
+/* Cute glowing eyes */
+.tora-bot .bot-eye {
+    position: relative;
+    display: block;
+    flex: 0 0 23px;
+    width: 23px;
+    height: 18px;
+    min-width: 23px;
+    min-height: 18px;
+    overflow: visible;
+    border: 2px solid var(--tora-cyan);
+    border-radius: 9px 9px 11px 11px;
+    background: #f4ffff;
+    box-shadow: 0 0 15px rgba(67, 232, 239, .6);
+}
+
+/* Dark pupils that follow the cursor */
+.tora-bot .bot-eye .pupil {
+    position: absolute;
+    left: 5px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #14212e;
+    box-shadow: 0 0 4px rgba(20, 33, 46, .5);
+    pointer-events: none;
+    will-change: transform;
+}
+
+/* Tiny white eye sparkle */
+.tora-bot .bot-eye .pupil::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: white;
+}
+
+/* CUTE, SYMMETRICAL EYELASHES */
+/* WEBSITE-ONLY — REMOVE WHEN CONVERTING TO APP */
+
+.tora-bot .bot-eye .eyelashes {
+    position: absolute;
+    top: -7px;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    pointer-events: none;
+}
+
+.tora-bot .bot-eye .eyelashes::before,
+.tora-bot .bot-eye .eyelashes::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 2px;
+    height: 7px;
+    border-radius: 3px;
+    background: var(--tora-cyan);
+}
+
+.tora-bot .bot-eye .eyelashes::before {
+    left: 20%;
+    transform: rotate(-25deg);
+    box-shadow: 5px -2px 0 var(--tora-cyan);
+}
+
+.tora-bot .bot-eye .eyelashes::after {
+    right: 20%;
+    transform: rotate(25deg);
+}
+
+/* A visible, happy curved smile */
+.tora-bot .bot-mouth--happy {
+    display: block;
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 25px;
+    height: 12px;
+    margin: 12px auto 0;
+    border: 2px solid var(--tora-orange);
+    border-top: 0;
+    border-radius: 0 0 18px 18px;
+    background: transparent;
+    transform: none;
+    box-shadow: 0 3px 8px rgba(255, 107, 53, .2);
+}
+
+/* =====================================================
+   AI TORA — ROBOT ANIMATIONS
+   WEBSITE-ONLY — REMOVE WHEN CONVERTING TO APP
+   ===================================================== */
+
+/* 1. Robot floating animation */
+@keyframes tora-bot-float {
+    0%, 100% {
+        translate: 0 0;
+        rotate: -1deg;
+    }
+
+    50% {
+        translate: 0 -8px;
+        rotate: 1deg;
+    }
+}
+
+/* 2. Antenna neon pulse */
+@keyframes tora-antenna-pulse {
+    0%, 100% {
+        box-shadow: 0 0 8px var(--tora-cyan);
+        opacity: 0.8;
+    }
+
+    50% {
+        box-shadow:
+            0 0 18px var(--tora-cyan),
+            0 0 30px rgba(67, 232, 239, 0.45);
+        opacity: 1;
+    }
+}
+
+/* 3. Robot blinking eyes */
+@keyframes tora-eye-blink {
+    0%, 44%, 48%, 72%, 76%, 100% {
+        transform: scaleY(1);
+    }
+
+    46%, 74% {
+        transform: scaleY(0.08);
+    }
+}
+
+/* 4. Happy smile glow */
+@keyframes tora-smile-glow {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(255, 107, 53, 0.2);
+    }
+
+    50% {
+        box-shadow: 0 0 15px rgba(255, 107, 53, 0.6);
+    }
+}
+
+/* 5. Greeting wave */
+@keyframes tora-greeting-wave {
+    0%, 100% {
+        transform: rotate(-9deg);
+    }
+
+    10%, 25%, 40% {
+        transform: rotate(-38deg);
+    }
+
+    18%, 33% {
+        transform: rotate(5deg);
+    }
+
+    50%, 80% {
+        transform: rotate(-9deg);
+    }
+}
+
+/* 6. Robot head neon breathing */
+@keyframes tora-head-glow {
+    0%, 100% {
+        box-shadow:
+            inset 0 0 15px rgba(67, 232, 239, 0.06);
+    }
+
+    50% {
+        box-shadow:
+            inset 0 0 25px rgba(67, 232, 239, 0.2),
+            0 0 15px rgba(67, 232, 239, 0.12);
+    }
+}
+
+/* 7. Floating robot */
+.tora-home .tora-bot {
+    animation: tora-bot-float 3.8s ease-in-out infinite;
+    transform-origin: center bottom;
+}
+
+/* 8. Antenna animation */
+.tora-home .tora-bot .bot-antenna i {
+    animation: tora-antenna-pulse 1.8s ease-in-out infinite;
+}
+
+/* 9. Blinking eyes */
+.tora-home .tora-bot .bot-eye {
+    transform-origin: center;
+    animation: tora-eye-blink 5.8s infinite;
+}
+
+/* Keep cursor-following pupils working */
+.tora-home .tora-bot .pupil {
+    will-change: transform;
+}
+
+/* 10. Happy smile */
+.tora-home .tora-bot .bot-mouth--happy {
+    animation: tora-smile-glow 2.5s ease-in-out infinite;
+}
+
+/* 11. Greeting wave — left arm */
+/* ROBOT GREETING WAVE
+   WEBSITE-ONLY — REMOVE WHEN CONVERTING TO APP */
+
+@keyframes tora-greeting-wave {
+    0%, 100% {
+        transform: rotate(-9deg);
+    }
+
+    10%, 30%, 50% {
+        transform: rotate(-65deg);
+    }
+
+    20%, 40% {
+        transform: rotate(-25deg);
+    }
+}
+
+/* AI TORA — UPWARD GREETING WAVE
+   WEBSITE-ONLY — REMOVE WHEN CONVERTING TO APP */
+
+@keyframes tora-greeting-wave-up {
+    0%, 100% {
+        transform: rotate(-9deg);
+    }
+
+    15%, 35%, 55% {
+        transform: rotate(-110deg);
+    }
+
+    25%, 45% {
+        transform: rotate(-75deg);
+    }
+}
+
+.tora-home .tora-bot .bot-arm--left {
+    transform-origin: top right;
+    animation: tora-greeting-wave-up 2s ease-in-out infinite !important;
+}/* AI TORA — UPWARD GREETING WAVE
+   WEBSITE-ONLY — REMOVE WHEN CONVERTING TO APP */
+
+@keyframes tora-greeting-wave-up {
+    0%, 100% {
+        transform: rotate(9deg);
+    }
+
+    15%, 35%, 55% {
+        transform: rotate(125deg);
+    }
+
+    25%, 45% {
+        transform: rotate(90deg);
+    }
+}
+
+.tora-home .tora-bot .bot-arm--left {
+    transform-origin: top right;
+    animation: tora-greeting-wave-up 3s ease-in-out infinite !important;
+}
+
+/* 12. Gentle movement — right arm */
+@keyframes tora-arm-rest {
+    0%, 100% {
+        transform: rotate(-9deg);
+    }
+
+    50% {
+        transform: rotate(-5deg);
+    }
+}
+
+.tora-home .tora-bot .bot-arm--right {
+    transform-origin: top left;
+    animation: tora-arm-rest 3s ease-in-out infinite;
+}
+
+/* 13. Neon robot head */
+.tora-home .tora-bot .bot-head {
+    animation: tora-head-glow 3s ease-in-out infinite;
+}
+
+/* 14. Smooth course-card hover effects
+   WEBSITE-ONLY — REMOVE WHEN CONVERTING TO APP */
+@media (hover: hover) and (pointer: fine) {
+    .tora-home .course-card {
+        transition:
+            transform 0.25s ease,
+            border-color 0.25s ease,
+            box-shadow 0.25s ease;
+    }
+
+    .tora-home .course-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--tora-cyan);
+
+        box-shadow:
+            0 10px 30px rgba(0, 0, 0, 0.25),
+            0 0 18px rgba(67, 232, 239, 0.12);
+    }
+
+    .tora-home .course-card--featured:hover {
+        border-color: var(--tora-orange);
+
+        box-shadow:
+            0 10px 30px rgba(0, 0, 0, 0.25),
+            0 0 18px rgba(255, 107, 53, 0.15);
+    }
+}
+
+/* 15. Button hover effects */
+@media (hover: hover) and (pointer: fine) {
+    .tora-home .button--primary:hover,
+    .tora-home .button--outline:hover {
+        transform: translateY(-2px);
+    }
+}
+
+/* 16. Respect reduced-motion accessibility settings */
+@media (prefers-reduced-motion: reduce) {
+    .tora-home .tora-bot,
+    .tora-home .tora-bot .bot-antenna i,
+    .tora-home .tora-bot .bot-eye,
+    .tora-home .tora-bot .bot-mouth--happy,
+    .tora-home .tora-bot .bot-arm--left,
+    .tora-home .tora-bot .bot-arm--right,
+    .tora-home .tora-bot .bot-head {
+        animation: none !important;
+    }
+
+    .tora-home .course-card,
+    .tora-home .button--primary,
+    .tora-home .button--outline {
+        transition: none !important;
+    }
+}
+
+/* ==========================================
+   AI TORA — INTERACTIVE BACKGROUND NEON LIGHTS
+   WEBSITE-ONLY — REMOVE WHEN CONVERTING TO APP
+   ========================================== */
+
+.tora-home .hero-visual {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Neon background lights */
+.tora-home .hero-visual::before,
+.tora-home .hero-visual::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    filter: blur(75px);
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: -1;
+    transition:
+        opacity 0.35s ease,
+        filter 0.35s ease;
+}
+
+.tora-home .hero-visual::before {
+    background: #43e8ef;
+    top: 10%;
+    left: 5%;
+}
+
+.tora-home .hero-visual::after {
+    background: #ff6b35;
+    bottom: 5%;
+    right: 5%;
+}
+
+/* Lights brighten when hovering over the hero visual */
+@media (hover: hover) and (pointer: fine) {
+    .tora-home .hero-visual:hover::before {
+        opacity: 0.48;
+        filter: blur(65px);
+    }
+
+    .tora-home .hero-visual:hover::after {
+        opacity: 0.42;
+        filter: blur(65px);
+    }
+}
+
+/* Neon orbit rings */
+.tora-home .hero-visual .orbit {
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .tora-home .hero-visual:hover .orbit {
+        border-color: rgba(67, 232, 239, 0.6);
+
+        box-shadow:
+            0 0 12px rgba(67, 232, 239, 0.15),
+            inset 0 0 12px rgba(67, 232, 239, 0.08);
+    }
+}
+
+/* Neon cards light up on hover */
+@media (hover: hover) and (pointer: fine) {
+    .tora-home .course-card:hover {
+        border-color: #43e8ef;
+
+        box-shadow:
+            0 0 12px rgba(67, 232, 239, 0.18),
+            0 0 28px rgba(67, 232, 239, 0.08);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .tora-home .hero-visual::before,
+    .tora-home .hero-visual::after,
+    .tora-home .hero-visual .orbit {
+        transition: none;
+    }
+}
+/* ==================================================
+   AI TORA — CSS/SVG CYBER CIRCUIT BACKGROUND
+   WEBSITE-ONLY — REMOVE WHEN CONVERTING TO APP
+   ================================================== */
+
+.tora-home {
+    position: relative;
+    isolation: isolate;
+    --circuit-x: 50vw;
+    --circuit-y: 50vh;
+}
+
+.circuit-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: #05070d;
+}
+
+.circuit-svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    color: #087dff;
+    opacity: .7;
+}
+
+/* Normal state: subtle, slightly blurry blue circuits */
+.circuit-dim {
+    opacity: .24;
+    filter: blur(1.2px);
+}
+
+/* Bright version revealed near the cursor */
+.circuit-bright {
+    opacity: 0;
+    color: #00eaff;
+    filter:
+        drop-shadow(0 0 3px #00d9ff)
+        drop-shadow(0 0 8px #0077ff);
+
+    -webkit-mask-image: radial-gradient(
+        circle 190px at var(--circuit-x) var(--circuit-y),
+        #000 0%,
+        rgba(0,0,0,.8) 45%,
+        transparent 100%
+    );
+
+    mask-image: radial-gradient(
+        circle 190px at var(--circuit-x) var(--circuit-y),
+        #000 0%,
+        rgba(0,0,0,.8) 45%,
+        transparent 100%
+    );
+
+    transition: opacity .2s ease;
+}
+
+.circuit-background.is-active .circuit-bright {
+    opacity: 1;
+}
+
+/* Additional localized glow */
+.circuit-cursor-glow {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    left: var(--circuit-x);
+    top: var(--circuit-y);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(0, 225, 255, .13) 0%,
+        rgba(0, 110, 255, .07) 35%,
+        transparent 70%
+    );
+
+    opacity: 0;
+    transition: opacity .25s ease;
+}
+
+.circuit-background.is-active .circuit-cursor-glow {
+    opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .circuit-background {
+        display: block;
+    }
+}
+
+@media (max-width: 760px) {
+    .circuit-svg {
+        opacity: .4;
+    }
+
+    .circuit-cursor-glow,
+    .circuit-bright {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .circuit-bright,
+    .circuit-cursor-glow {
+        transition: none;
+    }
+}
+
+/* =========================================
+   AI TORA — SMALL ELECTRIC CIRCUIT HIGHLIGHTS
+   WEBSITE-ONLY — REMOVE WHEN CONVERTING TO APP
+   ========================================= */
+
+.circuit-background {
+    --circuit-x: 50vw;
+    --circuit-y: 50vh;
+}
+
+/* Keep the background circuits subtle */
+.circuit-dim {
+    opacity: 0.22;
+    filter: blur(1px);
+}
+
+/* Only a small area around the cursor lights up */
+.circuit-bright {
+    opacity: 0;
+    color: #00f6ff;
+
+    filter:
+        drop-shadow(0 0 2px #00eaff)
+        drop-shadow(0 0 5px #008cff);
+
+    -webkit-mask-image: radial-gradient(
+        circle 85px at var(--circuit-x) var(--circuit-y),
+        #000 0%,
+        rgba(0, 0, 0, 0.8) 35%,
+        transparent 75%
+    );
+
+    mask-image: radial-gradient(
+        circle 100px at var(--circuit-x) var(--circuit-y),
+        #000 0%,
+        rgba(0, 0, 0, 0.8) 35%,
+        transparent 75%
+    );
+
+    transition: opacity 0.2s ease;
+}
+
+.circuit-background.is-active .circuit-bright {
+    opacity: 1;
+}
+
+/* No large circular torch glow */
+.circuit-cursor-glow {
+    display: none !important;
+}
+
+/* Keep the effect subtle on touch devices */
+@media (max-width: 760px) {
+    .circuit-bright {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .circuit-bright {
+        transition: none;
+    }
+}
+
+/* ==========================================
+   AI TORA — ELECTRIC CIRCUIT FLOW
+   WEBSITE-ONLY — REMOVE WHEN CONVERTING TO APP
+   ========================================== */
+
+@keyframes tora-electric-flow {
+    from {
+        stroke-dashoffset: 46;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Small moving electric segments */
+.circuit-svg #circuitPattern path {
+    stroke-dasharray: 4 42;
+    animation: tora-electric-flow 2.8s linear infinite;
+}
+
+/* Keep the circuit effect subtle */
+.circuit-dim {
+    opacity: 0.18;
+}
+
+/* Disable animation when reduced motion is requested */
+@media (prefers-reduced-motion: reduce) {
+    .circuit-svg #circuitPattern path {
+        animation: none;
+    }
+}
+
+/* Disable the moving effect on mobile */
+@media (max-width: 760px) {
+    .circuit-svg #circuitPattern path {
+        animation: none;
+        stroke-dasharray: none;
+    }
+}
+
+
+/* ==========================================
+   AI TORA — FLOATING NEON PARTICLES
+   WEBSITE-ONLY — REMOVE WHEN CONVERTING TO APP
+   ========================================== */
+
+.tora-particles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    contain: layout paint;
+}
+
+.tora-particle {
+    position: absolute;
+    bottom: -12px;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #00f6ff;
+    box-shadow:
+        0 0 5px #00f6ff,
+        0 0 12px rgba(0, 246, 255, 0.5);
+    opacity: 0;
+    animation: tora-particle-float 12s linear infinite;
+}
+
+.tora-particle:nth-child(3n) {
+    background: #ff6a00;
+    box-shadow:
+        0 0 5px #ff6a00,
+        0 0 12px rgba(255, 106, 0, 0.5);
+}
+
+.tora-particle:nth-child(2n) {
+    width: 2px;
+    height: 2px;
+}
+
+@keyframes tora-particle-float {
+    0% {
+        transform: translate3d(0, 0, 0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.65;
+    }
+
+    85% {
+        opacity: 0.45;
+    }
+
+    100% {
+        transform: translate3d(25px, -105vh, 0);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tora-particle {
+        animation: none;
+        display: none;
+    }
+}
+
+@media (max-width: 760px) {
+    .tora-particle:nth-child(n+9) {
+        display: none;
+    }
+}
+
+/* ==========================================
+   AI TORA — ROBOT HOVER REACTIONS
+   WEBSITE-ONLY — REMOVE WHEN CONVERTING TO APP
+   ========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+    .tora-home .tora-bot {
+        transition:
+            filter 0.3s ease,
+            scale 0.3s ease;
+    }
+
+    .tora-home .tora-bot:hover {
+        scale: 1.035;
+        filter:
+            drop-shadow(0 0 8px rgba(0, 246, 255, 0.35))
+            drop-shadow(0 0 18px rgba(0, 140, 255, 0.16));
+    }
+
+    .tora-home .tora-bot:hover .bot-head {
+        filter:
+            drop-shadow(0 0 5px rgba(0, 246, 255, 0.5));
+    }
+
+    .tora-home .tora-bot:hover .bot-eye {
+        filter:
+            drop-shadow(0 0 5px #00f6ff);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tora-home .tora-bot {
+        transition: none !important;
+    }
+}
+
+/* =====================================================
+   AI TORA — CYBERPUNK COURSE CARD INTERACTIONS
+   WEBSITE-ONLY — REMOVE WHEN CONVERTING TO APP
+   ===================================================== */
+
+.tora-home .course-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    border: 1px solid var(--tora-line);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease;
+}
+
+/* Subtle neon light sweeping across the card */
+.tora-home .course-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(0, 246, 255, 0.07) 45%,
+        rgba(255, 106, 0, 0.10) 55%,
+        transparent 80%
+    );
+
+    transform: translateX(-110%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Keep card content above the background effect */
+.tora-home .course-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* WEBSITE-ONLY — hover-capable devices */
+@media (hover: hover) and (pointer: fine) {
+
+    .tora-home .course-card:hover {
+        transform: translateY(-7px);
+
+        border-color: var(--tora-orange);
+
+        box-shadow:
+            0 0 0 1px rgba(255, 106, 0, 0.12),
+            0 0 18px rgba(255, 106, 0, 0.13),
+            0 14px 35px rgba(0, 0, 0, 0.24);
+    }
+
+    .tora-home .course-card:hover::before {
+        animation: tora-card-light-sweep 0.8s ease forwards;
+    }
+
+    .tora-home .course-card:hover .course-icon {
+        transform: translateY(-3px) scale(1.08);
+        filter: drop-shadow(0 0 7px rgba(0, 246, 255, 0.5));
+    }
+
+    .tora-home .course-card:hover .course-arrow {
+        transform: translate(3px, -3px);
+        color: var(--tora-cyan);
+    }
+
+    .tora-home .course-card:hover h3 {
+        color: var(--tora-orange-bright);
+    }
+}
+
+/* Course icon and arrow transitions */
+.tora-home .course-card .course-icon,
+.tora-home .course-card .course-arrow {
+    transition:
+        transform 0.3s ease,
+        color 0.3s ease,
+        filter 0.3s ease;
+}
+
+/* Light sweep animation */
+@keyframes tora-card-light-sweep {
+    from {
+        transform: translateX(-110%);
+    }
+
+    to {
+        transform: translateX(110%);
+    }
+}
+
+/* Keyboard accessibility */
+.tora-home .course-card:focus-visible {
+    outline: 2px solid var(--tora-cyan);
+    outline-offset: 4px;
+
+    border-color: var(--tora-cyan);
+
+    box-shadow:
+        0 0 12px rgba(0, 246, 255, 0.2);
+}
+
+/* Reduced-motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .tora-home .course-card,
+    .tora-home .course-card .course-icon,
+    .tora-home .course-card .course-arrow {
+        transition: none !important;
+    }
+
+    .tora-home .course-card:hover {
+        transform: none;
+    }
+
+    .tora-home .course-card:hover::before {
+        animation: none !important;
+    }
+}
+/* =====================================================
+   AI TORA — LEARNING LIBRARIES
+   Theme: Cyberpunk / Neon Orange / Electric Cyan
+===================================================== */
+
+.continue-learning-card {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    margin: 30px 0;
+    padding: 25px;
+    border: 1px solid rgba(255, 107, 53, 0.5);
+    border-radius: 16px;
+    background:
+        linear-gradient(
+            120deg,
+            rgba(255, 107, 53, 0.10),
+            rgba(0, 246, 255, 0.035)
+        );
+}
+
+.continue-learning-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 58px;
+    width: 58px;
+    height: 58px;
+    border: 1px solid rgba(255, 107, 53, 0.55);
+    border-radius: 14px;
+    color: #ff6b35;
+    font-size: 30px;
+}
+
+.continue-learning-content {
+    flex: 1 1 230px;
+    min-width: 0;
+}
+
+.continue-learning-content h3 {
+    margin: 9px 0;
+    overflow-wrap: anywhere;
+}
+
+.continue-learning-content p {
+    color: var(--text-muted, #a0a8bb);
+    line-height: 1.7;
+}
+
+.continue-learning-meta {
+    display: inline-block;
+    margin-top: 8px;
+    color: #00f6ff;
+    font-family: "DM Mono", monospace;
+    font-size: 12px;
+}
+
+.learning-libraries {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.library-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(0, 246, 255, 0.17);
+    border-radius: 15px;
+    background: rgba(13, 17, 28, 0.88);
+}
+
+.library-summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 112px;
+    padding: 22px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.library-summary::-webkit-details-marker {
+    display: none;
+}
+
+.library-summary::marker {
+    content: "";
+}
+
+.library-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(0, 246, 255, 0.28);
+    border-radius: 12px;
+    color: #00f6ff;
+    background: rgba(0, 246, 255, 0.045);
+    font-size: 24px;
+}
+
+.library-information {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.library-title {
+    color: #f3f5fb;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.library-description {
+    color: #a0a8bb;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.library-count {
+    color: #ff8b61;
+    font-family: "DM Mono", monospace;
+    font-size: 11px;
+}
+
+.library-toggle {
+    flex: 0 0 auto;
+    color: #00f6ff;
+    font-size: 23px;
+}
+
+.library-card[open] {
+    border-color: rgba(0, 246, 255, 0.45);
+}
+
+.library-card[open] .library-toggle {
+    color: #ff6b35;
+}
+
+.library-card[open] .library-toggle::before {
+    content: "−";
+}
+
+.library-card[open] .library-toggle {
+    font-size: 0;
+}
+
+.library-card[open] .library-toggle::before {
+    font-size: 23px;
+}
+
+.library-course-list {
+    padding: 0 16px 16px;
+    border-top: 1px solid rgba(0, 246, 255, 0.12);
+}
+
+.library-course {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 17px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    color: inherit;
+    text-decoration: none;
+}
+
+.library-course:last-child {
+    border-bottom: 0;
+}
+
+.library-course-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    color: #ff8b61;
+    background: rgba(255, 107, 53, 0.08);
+    font-size: 19px;
+}
+
+.library-course-information {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.library-course-information strong {
+    color: #f3f5fb;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.library-course-information small {
+    color: #a0a8bb;
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.library-course-information .library-course-level {
+    color: #00f6ff;
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+}
+
+.library-course-arrow {
+    flex: 0 0 auto;
+    padding-top: 5px;
+    color: #00f6ff;
+}
+
+.library-empty {
+    padding: 15px 0;
+    color: #a0a8bb;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* WEBSITE-ONLY — REMOVE WHEN CONVERTING TO APP */
+@media (hover: hover) and (pointer: fine) {
+    .library-card,
+    .library-course,
+    .continue-learning-card {
+        transition:
+            border-color 180ms ease,
+            background-color 180ms ease;
+    }
+
+    .library-card:hover {
+        border-color: rgba(0, 246, 255, 0.42);
+    }
+
+    .library-course:hover {
+        background: rgba(0, 246, 255, 0.035);
+    }
+
+    .library-course:hover .library-course-arrow {
+        color: #ff6b35;
+    }
+}
+
+@media (max-width: 700px) {
+    .learning-libraries {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .continue-learning-card {
+        padding: 19px;
+    }
+
+    .continue-learning-card > .button {
+        width: 100%;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+
+    .library-summary {
+        padding: 18px;
+        gap: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .library-card,
+    .library-course,
+    .continue-learning-card {
+        transition: none;
+    }
+}
+
+/* FIX: Learning library expansion and title visibility */
+
+.learning-libraries {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.library-card {
+    align-self: start;
+    min-width: 0;
+    height: fit-content;
+    overflow: hidden;
+}
+
+/* Keep the library heading visible */
+.library-card > .library-summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 90px;
+    padding: 18px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.library-card > .library-summary::-webkit-details-marker {
+    display: none;
+}
+
+.library-card > .library-summary::marker {
+    content: "";
+}
+
+.library-icon,
+.library-toggle {
+    flex-shrink: 0;
+}
+
+.library-information {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.library-title {
+    display: block;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.library-description {
+    display: block;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.library-count {
+    display: block;
+    font-size: 0.8rem;
+}
+
+.library-toggle {
+    margin-left: auto;
+    transition: transform 0.2s ease;
+}
+
+.library-card[open] > .library-summary .library-toggle {
+    transform: rotate(45deg);
+}
+
+.library-course-list {
+    display: grid;
+    gap: 10px;
+    padding: 0 16px 16px;
+}
+
+.library-course {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.library-course-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.library-course-information strong,
+.library-course-information small {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 650px) {
+    .learning-libraries {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* WEBSITE-ONLY — REMOVE WHEN CONVERTING TO APP */
+@media (hover: hover) and (pointer: fine) {
+    .library-course {
+        transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .library-course:hover {
+        transform: translateX(3px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .library-toggle,
+    .library-course {
+        transition: none;
+    }
+}
+
+/* ======================================
+   AI TORA — CONTINUE LEARNING HUB
+====================================== */
+
+.resume-hub {
+    position: relative;
+    margin: 36px 0;
+    padding: 30px;
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        rgba(19, 25, 43, 0.96),
+        rgba(11, 16, 30, 0.98)
+    );
+
+    border: 1px solid rgba(93, 115, 153, 0.25);
+    border-radius: 22px;
+}
+
+.resume-hub-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 32px;
+}
+
+.resume-eyebrow {
+    color: #ff9a43;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.resume-hub-header h2 {
+    margin: 9px 0;
+    color: #f5f7ff;
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 800;
+}
+
+.resume-hub-header h2 span {
+    color: #ff8b35;
+}
+
+.resume-hub-header p {
+    margin: 0;
+    color: #9ba9c2;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.resume-hub-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+
+    background: rgba(255, 139, 53, 0.1);
+    border: 1px solid rgba(255, 139, 53, 0.28);
+    border-radius: 17px;
+
+    font-size: 27px;
+}
+
+.resume-group {
+    margin-top: 28px;
+}
+
+.resume-group-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.resume-group-heading h3 {
+    margin: 0;
+    color: #eef3ff;
+    font-size: 18px;
+    font-weight: 750;
+}
+
+.resume-group-heading > span {
+    color: #8292ad;
+    font-size: 12px;
+}
+
+.resume-course-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 225px), 1fr)
+    );
+    gap: 16px;
+}
+
+.resume-course-card {
+    min-width: 0;
+    padding: 20px;
+
+    background: rgba(27, 35, 56, 0.76);
+    border: 1px solid rgba(115, 135, 173, 0.2);
+    border-radius: 17px;
+
+    transition:
+        transform 0.22s ease,
+        border-color 0.22s ease,
+        background 0.22s ease;
+}
+
+.resume-course-card:hover {
+    transform: translateY(-4px);
+    background: rgba(34, 44, 69, 0.94);
+    border-color: rgba(255, 146, 66, 0.55);
+}
+
+.resume-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 19px;
+}
+
+.resume-course-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+
+    background: rgba(96, 221, 239, 0.09);
+    border: 1px solid rgba(96, 221, 239, 0.18);
+    border-radius: 13px;
+
+    font-size: 22px;
+}
+
+.resume-status {
+    color: #67e4ef;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.resume-course-card h4 {
+    margin: 0 0 8px;
+    color: #f1f4ff;
+    font-size: 17px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.resume-course-card p {
+    margin: 0 0 20px;
+    color: #9caac2;
+    font-size: 13px;
+}
+
+.resume-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    padding-top: 14px;
+    border-top: 1px solid rgba(120, 140, 176, 0.17);
+
+    color: #ffad68;
+    font-size: 13px;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.resume-action span {
+    font-size: 19px;
+    transition: transform 0.2s ease;
+}
+
+.resume-action:hover span {
+    transform: translateX(4px);
+}
+
+.resume-quiz-list {
+    display: grid;
+    gap: 12px;
+}
+
+.resume-quiz-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    padding: 16px;
+
+    background: rgba(25, 33, 53, 0.72);
+    border: 1px solid rgba(115, 135, 173, 0.19);
+    border-radius: 15px;
+}
+
+.resume-quiz-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 45px;
+    height: 45px;
+
+    background: rgba(255, 139, 53, 0.1);
+    border-radius: 13px;
+    font-size: 21px;
+}
+
+.resume-quiz-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.resume-quiz-info h4 {
+    margin: 0 0 6px;
+    color: #f2f5ff;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.resume-quiz-info p {
+    margin: 0;
+    color: #98a7c0;
+    font-size: 12px;
+}
+
+.resume-quiz-info strong {
+    color: #6be4ef;
+}
+
+.resume-quiz-action {
+    flex-shrink: 0;
+    padding: 9px 13px;
+
+    background: rgba(255, 139, 53, 0.1);
+    border: 1px solid rgba(255, 139, 53, 0.32);
+    border-radius: 9px;
+
+    color: #ffad68;
+    font-size: 12px;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.resume-quiz-action:hover {
+    background: #ff8b35;
+    color: #141824;
+}
+
+.resume-empty {
+    padding: 25px 18px;
+    text-align: center;
+
+    background: rgba(24, 32, 51, 0.55);
+    border: 1px dashed rgba(120, 145, 182, 0.28);
+    border-radius: 15px;
+}
+
+.resume-empty > span {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 29px;
+}
+
+.resume-empty h4 {
+    margin: 0 0 8px;
+    color: #edf2ff;
+    font-size: 15px;
+}
+
+.resume-empty p {
+    max-width: 390px;
+    margin: 0 auto;
+    color: #9baac2;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.resume-empty-small {
+    padding: 20px;
+}
+
+@media (max-width: 600px) {
+    .resume-hub {
+        padding: 20px 15px;
+        border-radius: 17px;
+    }
+
+    .resume-hub-header {
+        align-items: flex-start;
+        margin-bottom: 24px;
+    }
+
+    .resume-hub-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 22px;
+    }
+
+    .resume-group-heading h3 {
+        font-size: 16px;
+    }
+
+    .resume-quiz-card {
+        flex-wrap: wrap;
+    }
+
+    .resume-quiz-action {
+        margin-left: 60px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .resume-course-card,
+    .resume-action span {
+        transition: none;
+    }
+}
+
+/* AI Tora — New Cyber Neon Logo */
+
+.site-header .brand {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-shrink: 0;
+    margin-right: auto;
+}
+
+.site-header .brand-logo-image {
+    display: block;
+    width: 155px;
+    height: 84px;
+    object-fit: contain;
+    object-position: left center;
+    transition: filter 0.3s ease;
+}
+
+.site-header .brand:hover .brand-logo-image {
+    filter:
+        drop-shadow(0 0 5px rgba(67, 232, 239, 0.45))
+        drop-shadow(0 0 8px rgba(255, 107, 53, 0.25));
+}
+
+@media (max-width: 600px) {
+    .site-header .brand-logo-image {
+        width: 115px;
+        height: 44px;
+    }
+}
+
+/* ==========================================
+   AI TORA — NAVBAR SPACING FIX
+   ========================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    width: 100%;
+    min-height: 82px;
+    padding: 0 5%;
+
+    display: flex;
+    align-items: center;
+
+    box-sizing: border-box;
+
+    background: rgba(9, 11, 18, 0.88);
+    border-bottom: 1px solid rgba(180, 196, 220, 0.14);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.site-header .brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    margin-right: auto;
+}
+
+.site-header .brand-logo-image {
+    display: block;
+    width: 145px;
+    height: 70px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.site-header .primary-nav {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.site-header .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: 22px;
+}
+
+/* Responsive spacing */
+@media (max-width: 900px) {
+    .site-header {
+        padding: 0 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .site-header {
+        min-height: 70px;
+        padding: 0 16px;
+    }
+
+    .site-header .brand-logo-image {
+        width: 112px;
+        height: 44px;
+    }
+}
+
+/* =========================================================
+   PERSONALIZED HOMEPAGE CONTENT — additive styles only
+   Existing circuit background, hero, navigation and footer
+   rules above remain unchanged.
+   ========================================================= */
+.personal-dashboard,
+.personal-welcome { position: relative; z-index: 1; margin-top: 5.5rem; margin-bottom: 5.5rem; }
+.personal-section-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:1.5rem; margin-bottom:1.6rem; }
+.personal-section-heading h2,.personal-welcome h2 { margin:.45rem 0 .5rem; font-size:clamp(2rem,4vw,3.1rem); letter-spacing:-.045em; }
+.personal-section-intro,.personal-welcome p { color:var(--muted,#a8b2c7); max-width:620px; line-height:1.7; }
+.personal-view-link,.personal-text-link { color:var(--cyan,#65e6d2); text-decoration:none; font-weight:700; white-space:nowrap; }
+.personal-view-link:hover,.personal-text-link:hover { color:var(--orange,#ff9b54); }
+.personal-stat-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; margin:1.5rem 0; }
+.personal-stat-card,.personal-panel { border:1px solid rgba(120,165,205,.2); background:linear-gradient(145deg,rgba(18,27,43,.91),rgba(9,14,25,.88)); border-radius:20px; box-shadow:0 16px 42px rgba(0,0,0,.16); }
+.personal-stat-card { min-height:132px; padding:1.2rem 1.3rem; display:flex; flex-direction:column; gap:.35rem; }
+.personal-stat-icon { color:var(--cyan,#65e6d2); font-size:1.25rem; }
+.personal-stat-card strong { color:#fff; font-size:2rem; line-height:1.1; }
+.personal-stat-card>span:last-child { color:var(--muted,#a8b2c7); font-size:.88rem; }
+.personal-feature-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.personal-panel { padding:1.4rem; min-width:0; }
+.personal-panel-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:.7rem; }
+.personal-panel-heading h3 { margin:.25rem 0 0; color:#f4f7ff; font-size:1.22rem; }
+.personal-panel-kicker { color:var(--cyan,#65e6d2); font:500 .67rem 'DM Mono',monospace; letter-spacing:.12em; }
+.personal-panel-symbol { display:grid; place-items:center; width:40px; height:40px; flex:0 0 40px; border-radius:13px; color:var(--cyan,#65e6d2); background:rgba(0,220,235,.08); font-size:1.2rem; }
+.personal-panel-description { color:var(--muted,#a8b2c7); line-height:1.65; font-size:.91rem; }
+.personal-flashcard { margin-top:1rem; padding:1.2rem; border:1px solid rgba(0,220,235,.2); border-radius:15px; background:rgba(0,220,235,.045); }
+.flashcard-topic,.challenge-topic { color:var(--orange,#ff9b54); font:500 .68rem 'DM Mono',monospace; letter-spacing:.1em; text-transform:uppercase; }
+.flashcard-question,.challenge-question { color:#f4f7ff; font-size:1.02rem; line-height:1.55; font-weight:600; }
+.flashcard-answer { color:#b8c6d9; line-height:1.65; padding-top:.7rem; border-top:1px solid rgba(150,180,210,.16); }
+.personal-action-button { display:inline-flex; align-items:center; justify-content:center; margin-top:.65rem; padding:.72rem 1rem; border:1px solid rgba(0,220,235,.38); border-radius:10px; background:rgba(0,220,235,.1); color:#eaffff; font:600 .88rem 'Space Grotesk',sans-serif; text-decoration:none; cursor:pointer; }
+.personal-action-button:hover { background:rgba(0,220,235,.18); }
+.quick-quiz-meta { display:flex; flex-wrap:wrap; gap:.5rem; margin:1.1rem 0 .4rem; }
+.quick-quiz-meta span,.challenge-difficulty { padding:.38rem .62rem; border-radius:99px; color:#b9c8da; background:rgba(150,180,210,.09); font-size:.72rem; }
+.personal-empty-state { display:flex; flex-direction:column; align-items:flex-start; gap:.45rem; padding:1rem 0 .2rem; }
+.personal-empty-state>span { font-size:1.7rem; }
+.personal-empty-state strong { color:#eaf2ff; }
+.personal-empty-state p { color:var(--muted,#a8b2c7); font-size:.87rem; line-height:1.55; margin:0; }
+.personal-recommendation-list { display:grid; gap:.55rem; margin-top:.9rem; }
+.personal-recommendation { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.8rem .9rem; border-radius:12px; background:rgba(130,160,195,.07); text-decoration:none; }
+.personal-recommendation strong,.skill-tree-item strong { display:block; color:#eef5ff; font-size:.9rem; }
+.personal-recommendation small,.skill-tree-item small { display:block; color:var(--muted,#a8b2c7); margin-top:.25rem; font-size:.76rem; }
+.personal-recommendation b,.skill-tree-arrow { color:var(--cyan,#65e6d2); }
+.skill-tree-panel { margin-top:1rem; }
+.skill-tree-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; margin-top:1rem; }
+.skill-tree-item { display:flex; align-items:center; gap:.75rem; min-width:0; padding:.8rem; border-radius:13px; background:rgba(130,160,195,.07); text-decoration:none; }
+.skill-tree-item>span:nth-child(2) { min-width:0; flex:1; }
+.skill-tree-node { display:grid; place-items:center; width:38px; height:38px; flex:0 0 38px; border-radius:12px; background:rgba(0,220,235,.1); color:var(--cyan,#65e6d2); }
+.personal-bottom-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1rem; }
+.achievement-list { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem; }
+.achievement-badge { display:flex; align-items:center; gap:.45rem; padding:.55rem .7rem; border:1px solid rgba(255,180,90,.18); border-radius:11px; color:#dce6f4; font-size:.78rem; background:rgba(255,160,70,.06); }
+.achievement-badge b { color:var(--orange,#ff9b54); }
+.personal-welcome { padding:2.2rem; border:1px solid rgba(0,220,235,.2); border-radius:22px; background:linear-gradient(120deg,rgba(14,28,43,.95),rgba(17,18,34,.92)); }
+.personal-welcome .button { margin-top:.8rem; }
+@media(max-width:850px) { .personal-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .skill-tree-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { .personal-dashboard,.personal-welcome { margin-top:3.5rem; margin-bottom:3.5rem; } .personal-section-heading { align-items:flex-start; flex-direction:column; } .personal-feature-grid,.personal-bottom-grid { grid-template-columns:1fr; } .skill-tree-list { grid-template-columns:1fr; } .personal-panel { padding:1.1rem; } }
+
+
+/* =========================================================
+   AI TORA — PERSONAL DASHBOARD INTERACTION FIXES
+   ADDITIVE ONLY: existing styles above are left untouched.
+   ========================================================= */
+
+/* Keep the flashcard and quick-quiz panels at their own height.
+   Revealing a long flashcard answer must not stretch its neighbour. */
+.personal-feature-grid {
+    align-items: start;
+}
+
+.personal-feature-grid > .personal-panel {
+    align-self: start;
+    height: fit-content;
+    min-height: 0;
+}
+
+.personal-flashcard {
+    align-self: start;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.personal-flashcard [hidden],
+.flashcard-answer[hidden] {
+    display: none !important;
+}
+
+.flashcard-answer {
+    margin-top: .8rem;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.flashcard-answer pre,
+.flashcard-answer code {
+    max-width: 100%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Consistent hover, focus and pressed feedback for new dashboard actions. */
+.personal-action-button,
+.personal-recommendation,
+.personal-view-link,
+.personal-text-link {
+    transition:
+        transform .22s ease,
+        color .22s ease,
+        background .22s ease,
+        border-color .22s ease,
+        box-shadow .22s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .personal-action-button:hover {
+        transform: translateY(-3px);
+        border-color: rgba(67, 232, 239, .72);
+        background: rgba(67, 232, 239, .17);
+        box-shadow: 0 8px 24px rgba(0, 220, 235, .12);
+    }
+
+    .personal-recommendation:hover {
+        transform: translateX(4px);
+        background: rgba(67, 232, 239, .09);
+        box-shadow: 0 7px 20px rgba(0, 0, 0, .16);
+    }
+
+    .personal-stat-card,
+    .personal-panel {
+        transition: border-color .22s ease, box-shadow .22s ease;
+    }
+
+    .personal-stat-card:hover,
+    .personal-panel:hover {
+        border-color: rgba(67, 232, 239, .32);
+        box-shadow: 0 18px 44px rgba(0, 0, 0, .22), 0 0 18px rgba(67, 232, 239, .055);
+    }
+}
+
+.personal-action-button:focus-visible,
+.personal-recommendation:focus-visible,
+.personal-view-link:focus-visible,
+.personal-text-link:focus-visible {
+    outline: 2px solid var(--tora-cyan, #43e8ef);
+    outline-offset: 4px;
+}
+
+.personal-action-button:active {
+    transform: translateY(0) scale(.98);
+}
+
+/* =========================================================
+   AI TORA — DAILY CHALLENGE PAGE
+   Add these class names to the new daily_challenge.html page.
+   This block styles the page only; it does not alter the
+   homepage, navbar, footer, or circuit background.
+   ========================================================= */
+
+.daily-challenge-page {
+    position: relative;
+    z-index: 1;
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: clamp(36px, 6vw, 76px) 0 90px;
+    color: var(--tora-ink, #f5f7fb);
+}
+
+.challenge-hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(25px, 5vw, 52px);
+    border: 1px solid rgba(67, 232, 239, .24);
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at 88% 12%, rgba(67, 232, 239, .13), transparent 30%),
+        radial-gradient(circle at 8% 100%, rgba(255, 107, 53, .12), transparent 34%),
+        linear-gradient(135deg, rgba(18, 27, 43, .97), rgba(9, 14, 25, .96));
+    box-shadow: 0 22px 65px rgba(0, 0, 0, .25);
+}
+
+.challenge-hero::after {
+    content: "</>";
+    position: absolute;
+    right: clamp(20px, 6vw, 75px);
+    top: 50%;
+    transform: translateY(-50%) rotate(-8deg);
+    color: rgba(67, 232, 239, .075);
+    font: 800 clamp(70px, 12vw, 150px) var(--tora-mono, monospace);
+    pointer-events: none;
+}
+
+.challenge-hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.challenge-eyebrow,
+.challenge-topic {
+    color: var(--tora-cyan, #43e8ef);
+    font: 600 .7rem var(--tora-mono, monospace);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.challenge-hero h1 {
+    max-width: 760px;
+    margin: 14px 0 12px;
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    line-height: 1.04;
+    letter-spacing: -.055em;
+}
+
+.challenge-hero p {
+    max-width: 680px;
+    color: var(--tora-muted, #9ba5b7);
+    line-height: 1.8;
+}
+
+.challenge-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+    margin-top: 1.4rem;
+}
+
+.challenge-meta-row > span,
+.challenge-language-badge,
+.challenge-difficulty {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .48rem .78rem;
+    border: 1px solid rgba(150, 180, 210, .16);
+    border-radius: 999px;
+    background: rgba(150, 180, 210, .075);
+    color: #d4dfed;
+    font-size: .76rem;
+}
+
+.challenge-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr);
+    align-items: start;
+    gap: 1.2rem;
+    margin-top: 1.3rem;
+}
+
+.challenge-task-card,
+.challenge-workspace,
+.challenge-hint-panel,
+.challenge-result-panel {
+    min-width: 0;
+    padding: clamp(19px, 3vw, 28px);
+    border: 1px solid rgba(120, 165, 205, .2);
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(18, 27, 43, .94), rgba(9, 14, 25, .92));
+    box-shadow: 0 16px 42px rgba(0, 0, 0, .16);
+}
+
+.challenge-task-card h2,
+.challenge-workspace h2,
+.challenge-hint-panel h3,
+.challenge-result-panel h3 {
+    margin: .45rem 0 .8rem;
+    color: #f4f7ff;
+    font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+}
+
+.challenge-task-card p,
+.challenge-task-card li,
+.challenge-hint-panel p {
+    color: #b8c6d9;
+    line-height: 1.75;
+}
+
+.challenge-task-card ul,
+.challenge-task-card ol {
+    padding-left: 1.25rem;
+}
+
+.challenge-workspace textarea,
+.challenge-editor {
+    display: block;
+    width: 100%;
+    min-height: 300px;
+    resize: vertical;
+    padding: 1rem;
+    border: 1px solid rgba(67, 232, 239, .25);
+    border-radius: 13px;
+    outline: none;
+    background: #080d16;
+    color: #e9f5ff;
+    font: .88rem/1.7 var(--tora-mono, monospace);
+    tab-size: 4;
+}
+
+.challenge-workspace textarea:focus,
+.challenge-editor:focus {
+    border-color: var(--tora-cyan, #43e8ef);
+    box-shadow: 0 0 0 3px rgba(67, 232, 239, .09);
+}
+
+.challenge-output,
+.challenge-test-results {
+    min-height: 70px;
+    margin-top: 1rem;
+    padding: 1rem;
+    overflow-wrap: anywhere;
+    border: 1px solid rgba(150, 180, 210, .15);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, .22);
+    color: #c4d2e4;
+    font: .82rem/1.7 var(--tora-mono, monospace);
+    white-space: pre-wrap;
+}
+
+.challenge-button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .7rem;
+    margin-top: 1rem;
+}
+
+.challenge-submit-button,
+.challenge-secondary-button,
+.challenge-hint-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: .72rem 1.1rem;
+    border: 1px solid rgba(67, 232, 239, .38);
+    border-radius: 10px;
+    background: rgba(67, 232, 239, .12);
+    color: #eaffff;
+    font: 700 .88rem var(--tora-font, sans-serif);
+    cursor: pointer;
+    transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.challenge-secondary-button,
+.challenge-hint-button {
+    border-color: rgba(255, 107, 53, .35);
+    background: rgba(255, 107, 53, .08);
+    color: #ffe4d8;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .challenge-submit-button:hover,
+    .challenge-secondary-button:hover,
+    .challenge-hint-button:hover {
+        transform: translateY(-3px);
+        border-color: var(--tora-cyan, #43e8ef);
+        background: rgba(67, 232, 239, .2);
+        box-shadow: 0 9px 25px rgba(67, 232, 239, .12);
+    }
+
+    .challenge-secondary-button:hover,
+    .challenge-hint-button:hover {
+        border-color: var(--tora-orange, #ff6b35);
+        background: rgba(255, 107, 53, .16);
+        box-shadow: 0 9px 25px rgba(255, 107, 53, .1);
+    }
+}
+
+.challenge-submit-button:focus-visible,
+.challenge-secondary-button:focus-visible,
+.challenge-hint-button:focus-visible {
+    outline: 2px solid var(--tora-cyan, #43e8ef);
+    outline-offset: 3px;
+}
+
+.challenge-submit-button:active,
+.challenge-secondary-button:active,
+.challenge-hint-button:active {
+    transform: translateY(0) scale(.98);
+}
+
+.challenge-hint-panel,
+.challenge-result-panel {
+    margin-top: 1rem;
+}
+
+.challenge-result-panel.is-success {
+    border-color: rgba(67, 232, 239, .48);
+    box-shadow: 0 0 28px rgba(67, 232, 239, .08);
+}
+
+.challenge-result-panel.is-error {
+    border-color: rgba(255, 107, 53, .48);
+}
+
+.challenge-xp-reward {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    margin-top: .7rem;
+    padding: .55rem .8rem;
+    border: 1px solid rgba(255, 180, 90, .3);
+    border-radius: 999px;
+    background: rgba(255, 160, 70, .08);
+    color: #ffc18a;
+    font-weight: 800;
+}
+
+@media (max-width: 800px) {
+    .challenge-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .daily-challenge-page {
+        width: calc(100% - 30px);
+        padding-top: 30px;
+    }
+
+    .challenge-hero {
+        border-radius: 17px;
+    }
+
+    .challenge-hero::after {
+        right: 12px;
+        top: auto;
+        bottom: 4px;
+        transform: none;
+        font-size: 65px;
+    }
+
+    .challenge-workspace textarea,
+    .challenge-editor {
+        min-height: 240px;
+    }
+
+    .challenge-button-row > button,
+    .challenge-button-row > a {
+        flex: 1 1 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .personal-action-button,
+    .personal-recommendation,
+    .challenge-submit-button,
+    .challenge-secondary-button,
+    .challenge-hint-button {
+        transition: none !important;
+    }
+}
+
+
+/* =========================================================
+   AI TORA — FINAL PERSONAL DASHBOARD LAYOUT POLISH
+   Additive only. Existing navbar, footer and circuit styles
+   are intentionally untouched.
+   ========================================================= */
+.personal-feature-grid {
+    align-items: start !important;
+    grid-auto-rows: max-content;
+}
+.personal-feature-grid > .personal-panel {
+    align-self: start !important;
+    height: max-content;
+    min-height: 0 !important;
+}
+.personal-flashcard {
+    height: auto;
+}
+.flashcard-answer {
+    display: block;
+    max-height: 32rem;
+    overflow: auto;
+}
+.flashcard-answer[hidden] {
+    display: none !important;
+}
+.challenge-review-note {
+    display: block;
+    margin-top: .75rem;
+    color: #9ba9c3;
+    line-height: 1.55;
+}
+
+
+/* =========================================================
+   FLASHCARD QUIZ-STYLE POPUP + CHALLENGE SUCCESS POPUP
+   Additive styles only; existing site styling is preserved.
+   ========================================================= */
+.flashcard-dialog { width: min(680px, calc(100% - 2rem)); }
+.flashcard-deck-preview { padding: 1rem; border: 1px solid rgba(101,230,210,.2); border-radius: 14px; background: rgba(13,22,36,.55); }
+.flashcard-deck-count { display: inline-flex; margin-bottom: .45rem; color: #65e6d2; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.flashcard-deck-preview p { color: #aebbd0; line-height: 1.6; }
+.flashcard-modal-progress { margin: .8rem 0 1rem; color: #65e6d2; font: 700 .78rem 'DM Mono', monospace; letter-spacing: .12em; }
+.flashcard-modal-card { min-height: 220px; padding: 1.25rem; border: 1px solid rgba(101,230,210,.24); border-radius: 16px; background: linear-gradient(145deg, rgba(23,36,55,.96), rgba(12,19,32,.98)); }
+.flashcard-modal-card h4 { margin: .9rem 0 1rem; font-size: clamp(1.15rem, 3vw, 1.55rem); line-height: 1.45; }
+.flashcard-modal-answer { margin: 1rem 0; padding: 1rem; border-left: 3px solid #65e6d2; border-radius: 8px; background: rgba(101,230,210,.08); line-height: 1.65; }
+.flashcard-modal-answer[hidden], .flashcard-modal-card[hidden] { display: none !important; }
+.flashcard-modal-controls { display: flex; justify-content: space-between; gap: .8rem; margin-top: 1rem; }
+.flashcard-modal-controls button:disabled { opacity: .35; cursor: not-allowed; }
+.challenge-congrats-dialog { width: min(480px, calc(100% - 2rem)); text-align: center; }
+.challenge-congrats-content { display: grid; justify-items: center; gap: .8rem; padding: 1.2rem .5rem; }
+.challenge-congrats-icon { font-size: 3.4rem; filter: drop-shadow(0 0 18px rgba(255,190,80,.3)); }
+.challenge-congrats-content h2 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.2rem); }
+.challenge-congrats-content p { color: #b9c6d8; line-height: 1.6; }
+.challenge-congrats-xp { padding: .7rem 1.1rem; border: 1px solid rgba(255,190,80,.4); border-radius: 999px; color: #ffc18a; background: rgba(255,170,70,.1); font-size: 1.15rem; }
+@media (max-width: 560px) { .flashcard-modal-controls { flex-direction: column; } .flashcard-modal-controls button { width: 100%; } }

@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="description" content="Explore AI Tora quizzes, test your knowledge, and track your learning progress.">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Tora | Quizzes</title>
+
+    
+          <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+        <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/quizzes.css') }}">
+
+</head>
+
+<body class="quizzes-page">
+
+   
+
+    
+<header class="tora-header">
+
+    <div class="tora-header-container">
+
+        <!-- Logo -->
+        <a class="tora-brand"
+           href="{{ url_for('home') }}"
+           aria-label="AI Tora Home">
+
+            <img
+                src="{{ url_for('static', filename='images/ai-tora-logo.png') }}"
+                alt="AI Tora"
+                class="tora-brand-logo">
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+            class="tora-menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="tora-primary-nav"
+            aria-label="Open navigation menu">
+
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Main Navigation -->
+        <nav class="tora-primary-nav"
+             id="tora-primary-nav"
+             aria-label="Main navigation">
+
+            <a class="tora-nav-link"
+               href="{{ url_for('home') }}">Home</a>
+
+            <a class="tora-nav-link"
+               href="{{ url_for('ai_assistant') }}">🤖 AI Tutor</a>
+
+            <a class="tora-nav-link"
+               href="{{ url_for('learn') }}">Learn</a>
+
+            <a class="tora-nav-link active"
+               href="{{ url_for('quizzes') }}">Quizzes</a>
+
+            {% if session.get('account_id') %}
+                <a class="tora-nav-link"
+                   href="{{ url_for('leaderboard') }}">Leaderboard</a>
+
+                <a class="tora-nav-link"
+                   href="{{ url_for('profile') }}">Profile</a>
+            {% endif %}
+
+        </nav>
+
+        <!-- Right Corner: Guest Buttons Only -->
+        <div class="tora-header-actions">
+
+            {% if not session.get('account_id') %}
+
+                <a class="tora-sign-in"
+                   href="{{ url_for('login') }}">Sign In</a>
+
+                <a class="tora-get-started"
+                   href="{{ url_for('signup') }}">Get Started</a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</header>
+
+
+    <!-- =====================================================*
+
+*         HERO*
+
+*         ===================================================== -->
+
+    <main>
+
+        <section class="quiz-library-hero">
+
+            <div class="ai-grid"></div>
+
+            <div class="quiz-library-hero-container">
+
+                <div class="quiz-library-hero-content">
+
+                    <span class="ai-hero-badge">
+
+                        <span class="ai-badge-dot"></span>
+
+                        AI TORA · QUIZ LAB
+
+                    </span>
+
+                    <span class="quiz-library-kicker">
+
+                        TEST YOUR KNOWLEDGE
+
+                    </span>
+
+                    <h1>
+
+                        Choose a quiz.
+
+                        <span>Challenge yourself.</span>
+
+                    </h1>
+
+                    <p>
+
+                        Pick a topic you know, explore something new,
+
+                        and test what you've learned with AI Tora's
+
+                        AI-powered learning experience.
+
+                    </p>
+
+
+
+                    <!-- MINI STATS -->
+
+                    <div class="quiz-library-mini-stats">
+
+                        <div class="quiz-library-mini-stat">
+
+                            <strong>
+
+                                {{ topics|length }}
+
+                            </strong>
+
+                            <span>
+
+                                TOPICS
+
+                            </span>
+
+                        </div>
+
+
+
+                        <div class="quiz-library-mini-stat">
+
+                            <strong>
+
+                                {{ category_counts.values()|sum }}
+
+                            </strong>
+
+                            <span>
+
+                                QUESTIONS
+
+                            </span>
+
+                        </div>
+
+
+
+                        <div class="quiz-library-mini-stat">
+
+                            <strong>
+
+                                AI
+
+                            </strong>
+
+                            <span>
+
+                                LEARNING
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================*
+
+*                     AI VISUAL*
+
+*                     ================================================= -->
+
+                <div class="quiz-library-visual">
+
+                    <div class="quiz-library-orbit orbit-one"></div>
+
+                    <div class="quiz-library-orbit orbit-two"></div>
+
+                    <div class="quiz-library-orbit orbit-three"></div>
+
+
+
+                    <!-- FLOATING CARD -->
+
+                    <div class="quiz-floating-card quiz-floating-one">
+
+                        <span>
+
+                            QUESTIONS
+
+                        </span>
+
+                        <strong>
+
+                            {{ category_counts.values()|sum }}+
+
+                        </strong>
+
+                    </div>
+
+
+
+                    <div class="quiz-floating-card quiz-floating-two">
+
+                        <span>
+
+                            STATUS
+
+                        </span>
+
+                        <strong>
+
+                            READY
+
+                        </strong>
+
+                    </div>
+
+
+
+                    <div class="quiz-floating-card quiz-floating-three">
+
+                        <span>
+
+                            MODE
+
+                        </span>
+
+                        <strong>
+
+                            AI QUIZ
+
+                        </strong>
+
+                    </div>
+
+
+
+                    <!-- CORE -->
+
+                    <div class="quiz-library-core">
+
+                        <div class="quiz-core-header">
+
+                            <span class="quiz-core-dot"></span>
+
+                            QUIZ ENGINE
+
+                        </div>
+
+
+
+                        <div class="quiz-core-icon">
+
+                            ?
+
+                        </div>
+
+
+
+                        <div class="quiz-core-lines">
+
+                            <span></span>
+
+                            <span></span>
+
+                            <span></span>
+
+                        </div>
+
+
+
+                        <div class="quiz-core-status">
+
+                            SYSTEM READY
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================*
+
+*             QUIZ LIBRARY*
+
+*             ===================================================== -->
+
+        <section class="section quiz-library-section">
+
+            <div class="section-header quiz-library-heading">
+
+                <div>
+
+                    <span class="section-label">
+
+                        QUIZ LIBRARY
+
+                    </span>
+
+                    <h2>
+
+                        Explore all quizzes
+
+                    </h2>
+
+                </div>
+
+                <p>
+
+                    {{ topics|length }} topics available
+
+                </p>
+
+            </div>
+
+
+
+            {% if topics %}
+            <div class="quiz-search-wrap">
+                <label class="sr-only" for="quiz-topic-search">Search quiz topics</label>
+                <span class="quiz-search-icon" aria-hidden="true">⌕</span>
+                <input type="search" id="quiz-topic-search" class="quiz-topic-search"
+                       placeholder="Search all learning topics..." autocomplete="off"
+                       aria-controls="quiz-category-grid">
+                <span class="quiz-search-count" id="quiz-search-count" aria-live="polite">
+                    {{ topics|length }} topics
+                </span>
+            </div>
+
+            <div class="ai-quiz-category-grid" id="quiz-category-grid">
+                {% for topic in topics %}
+                    {% set category = topic.category %}
+                    {% set topic_name = topic.title %}
+                    {% set count = category_counts.get(category, 0) %}
+                    {% set unlocked = quiz_access.get(topic.id, quiz_access.get(category, false)) %}
+
+                    <article class="ai-quiz-category-card"
+                             data-quiz-topic="{{ (topic_name ~ ' ' ~ category)|lower }}">
+                        <div class="ai-quiz-card-top">
+                            <div class="ai-quiz-topic-icon">
+                                {{ topic.icon or (topic_name[:3]|upper) }}
+                            </div>
+                            <div class="ai-quiz-ready{% if not unlocked %} quiz-locked-status{% endif %}">
+                                <span></span>
+                                {{ "READY" if unlocked else "LOCKED" }}
+                            </div>
+                        </div>
+
+                        <div class="ai-quiz-card-content">
+                            <span class="ai-quiz-topic-type">LEARNING TOPIC</span>
+                            <h3>{{ topic_name }}</h3>
+                            <p>{{ topic.description or ("Test your knowledge of " ~ topic_name ~ " with focused questions.") }}</p>
+                        </div>
+
+                        <div class="ai-quiz-card-footer">
+                            <div class="quiz-question-count">
+                                <strong>{{ count }}</strong>
+                                <span>QUESTIONS</span>
+                            </div>
+
+                            <span class="quiz-auto-generation-status"
+                                  data-auto-quiz-topic="{{ topic.id }}"
+                                  data-current-count="{{ count }}"
+                                  aria-live="polite">
+                                {% if count >= 30 %}
+                                    30+ Questions Ready
+                                {% elif session.get('account_id') %}
+                                    {% if count == 0 %}AI is preparing 30 questions automatically…{% else %}AI is adding questions automatically…{% endif %}
+                                {% else %}
+                                    Sign in to prepare this quiz automatically
+                                {% endif %}
+                            </span>
+
+                            {% if unlocked %}
+                                <a href="{{ url_for('quiz', category=category) }}"
+                                   class="ai-quiz-start-btn">
+                                    Start Quiz <span class="quiz-arrow">→</span>
+                                </a>
+                            {% else %}
+                                <button type="button"
+                                        class="ai-quiz-start-btn quiz-locked-btn"
+                                        data-locked-quiz
+                                        data-topic="{{ topic_name }}">
+                                    Locked <span class="quiz-arrow">🔒</span>
+                                </button>
+                            {% endif %}
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+            <p class="quiz-no-search-results" id="quiz-no-search-results" hidden>
+                No topics match your search.
+            </p>
+            {% else %}
+            <div class="ai-quiz-empty">
+                <div class="quiz-empty-icon">?</div>
+                <h3>No learning topics found</h3>
+                <p>Add learning topics to your AI Tora learning database to show them here.</p>
+                <a href="{{ url_for('learn') }}" class="primary-btn">Start Learning →</a>
+            </div>
+            {% endif %}
+
+        </section>
+
+
+
+        <!-- =====================================================*
+
+*             LEARNING FLOW*
+
+*             ===================================================== -->
+
+        <section class="section quiz-learning-flow-section">
+
+            <div class="section-header center">
+
+                <div>
+
+                    <span class="section-label">
+
+                        AI LEARNING SYSTEM
+
+                    </span>
+
+                    <h2>
+
+                        Learn first. Then test yourself.
+
+                    </h2>
+
+                </div>
+
+                <p>
+
+                    AI Tora turns learning into a simple,
+
+                    repeatable journey.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="ai-quiz-learning-flow">
+
+
+
+                <!-- LEARN -->
+
+                <a
+
+                    href="{{ url_for('learn') }}"
+
+                    class="quiz-flow-card">
+
+                    <span class="quiz-flow-number">
+
+                        01
+
+                    </span>
+
+                    <span class="quiz-flow-icon">
+
+                        LEARN
+
+                    </span>
+
+                    <h3>
+
+                        Learn
+
+                    </h3>
+
+                    <p>
+
+                        Understand the concepts before
+
+                        taking the challenge.
+
+                    </p>
+
+                    <span class="quiz-flow-arrow">
+
+                        →
+
+                    </span>
+
+                </a>
+
+
+
+                <!-- PRACTICE -->
+
+                <a
+
+                    href="{{ url_for('practice') }}"
+
+                    class="quiz-flow-card">
+
+                    <span class="quiz-flow-number">
+
+                        02
+
+                    </span>
+
+                    <span class="quiz-flow-icon">
+
+                        PRACTICE
+
+                    </span>
+
+                    <h3>
+
+                        Practice
+
+                    </h3>
+
+                    <p>
+
+                        Strengthen your knowledge with
+
+                        focused questions.
+
+                    </p>
+
+                    <span class="quiz-flow-arrow">
+
+                        →
+
+                    </span>
+
+                </a>
+
+
+
+                <!-- QUIZ -->
+
+                <div class="quiz-flow-card active">
+
+                    <span class="quiz-flow-number">
+
+                        03
+
+                    </span>
+
+                    <span class="quiz-flow-icon">
+
+                        QUIZ
+
+                    </span>
+
+                    <h3>
+
+                        Quiz
+
+                    </h3>
+
+                    <p>
+
+                        Challenge yourself and measure
+
+                        your understanding.
+
+                    </p>
+
+                    <span class="quiz-flow-active">
+
+                        CURRENT STAGE
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- TRACK -->
+
+                <a
+
+                    href="{{ url_for('profile') }}"
+
+                    class="quiz-flow-card">
+
+                    <span class="quiz-flow-number">
+
+                        04
+
+                    </span>
+
+                    <span class="quiz-flow-icon">
+
+                        TRACK
+
+                    </span>
+
+                    <h3>
+
+                        Track
+
+                    </h3>
+
+                    <p>
+
+                        Follow your scores and keep
+
+                        improving over time.
+
+                    </p>
+
+                    <span class="quiz-flow-arrow">
+
+                        →
+
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================*
+
+*             BOTTOM CTA*
+
+*             ===================================================== -->
+
+        <section class="section">
+
+            <div class="quiz-library-cta">
+
+                <div class="quiz-cta-content">
+
+                    <span class="section-label">
+
+                        READY?
+
+                    </span>
+
+                    <h2>
+
+                        Pick a topic and see what you know.
+
+                    </h2>
+
+                    <p>
+
+                        There is always something new to learn.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="quiz-cta-actions">
+
+                    <a
+
+                        href="{{ url_for('learn') }}"
+
+                        class="primary-btn">
+
+                        Start Learning →
+
+                    </a>
+
+                    <a
+
+                        href="{{ url_for('practice') }}"
+
+                        class="secondary-btn">
+
+                        Practice First
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================================*
+
+*         FOOTER*
+
+*         ===================================================== -->
+
+    <footer class="ai-footer">
+
+        <div class="footer-container">
+
+            <div>
+
+                <a
+
+                    href="{{ url_for('home') }}"
+
+                    class="footer-logo">
+
+                    AI Tora<span>.</span>
+
+                </a>
+
+                <p class="footer-text">
+
+                    Learn. Practice. Quiz. Track your progress.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="footer-links">
+
+                <a href="{{ url_for('learn') }}">
+
+                    Learn
+
+                </a>
+
+
+
+
+
+                <a href="{{ url_for('quizzes') }}">
+
+                    Quiz
+
+                </a>
+
+
+
+            </div>
+
+        </div>
+
+
+
+        <div class="footer-bottom">
+
+            <p>
+
+                © 2026 AI Tora. Keep learning, keep growing.
+
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    
+   <div id="quiz-lock-message" class="quiz-lock-message" hidden>
+    <div class="quiz-lock-message-content">
+
+        <button type="button" class="quiz-popup-close"
+                id="close-quiz-lock-message" aria-label="Close">
+            ×
+        </button>
+
+        <div class="quiz-popup-icon">🔒</div>
+
+        <span class="quiz-popup-tag">ACCESS RESTRICTED</span>
+
+        <h2>QUIZ LOCKED<span>.</span></h2>
+
+        <p>
+            Complete the learning lessons and practice activities
+            for this topic to unlock your final quiz.
+        </p>
+
+        <div class="quiz-popup-status">
+            <span class="quiz-status-dot"></span>
+            <span>COMPLETE YOUR LEARNING PATH</span>
+        </div>
+
+        <button type="button" id="quiz-popup-ok">
+            UNDERSTOOD <span>→</span>
+        </button>
+
+    </div>
+</div>
+
+    <style>
+
+        .quiz-generate-btn {
+            background: #7651d6; color: #fff; border: 0; cursor: pointer;
+            padding: 10px 14px; border-radius: 10px; font: inherit;
+            font-size: .88rem; font-weight: 650; text-align: center;
+        }
+        .quiz-generate-btn:disabled { opacity: .65; cursor: wait; }
+        .quiz-bank-ready { color: #27845c; font-size: .82rem; font-weight: 700; }
+        .quiz-generation-message { margin: 10px 0; font-weight: 600; }
+        .quiz-auto-generation-status {
+            display: inline-block;
+            margin: 8px 0;
+            font-size: .82rem;
+            line-height: 1.4;
+            color: #756b91;
+        }
+        .quiz-auto-generating { color: #7651d6; }
+        .quiz-auto-generation-error { color: #b45309; }
+        .quiz-locked-status { opacity: .8; }
+        .quiz-locked-btn { cursor: pointer; font: inherit; }
+        .quiz-lock-message[hidden] { display: none !important; }
+        .quiz-lock-message {
+            position: fixed; inset: 0; z-index: 9999;
+            display: grid; place-items: center; padding: 20px;
+            background: rgba(20, 15, 38, .58);
+        }
+        .quiz-lock-message-content {
+            width: min(440px, 100%); padding: 28px;
+            border-radius: 20px; text-align: center;
+            background: #fff; color: #252039;
+            box-shadow: 0 18px 55px rgba(0,0,0,.22);
+        }
+        .quiz-lock-icon { display: block; font-size: 30px; margin-bottom: 12px; }
+        .quiz-lock-message-content p { margin: 0 0 20px; line-height: 1.6; }
+        .quiz-lock-message-content button {
+            border: 0; border-radius: 10px; padding: 11px 24px;
+            cursor: pointer; background: #7651d6; color: white;
+            font: inherit; font-weight: 600;
+        }
+    </style>
+   <script>
+(() => {
+    const popup = document.getElementById("quiz-lock-message");
+    const closeButton = document.getElementById("close-quiz-lock-message");
+    const okButton = document.getElementById("quiz-popup-ok");
+
+    if (!popup || !closeButton || !okButton) return;
+
+    function closePopup() {
+        popup.hidden = true;
+    }
+
+    document.querySelectorAll("[data-locked-quiz]").forEach(button => {
+        button.addEventListener("click", () => {
+            popup.hidden = false;
+            okButton.focus();
+        });
+    });
+
+    closeButton.addEventListener("click", closePopup);
+    okButton.addEventListener("click", closePopup);
+
+    popup.addEventListener("click", event => {
+        if (event.target === popup) closePopup();
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !popup.hidden) {
+            closePopup();
+        }
+    });
+
+
+    // Automatically prepare each topic quiz after the page opens.
+    // Requests are queued one-by-one to reduce Groq rate-limit failures.
+    const autoQuizStatuses = Array.from(
+        document.querySelectorAll("[data-auto-quiz-topic]")
+    );
+
+    const delay = milliseconds =>
+        new Promise(resolve => setTimeout(resolve, milliseconds));
+
+    async function autoPrepareTopicQuizzes() {
+        const pending = autoQuizStatuses.filter(status => {
+            const count = Number(status.dataset.currentCount || 0);
+            return count < 30 && status.dataset.autoQuizTopic;
+        });
+
+        if (!pending.length) return;
+
+        // Do not start generation for signed-out visitors.
+        if (pending.some(status => status.textContent.includes("Sign in"))) return;
+
+        for (const status of pending) {
+            const topicId = status.dataset.autoQuizTopic;
+            status.textContent = "Generating questions with AI…";
+            status.classList.add("quiz-auto-generating");
+
+            try {
+                const response = await fetch(`/api/prepare-topic-quiz/${topicId}`, {
+                    method: "POST",
+                    headers: { "X-Requested-With": "XMLHttpRequest" }
+                });
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || `Topic ${topicId} generation failed.`);
+                }
+
+                status.textContent = `${result.count} Questions Ready ✓`;
+                status.dataset.currentCount = String(result.count);
+                status.classList.remove("quiz-auto-generating");
+                status.classList.add("quiz-bank-ready");
+            } catch (error) {
+                console.error("AI Tora automatic quiz generation:", topicId, error);
+                status.textContent = "Could not generate now — will retry on next visit.";
+                status.title = error.message || "Groq generation failed";
+                status.classList.remove("quiz-auto-generating");
+                status.classList.add("quiz-auto-generation-error");
+            }
+
+            // Brief pause between topics; each API request is large (30 MCQs).
+            await delay(1200);
+        }
+    }
+
+    autoPrepareTopicQuizzes();
+
+    // Search all 48 topic cards.
+    const searchInput = document.getElementById("quiz-topic-search");
+    const cards = document.querySelectorAll("[data-quiz-topic]");
+    const searchCount = document.getElementById("quiz-search-count");
+    const noResults = document.getElementById("quiz-no-search-results");
+
+    if (searchInput) {
+        searchInput.addEventListener("input", () => {
+            const query = searchInput.value.trim().toLowerCase();
+            let visible = 0;
+
+            cards.forEach(card => {
+                const matches = card.dataset.quizTopic.includes(query);
+                card.hidden = !matches;
+                if (matches) visible++;
+            });
+
+            if (searchCount) {
+                searchCount.textContent =
+                    `${visible} ${visible === 1 ? "topic" : "topics"}`;
+            }
+            if (noResults) noResults.hidden = visible !== 0;
+        });
+    }
+})();
+</script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

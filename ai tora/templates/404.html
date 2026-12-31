@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="The page you are looking for could not be found. Return to AI Tora and continue your learning journey."
+    >
+
+    <meta name="theme-color" content="#6c5ce7">
+
+    <title>404 | AI Tora — Page Not Found</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+
+<body class="error-page-body">
+
+    <!-- =====================================================
+         NAVIGATION
+    ====================================================== -->
+
+    <nav class="navbar">
+
+        <div class="navbar-container">
+
+            <a
+                href="{{ url_for('home') }}"
+                class="logo"
+                aria-label="AI Tora home"
+            >
+                AI Tora<span>.</span>
+            </a>
+
+            <div class="nav-links">
+
+                <a href="{{ url_for('home') }}">
+                    Home
+                </a>
+
+                <a href="{{ url_for('learn') }}">
+                    Learn
+                </a>
+
+                <a href="{{ url_for('ai_assistant') }}">
+                    AI Tutor
+                </a>
+
+                <a href="{{ url_for('practice') }}">
+                    Practice
+                </a>
+
+                <a href="{{ url_for('quizzes') }}">
+                    Quizzes
+                </a>
+
+                <a href="{{ url_for('progress') }}">
+                    Progress
+                </a>
+
+                <a href="{{ url_for('leaderboard') }}">
+                    Leaderboard
+                </a>
+
+                <a href="{{ url_for('profile') }}">
+                    Profile
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =====================================================
+         404 ERROR PAGE
+    ====================================================== -->
+
+    <main class="ai-error-page">
+
+        <div
+            class="ai-error-grid"
+            aria-hidden="true"
+        ></div>
+
+        <div class="ai-error-container">
+
+            <!-- SYSTEM STATUS -->
+
+            <div class="ai-error-status">
+
+                <span
+                    class="ai-error-status-dot"
+                    aria-hidden="true"
+                ></span>
+
+                SYSTEM STATUS · PAGE NOT FOUND
+
+            </div>
+
+
+            <!-- =================================================
+                 ERROR VISUAL
+            ================================================== -->
+
+            <div
+                class="ai-error-visual"
+                aria-hidden="true"
+            >
+
+                <div class="ai-error-orbit orbit-one"></div>
+
+                <div class="ai-error-orbit orbit-two"></div>
+
+
+                <div class="ai-error-core">
+
+                    <div class="error-core-top">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+
+                    <div class="error-core-number">
+                        404
+                    </div>
+
+
+                    <div class="error-core-line"></div>
+
+
+                    <div class="error-core-text">
+                        SIGNAL LOST
+                    </div>
+
+                </div>
+
+
+                <!-- FLOATING INFORMATION CARDS -->
+
+                <div class="error-floating-card error-card-one">
+
+                    <span>01</span>
+
+                    ROUTE
+
+                </div>
+
+
+                <div class="error-floating-card error-card-two">
+
+                    <span>02</span>
+
+                    SEARCH
+
+                </div>
+
+
+                <div class="error-floating-card error-card-three">
+
+                    <span>03</span>
+
+                    RETURN
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 ERROR MESSAGE
+            ================================================== -->
+
+            <div class="ai-error-content">
+
+                <span class="ai-error-label">
+                    AI TORA · NAVIGATION SYSTEM
+                </span>
+
+
+                <h1>
+                    Oops! This page
+                    <span>got lost.</span>
+                </h1>
+
+
+                <p>
+                    Looks like this learning destination is missing.
+                    The page may have moved, the address may be
+                    incorrect, or the link may no longer be available.
+
+                    Don't worry — your learning journey doesn't
+                    have to stop here.
+                </p>
+
+
+                <!-- PRIMARY ACTIONS -->
+
+                <div class="ai-error-actions">
+
+                    <a
+                        href="{{ url_for('home') }}"
+                        class="btn btn-primary"
+                    >
+                        <span aria-hidden="true">←</span>
+                        Back to Home
+                    </a>
+
+
+                    <a
+                        href="{{ url_for('learn') }}"
+                        class="btn btn-outline"
+                    >
+                        Explore Learning
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                </div>
+
+
+                <!-- =================================================
+                     QUICK NAVIGATION
+                ================================================== -->
+
+                <div class="error-quick-links">
+
+                    <a href="{{ url_for('learn') }}">
+
+                        <span>01</span>
+
+                        Learn
+
+                    </a>
+
+
+                    <a href="{{ url_for('ai_assistant') }}">
+
+                        <span>02</span>
+
+                        AI Tutor
+
+                    </a>
+
+
+                    <a href="{{ url_for('practice') }}">
+
+                        <span>03</span>
+
+                        Practice
+
+                    </a>
+
+
+                    <a href="{{ url_for('quizzes') }}">
+
+                        <span>04</span>
+
+                        Quizzes
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="ai-footer">
+
+        <div class="footer-container">
+
+            <!-- BRAND -->
+
+            <div>
+
+                <a
+                    href="{{ url_for('home') }}"
+                    class="footer-logo"
+                >
+                    AI Tora<span>.</span>
+                </a>
+
+
+                <p class="footer-text">
+                    Learn. Practice. Create. Grow.
+                </p>
+
+
+                <p class="footer-text">
+                    Your journey to smarter learning starts here.
+                </p>
+
+            </div>
+
+
+            <!-- FOOTER NAVIGATION -->
+
+            <div class="footer-links">
+
+                <a href="{{ url_for('home') }}">
+                    Home
+                </a>
+
+                <a href="{{ url_for('learn') }}">
+                    Learn
+                </a>
+
+                <a href="{{ url_for('ai_assistant') }}">
+                    AI Tutor
+                </a>
+
+                <a href="{{ url_for('practice') }}">
+                    Practice
+                </a>
+
+                <a href="{{ url_for('quizzes') }}">
+                    Quizzes
+                </a>
+
+                <a href="{{ url_for('progress') }}">
+                    Progress
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- COPYRIGHT -->
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 AI Tora.
+                Keep learning, keep growing.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script
+        src="{{ url_for('static', filename='js/script.js') }}"
+    ></script>
+
+</body>
+
+</html>

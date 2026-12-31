@@ -1,0 +1,1025 @@
+/* =====================================================
+   AI TORA — CYBERPUNK LESSON PAGE
+   Existing AI Tora logo preserved
+   ===================================================== */
+
+:root {
+    --cyber-bg: #070914;
+    --cyber-panel: #11162b;
+
+    --cyber-text: #f1f4ff;
+    --cyber-muted: #9ba7c6;
+
+    --cyber-cyan: #73f7ff;
+    --cyber-violet: #b36bff;
+    --cyber-pink: #ff5bd6;
+    --cyber-green: #6dffb3;
+
+    --cyber-line: rgba(115, 247, 255, 0.2);
+
+    --cyber-radius: 18px;
+
+    --cyber-shadow:
+        0 0 32px rgba(115, 247, 255, 0.07),
+        0 0 50px rgba(179, 107, 255, 0.06);
+}
+
+
+/* RESET */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    color: var(--cyber-text);
+
+    background:
+        radial-gradient(
+            ellipse at 12% 0%,
+            rgba(112, 55, 210, 0.18),
+            transparent 36rem
+        ),
+        radial-gradient(
+            ellipse at 92% 15%,
+            rgba(0, 220, 255, 0.10),
+            transparent 32rem
+        ),
+        linear-gradient(
+            145deg,
+            #070914 0%,
+            #0a0d1b 52%,
+            #090817 100%
+        );
+
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+
+/* CYBER GRID BACKGROUND */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: -1;
+
+    opacity: 0.22;
+
+    background-image:
+        linear-gradient(
+            rgba(115, 247, 255, 0.045) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(115, 247, 255, 0.045) 1px,
+            transparent 1px
+        );
+
+    background-size: 42px 42px;
+
+    mask-image:
+        linear-gradient(to bottom, black, transparent 85%);
+}
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+textarea {
+    font: inherit;
+}
+
+
+/* =====================================================
+   NAVIGATION
+   ===================================================== */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    background: rgba(7, 9, 20, 0.90);
+
+    backdrop-filter: blur(18px);
+
+    border-bottom:
+        1px solid var(--cyber-line);
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.topbar-inner {
+    width: min(1160px, calc(100% - 40px));
+    min-height: 76px;
+
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+
+/* YOUR EXISTING AI TORA BRAND */
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 12px;
+
+    position: relative;
+
+    color: var(--cyber-text);
+
+    text-decoration: none;
+}
+
+/* Do not create a fake logo before the real image. */
+.brand::before {
+    content: none !important;
+    display: none !important;
+}
+
+
+/* Load your existing logo file. */
+
+.brand img {
+    display: block;
+
+    width: 48px;
+    height: 48px;
+
+    object-fit: contain;
+
+    flex: 0 0 48px;
+
+    filter:
+        drop-shadow(
+            0 0 10px rgba(115, 247, 255, 0.22)
+        );
+}
+
+
+/* AI Tora text beside your logo */
+
+.brand .brand-name {
+    color: var(--cyber-text);
+
+    font-size: 1.22rem;
+    font-weight: 850;
+
+    letter-spacing: -0.035em;
+
+    text-shadow:
+        0 0 20px rgba(115, 247, 255, 0.15);
+}
+
+
+/* Back to lessons link */
+
+.top-link {
+    color: var(--cyber-muted);
+
+    font-size: 0.92rem;
+    font-weight: 700;
+
+    transition:
+        color 0.2s ease,
+        text-shadow 0.2s ease;
+}
+
+.top-link:hover {
+    color: var(--cyber-cyan);
+
+    text-shadow:
+        0 0 14px rgba(115, 247, 255, 0.5);
+}
+
+
+/* =====================================================
+   PAGE LAYOUT
+   ===================================================== */
+
+.page {
+    width: min(930px, calc(100% - 36px));
+
+    margin: 36px auto 72px;
+}
+
+
+/* Breadcrumbs */
+
+.breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+
+    color: var(--cyber-muted);
+    font-size: 0.9rem;
+}
+
+.breadcrumbs a {
+    color: var(--cyber-cyan);
+
+    transition: color 0.2s ease;
+}
+
+.breadcrumbs a:hover {
+    color: var(--cyber-pink);
+}
+
+
+/* =====================================================
+   LESSON HEADER
+   ===================================================== */
+
+.lesson-heading {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    padding: clamp(26px, 5vw, 48px);
+
+    margin-bottom: 24px;
+
+    border:
+        1px solid rgba(179, 107, 255, 0.32);
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(19, 24, 48, 0.97),
+            rgba(22, 13, 43, 0.92)
+        );
+
+    box-shadow: var(--cyber-shadow);
+}
+
+
+/* Decorative cyber ring — not a logo */
+
+.lesson-heading::before {
+    content: "";
+
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    right: -90px;
+    top: -125px;
+
+    z-index: -1;
+
+    border:
+        1px solid rgba(115, 247, 255, 0.28);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 24px rgba(115, 247, 255, 0.025),
+        0 0 0 50px rgba(179, 107, 255, 0.025),
+        0 0 65px rgba(115, 247, 255, 0.1);
+}
+
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 5px 12px;
+
+    border:
+        1px solid rgba(115, 247, 255, 0.3);
+
+    border-radius: 999px;
+
+    color: var(--cyber-cyan);
+
+    background:
+        rgba(115, 247, 255, 0.07);
+
+    font-size: 0.74rem;
+    font-weight: 850;
+
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.eyebrow::before {
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--cyber-green);
+
+    box-shadow:
+        0 0 12px var(--cyber-green);
+}
+
+
+h1 {
+    margin: 17px 0 9px;
+
+    max-width: 760px;
+
+    font-size: clamp(1.9rem, 5vw, 3rem);
+    line-height: 1.15;
+
+    letter-spacing: -0.045em;
+
+    background:
+        linear-gradient(
+            95deg,
+            #ffffff 15%,
+            var(--cyber-cyan) 58%,
+            #d9a5ff 100%
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+}
+
+.subtitle {
+    margin: 0;
+
+    color: var(--cyber-muted);
+}
+
+
+/* =====================================================
+   LESSON CONTENT PANELS
+   ===================================================== */
+
+.content-card {
+    position: relative;
+
+    margin: 20px 0;
+
+    padding: clamp(21px, 4vw, 32px);
+
+    border:
+        1px solid rgba(156, 174, 225, 0.15);
+
+    border-radius: var(--cyber-radius);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(18, 23, 44, 0.94),
+            rgba(12, 15, 31, 0.96)
+        );
+
+    box-shadow: var(--cyber-shadow);
+
+    transition:
+        border-color 0.22s ease,
+        transform 0.22s ease,
+        box-shadow 0.22s ease;
+}
+
+.content-card:hover {
+    border-color:
+        rgba(115, 247, 255, 0.28);
+
+    box-shadow:
+        0 0 30px rgba(115, 247, 255, 0.055),
+        0 12px 36px rgba(0, 0, 0, 0.15);
+}
+
+
+.content-card h2 {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 0 0 16px;
+
+    color: var(--cyber-text);
+
+    font-size: 1.12rem;
+    letter-spacing: -0.02em;
+}
+
+
+.lesson-text {
+    color: #cbd3ec;
+
+    white-space: pre-wrap;
+}
+
+
+/* =====================================================
+   CODE BLOCKS
+   ===================================================== */
+
+pre {
+    margin: 0;
+
+    padding: 20px;
+
+    overflow-x: auto;
+
+    border:
+        1px solid rgba(115, 247, 255, 0.19);
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            rgba(115, 247, 255, 0.025) 1px,
+            transparent 1px
+        ),
+        #080b17;
+
+    background-size: 100% 28px;
+
+    color: #bafaff;
+
+    font:
+        0.93rem/1.75
+        "Cascadia Code",
+        Consolas,
+        "Courier New",
+        monospace;
+
+    tab-size: 4;
+}
+
+pre code {
+    color: inherit;
+}
+
+
+/* Expected output */
+
+.output-box {
+    padding: 16px 18px;
+
+    border:
+        1px solid rgba(109, 255, 179, 0.23);
+
+    border-left:
+        3px solid var(--cyber-green);
+
+    border-radius: 12px;
+
+    background:
+        rgba(109, 255, 179, 0.045);
+
+    color: var(--cyber-green);
+
+    white-space: pre-wrap;
+
+    font-family:
+        "Cascadia Code",
+        Consolas,
+        "Courier New",
+        monospace;
+}
+
+
+/* Key takeaways */
+
+.takeaways {
+    padding-left: 23px;
+
+    margin-bottom: 0;
+
+    color: #cbd3ec;
+}
+
+.takeaways li {
+    padding-left: 4px;
+    margin: 8px 0;
+}
+
+.takeaways li::marker {
+    color: var(--cyber-cyan);
+}
+
+
+/* =====================================================
+   SHOW SOLUTION
+   ===================================================== */
+
+.solution-card {
+    cursor: pointer;
+}
+
+.solution-card summary {
+    color: var(--cyber-cyan);
+
+    font-weight: 800;
+
+    outline: none;
+}
+
+.solution-card[open] summary {
+    margin-bottom: 18px;
+}
+
+.solution-card summary:focus-visible {
+    outline: 2px solid var(--cyber-cyan);
+    outline-offset: 5px;
+
+    border-radius: 4px;
+}
+
+
+/* =====================================================
+   NOTES
+   ===================================================== */
+
+.notes-area {
+    display: block;
+
+    width: 100%;
+    min-height: 155px;
+
+    padding: 15px 16px;
+
+    resize: vertical;
+
+    border:
+        1px solid rgba(156, 174, 225, 0.25);
+
+    border-radius: 13px;
+
+    outline: none;
+
+    color: var(--cyber-text);
+
+    background:
+        rgba(5, 8, 19, 0.75);
+
+    line-height: 1.65;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.notes-area::placeholder {
+    color: #687391;
+}
+
+.notes-area:focus {
+    border-color: var(--cyber-cyan);
+
+    box-shadow:
+        0 0 0 3px rgba(115, 247, 255, 0.09),
+        0 0 22px rgba(115, 247, 255, 0.06);
+}
+
+
+.notes-actions {
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 14px;
+}
+
+
+/* Buttons */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 11px 18px;
+
+    border: 1px solid transparent;
+    border-radius: 11px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+
+/* Cyan button */
+
+.btn-primary {
+    color: #071019;
+
+    background:
+        linear-gradient(
+            100deg,
+            var(--cyber-cyan),
+            #9fffd9
+        );
+
+    box-shadow:
+        0 0 22px rgba(115, 247, 255, 0.13);
+}
+
+.btn-primary:hover {
+    box-shadow:
+        0 0 28px rgba(115, 247, 255, 0.28);
+}
+
+
+/* Violet button */
+
+.btn-secondary {
+    color: #e0d0ff;
+
+    border-color:
+        rgba(179, 107, 255, 0.28);
+
+    background:
+        rgba(179, 107, 255, 0.09);
+}
+
+.btn-secondary:hover {
+    background:
+        rgba(179, 107, 255, 0.17);
+}
+
+
+.note-status {
+    color: var(--cyber-green);
+    font-size: 0.9rem;
+}
+
+
+/* =====================================================
+   PREVIOUS / NEXT NAVIGATION
+   ===================================================== */
+
+.lesson-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 14px;
+
+    margin-top: 28px;
+}
+
+.nav-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 46px;
+
+    padding: 11px 16px;
+
+    border:
+        1px solid rgba(115, 247, 255, 0.22);
+
+    border-radius: 12px;
+
+    color: var(--cyber-text);
+
+    background:
+        rgba(17, 22, 43, 0.82);
+
+    font-weight: 800;
+
+    transition:
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.nav-button:hover {
+    transform: translateY(-2px);
+
+    border-color: var(--cyber-cyan);
+
+    color: var(--cyber-cyan);
+
+    box-shadow:
+        0 0 22px rgba(115, 247, 255, 0.08);
+}
+
+.nav-button.disabled {
+    opacity: 0.38;
+    pointer-events: none;
+}
+
+.lesson-count {
+    color: var(--cyber-muted);
+
+    font-size: 0.88rem;
+    text-align: center;
+
+    white-space: nowrap;
+}
+
+
+/* Flash messages */
+
+.flash-message {
+    margin-bottom: 16px;
+
+    padding: 12px 15px;
+
+    border:
+        1px solid rgba(255, 91, 214, 0.28);
+
+    border-radius: 12px;
+
+    background:
+        rgba(255, 91, 214, 0.07);
+
+    color: #ffc1ee;
+}
+
+
+/* Keyboard focus */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--cyber-cyan);
+    outline-offset: 4px;
+}
+
+
+/* =====================================================
+   RESPONSIVE DESIGN
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+    .topbar-inner {
+        width: calc(100% - 28px);
+        min-height: 66px;
+    }
+
+    .brand {
+        gap: 9px;
+    }
+
+    .brand img {
+        width: 40px;
+        height: 40px;
+
+        flex-basis: 40px;
+    }
+
+    .brand .brand-name {
+        font-size: 1.05rem;
+    }
+
+    .top-link {
+        font-size: 0.82rem;
+    }
+
+    .page {
+        width: calc(100% - 24px);
+        margin-top: 24px;
+    }
+
+    .lesson-heading {
+        border-radius: 19px;
+    }
+
+    .content-card {
+        border-radius: 15px;
+    }
+
+    .lesson-navigation {
+        align-items: stretch;
+    }
+
+    .nav-button {
+        padding: 10px 12px;
+        font-size: 0.88rem;
+    }
+
+    .lesson-count {
+        display: none;
+    }
+
+}
+
+
+/* Reduce motion when requested by the device */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+}
+
+
+/* =====================================================
+   LESSON READING EXPERIENCE — WIDE DESKTOP + RESPONSIVE
+   Keeps the existing AI Tora cyberpunk theme and components.
+   ===================================================== */
+
+/* Give lesson content the available laptop width instead of
+   keeping it inside the old narrow 930px column. */
+.lesson-detail-page .page {
+    width: min(1600px, calc(100% - 64px));
+    max-width: none;
+    margin: 30px auto 64px;
+}
+
+.lesson-detail-page .lesson-heading,
+.lesson-detail-page .content-card {
+    width: 100%;
+}
+
+.lesson-detail-page .content-card {
+    padding: clamp(26px, 3vw, 42px);
+}
+
+/* Clearer, stronger reading typography on laptop screens. */
+.lesson-detail-page .lesson-text {
+    color: #e2e8ff;
+    font-size: clamp(1.08rem, 1.08vw, 1.24rem);
+    font-weight: 600;
+    line-height: 1.9;
+    letter-spacing: 0.005em;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.lesson-detail-page .content-card h2 {
+    font-size: clamp(1.2rem, 1.4vw, 1.45rem);
+    font-weight: 850;
+    line-height: 1.35;
+}
+
+.lesson-detail-page .takeaways {
+    color: #e2e8ff;
+    font-size: clamp(1.04rem, 1vw, 1.18rem);
+    font-weight: 600;
+    line-height: 1.85;
+}
+
+.lesson-detail-page .takeaways li {
+    margin: 11px 0;
+}
+
+.lesson-detail-page .output-box {
+    font-size: clamp(0.98rem, 0.95vw, 1.1rem);
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.lesson-detail-page pre {
+    max-width: 100%;
+    font-size: clamp(0.9rem, 0.9vw, 1.02rem);
+}
+
+/* Larger tablet screens: use nearly the full available width. */
+@media (max-width: 1024px) {
+    .lesson-detail-page .page {
+        width: calc(100% - 40px);
+        margin-top: 26px;
+    }
+
+    .lesson-detail-page .content-card {
+        padding: 26px;
+    }
+
+    .lesson-detail-page .lesson-text {
+        font-size: 1.08rem;
+        line-height: 1.82;
+    }
+}
+
+/* Phones and small tablets: comfortable text, compact spacing,
+   no horizontal page overflow. */
+@media (max-width: 680px) {
+    .lesson-detail-page .page {
+        width: calc(100% - 28px);
+        margin: 20px auto 42px;
+    }
+
+    .lesson-detail-page .lesson-heading {
+        padding: 23px 19px;
+        margin-bottom: 18px;
+    }
+
+    .lesson-detail-page .content-card {
+        margin: 15px 0;
+        padding: 20px 17px;
+        border-radius: 15px;
+    }
+
+    .lesson-detail-page .lesson-text {
+        font-size: 1rem;
+        font-weight: 550;
+        line-height: 1.78;
+        letter-spacing: 0;
+    }
+
+    .lesson-detail-page .content-card h2 {
+        gap: 8px;
+        margin-bottom: 13px;
+        font-size: 1.08rem;
+    }
+
+    .lesson-detail-page .takeaways {
+        padding-left: 21px;
+        font-size: 0.98rem;
+        line-height: 1.75;
+    }
+
+    .lesson-detail-page pre {
+        padding: 15px;
+        font-size: 0.84rem;
+        line-height: 1.65;
+        white-space: pre;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .lesson-detail-page .output-box {
+        padding: 14px;
+        font-size: 0.9rem;
+        line-height: 1.7;
+    }
+
+    .lesson-detail-page .lesson-navigation {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .lesson-detail-page .nav-button {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: 10px 9px;
+        font-size: 0.86rem;
+        text-align: center;
+    }
+}
+
+@media (max-width: 380px) {
+    .lesson-detail-page .page {
+        width: calc(100% - 22px);
+    }
+
+    .lesson-detail-page .content-card {
+        padding: 17px 14px;
+    }
+
+    .lesson-detail-page .lesson-text {
+        font-size: 0.96rem;
+    }
+}

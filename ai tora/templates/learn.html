@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Explore programming, artificial intelligence, computer science, and technology with AI Tora's structured learning platform."
+    >
+
+    <meta name="theme-color" content="#090b12">
+
+    <title>AI Tora | Courses</title>
+
+    <!-- Existing global stylesheet -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <!-- Learn page stylesheet -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/learn.css') }}"
+    >
+      <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/navbar.css') }}"
+>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}">
+
+</head>
+
+<body class="tora-learn">
+
+
+<!-- =========================================================
+     NAVIGATION BAR — AI TORA
+========================================================= -->
+
+<!-- Shared AI Tora navigation -->
+<header class="tora-header">
+    <div class="tora-header-container">
+        <a class="tora-brand" href="{{ url_for('home') }}" aria-label="AI Tora Home">
+            <img
+                src="{{ url_for('static', filename='images/ai-tora-logo.png') }}"
+                alt="AI Tora"
+                class="tora-brand-logo">
+        </a>
+
+        <button
+            class="tora-menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="tora-primary-nav"
+            aria-label="Open navigation menu">
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="tora-primary-nav" id="tora-primary-nav" aria-label="Main navigation">
+            <a class="tora-nav-link" href="{{ url_for('home') }}">Home</a>
+            <a class="tora-nav-link" href="{{ url_for('ai_assistant') }}">🤖 AI Tutor</a>
+            <a class="tora-nav-link active" href="{{ url_for('learn') }}" aria-current="page">Learn</a>
+            <a class="tora-nav-link" href="{{ url_for('quizzes') }}">Quizzes</a>
+
+            {% if session.get('account_id') %}
+                <a class="tora-nav-link" href="{{ url_for('leaderboard') }}">Leaderboard</a>
+                <a class="tora-nav-link" href="{{ url_for('profile') }}">Profile</a>
+            {% endif %}
+        </nav>
+
+        <div class="tora-header-actions">
+            {% if not session.get('account_id') %}
+                <a class="tora-sign-in" href="{{ url_for('login') }}">Sign In</a>
+                <a class="tora-get-started" href="{{ url_for('signup') }}">Get Started</a>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+
+<!-- =========================================================
+     MAIN WEBSITE CONTENT
+========================================================= -->
+
+<main>
+
+
+    <!-- =====================================================
+         LEARNING HERO
+    ====================================================== -->
+
+    <section class="ai-hero">
+
+        <div
+            class="ai-grid"
+            aria-hidden="true"
+        ></div>
+
+
+        <div class="ai-hero-container">
+
+
+            <!-- HERO TEXT -->
+
+            <div class="ai-hero-content">
+
+                <div class="ai-hero-badge">
+
+                    <span
+                        class="ai-status-dot"
+                        aria-hidden="true"
+                    ></span>
+
+                    AI TORA LEARNING LAB
+
+                </div>
+
+
+                <h1>
+                    Learn smarter.
+                    <br>
+                    <span>Build your future.</span>
+                </h1>
+
+
+                <p>
+                    Explore programming, artificial intelligence,
+                    computer science, and modern technology through
+                    a structured learning experience designed to
+                    help you understand concepts and build real skills.
+                </p>
+
+
+                <!-- HERO ACTIONS -->
+
+                <div class="hero-actions">
+
+                    <a
+                        href="#topics"
+                        class="btn btn-primary"
+                    >
+                        Explore Topics
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                    <a
+                        href="{{ url_for('practice_category', category='Python Programming') }}"
+                        class="btn btn-secondary"
+                    >
+                        Start Practicing
+                    </a>
+
+                </div>
+
+
+                <!-- HERO STATISTICS -->
+
+                <div class="ai-hero-mini-stats">
+
+                    <div>
+
+                        <strong>
+                            {{ topics|length }}
+                        </strong>
+
+                        <span>
+                            Learning Topics
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            04
+                        </strong>
+
+                        <span>
+                            Learning Stages
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            AI
+                        </strong>
+
+                        <span>
+                            Powered Experience
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 AI LEARNING VISUAL
+            ================================================== -->
+
+            <div class="hero-visual">
+
+                <div class="learn-ai-orbit">
+
+
+                    <!-- ORBIT RINGS -->
+
+                    <div
+                        class="learn-orbit-ring learn-ring-one"
+                        aria-hidden="true"
+                    ></div>
+
+                    <div
+                        class="learn-orbit-ring learn-ring-two"
+                        aria-hidden="true"
+                    ></div>
+
+
+                    <!-- ORBIT PARTICLES -->
+
+                    <div
+                        class="learn-orbit-dot learn-dot-one"
+                        aria-hidden="true"
+                    ></div>
+
+                    <div
+                        class="learn-orbit-dot learn-dot-two"
+                        aria-hidden="true"
+                    ></div>
+
+
+
+                    <!-- AI CORE -->
+
+                    <div class="learn-ai-core">
+
+                        <div class="learn-core-top">
+
+                            <span
+                                class="learn-core-status"
+                                aria-hidden="true"
+                            ></span>
+
+                            <span>
+                                AI SYSTEM
+                            </span>
+
+                        </div>
+
+
+                        <div class="learn-core-icon">
+                            AI
+                        </div>
+
+
+                        <div class="learn-core-lines">
+
+                            <span></span>
+                            <span></span>
+                            <span></span>
+
+                        </div>
+
+
+                        <div class="learn-core-label">
+                            LEARNING ENGINE
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- FLOATING CARD: PROGRAMMING -->
+
+                    <div class="learn-floating-card learn-card-one">
+
+                        <span class="learn-card-icon">
+                            &lt;/&gt;
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Code
+                            </strong>
+
+                            <small>
+                                Build skills
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- FLOATING CARD: AI -->
+
+                    <div class="learn-floating-card learn-card-two">
+
+                        <span class="learn-card-icon">
+                            ML
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                AI / ML
+                            </strong>
+
+                            <small>
+                                Explore intelligence
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- FLOATING CARD: DATABASE -->
+
+                    <div class="learn-floating-card learn-card-three">
+
+                        <span class="learn-card-icon">
+                            DB
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Data
+                            </strong>
+
+                            <small>
+                                Understand systems
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         LEARNING TOPICS
+    ====================================================== -->
+
+    <section
+        class="section ai-learn-topics-section"
+        id="topics"
+    >
+
+
+        <!-- SECTION HEADER -->
+
+        <div class="section-header">
+
+            <div>
+
+                <span class="section-label">
+                    LEARNING LIBRARY
+                </span>
+
+
+                <h2>
+                    What do you want to learn?
+                </h2>
+
+
+                <p>
+                    Choose a technology or computer science topic
+                    and start building your knowledge from the
+                    fundamentals.
+                </p>
+
+            </div>
+
+
+            <div class="badge badge-primary">
+
+                {{ topics|length }} Topics
+
+            </div>
+
+        </div>
+
+<!-- CYBER NEON COURSE SEARCH -->
+<div class="course-search-container">
+
+    <div class="course-search-heading">
+        <span class="course-search-label">
+            <span class="course-live-dot"></span>
+            KNOWLEDGE DATABASE
+        </span>
+
+        <h2>Find your <span>next skill.</span></h2>
+
+        <p>Search courses, explore new topics, and choose your next learning path.</p>
+    </div>
+
+    <div class="course-search-box">
+        <span class="course-search-icon" aria-hidden="true">⌕</span>
+
+        <input
+            type="search"
+            id="courseSearch"
+            placeholder="Search Python, Artificial Intelligence, Web Development..."
+            aria-label="Search learning courses"
+            autocomplete="off"
+        >
+
+        <span class="course-search-shortcut">SEARCH</span>
+    </div>
+
+    <div class="course-search-status" id="courseSearchStatus" aria-live="polite">
+        Explore all available courses
+    </div>
+
+</div>
+
+        <!-- =================================================
+             TOPIC GRID
+
+             Each topic opens its learning page.
+             It does not directly start a quiz.
+        ================================================== -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.getElementById("courseSearch");
+    const status = document.getElementById("courseSearchStatus");
+    const courseGrid = document.querySelector(".ai-learn-topic-grid");
+
+    if (!searchInput || !status || !courseGrid) {
+        return;
+    }
+
+    const courseCards = Array.from(
+        courseGrid.querySelectorAll(".ai-learn-topic-card")
+    );
+
+    if (!courseCards.length) {
+        status.textContent = "No courses are available yet.";
+        return;
+    }
+
+    const emptyMessage = document.createElement("div");
+    emptyMessage.className = "course-search-empty";
+    emptyMessage.hidden = true;
+
+    emptyMessage.innerHTML = `
+        <h3>No matching courses found</h3>
+        <p>Try another keyword, such as Python, AI, or Web Development.</p>
+    `;
+
+    courseGrid.appendChild(emptyMessage);
+
+    function searchCourses() {
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        courseCards.forEach(function (card) {
+            const searchableText = card.textContent.toLowerCase();
+            const matches = searchableText.includes(query);
+
+            card.classList.toggle(
+                "course-search-hidden",
+                !matches
+            );
+
+            if (matches) {
+                visibleCount++;
+            }
+        });
+
+        emptyMessage.hidden = visibleCount !== 0;
+
+        if (query === "") {
+            status.textContent =
+                `${visibleCount} courses available. Explore your next skill.`;
+        } else {
+            status.textContent =
+                `${visibleCount} matching course${visibleCount === 1 ? "" : "s"} found.`;
+        }
+    }
+
+    searchInput.addEventListener("input", searchCourses);
+});
+</script>
+       <!-- TOPIC GRID -->
+<div class="ai-learn-topic-grid">
+
+    {% for topic in topics %}
+
+    <a
+        href="{{ url_for('learn_topic', topic_id=topic.id) }}"
+        class="ai-learn-topic-card"
+    >
+
+        <!-- TOPIC ICON -->
+        <div class="ai-learn-topic-top">
+
+            <div class="ai-learn-topic-icon">
+                {{ topic.icon }}
+            </div>
+
+            <span class="ai-topic-arrow" aria-hidden="true">
+                →
+            </span>
+
+        </div>
+
+        <!-- TOPIC LEVEL -->
+        <div class="ai-topic-level-row">
+
+            <span class="
+                {% if topic.level == 'Intermediate' %}
+                    ai-level-intermediate
+                {% elif topic.level == 'Advanced' %}
+                    ai-level-advanced
+                {% else %}
+                    ai-level-beginner
+                {% endif %}
+            ">
+                {{ topic.level }}
+            </span>
+
+            <span class="ai-topic-signal">
+                <i aria-hidden="true"></i>
+                READY
+            </span>
+
+        </div>
+
+        <!-- TOPIC TITLE -->
+        <h3>{{ topic.title }}</h3>
+
+        <!-- TOPIC DESCRIPTION -->
+        <p>{{ topic.description }}</p>
+
+        <!-- TOPIC FOOTER -->
+        <div class="ai-topic-footer">
+
+            <span>{{ topic.category }}</span>
+
+            <span>
+                Start learning
+                <span aria-hidden="true">→</span>
+            </span>
+
+        </div>
+
+    </a>
+
+    {% else %}
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state">
+
+        <div class="empty-state-icon" aria-hidden="true">
+            📚
+        </div>
+
+        <h2>Your learning journey starts here</h2>
+
+        <p>
+            Learning topics will appear here when
+            they become available.
+        </p>
+
+        <a href="{{ url_for('quizzes') }}" class="btn btn-primary">
+            Explore Quizzes
+            <span aria-hidden="true">→</span>
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+    
+
+
+
+    <!-- =====================================================
+         FOUR-STAGE LEARNING SYSTEM
+    ====================================================== -->
+
+    <section
+        class="section ai-learning-system-section"
+        id="learning-system"
+    >
+
+
+        <!-- SECTION HEADER -->
+
+        <div class="section-header center">
+
+            <div>
+
+                <span class="section-label">
+                    AI TORA LEARNING SYSTEM
+                </span>
+
+
+                <h2>
+                    One system. Four stages.
+                </h2>
+
+
+                <p>
+                    Build your knowledge step by step.
+                    Learn concepts, practise your skills,
+                    test your understanding, and track your progress.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- LEARNING STAGES -->
+
+        <div class="ai-learning-system">
+
+
+            <!-- STAGE 01: LEARN -->
+
+            <div class="ai-system-card">
+
+                <div class="ai-system-number">
+                    01
+                </div>
+
+
+                <div
+                    class="ai-system-icon"
+                    aria-hidden="true"
+                >
+                    ◈
+                </div>
+
+
+                <span class="ai-system-label">
+                    UNDERSTAND
+                </span>
+
+
+                <h3>
+                    Learn
+                </h3>
+
+
+                <p>
+                    Explore lessons, understand important
+                    terminology, and build a strong foundation
+                    before moving to advanced concepts.
+                </p>
+
+            </div>
+
+
+
+            <!-- STAGE 02: PRACTICE -->
+
+            <div class="ai-system-card">
+
+                <div class="ai-system-number">
+                    02
+                </div>
+
+
+                <div
+                    class="ai-system-icon"
+                    aria-hidden="true"
+                >
+                    &lt;/&gt;
+                </div>
+
+
+                <span class="ai-system-label">
+                    APPLY
+                </span>
+
+
+                <h3>
+                    Practice
+                </h3>
+
+
+                <p>
+                    Apply what you have learned through
+                    focused questions and practical exercises.
+                </p>
+
+            </div>
+
+
+
+            <!-- STAGE 03: QUIZ -->
+
+            <div class="ai-system-card">
+
+                <div class="ai-system-number">
+                    03
+                </div>
+
+
+                <div
+                    class="ai-system-icon"
+                    aria-hidden="true"
+                >
+                    ✓
+                </div>
+
+
+                <span class="ai-system-label">
+                    TEST
+                </span>
+
+
+                <h3>
+                    Take a Quiz
+                </h3>
+
+
+                <p>
+                    Challenge yourself with quizzes and
+                    check how well you understand each topic.
+                </p>
+
+            </div>
+
+
+
+            <!-- STAGE 04: TRACK PROGRESS -->
+
+            <div class="ai-system-card">
+
+                <div class="ai-system-number">
+                    04
+                </div>
+
+
+                <div
+                    class="ai-system-icon"
+                    aria-hidden="true"
+                >
+                    ↗
+                </div>
+
+
+                <span class="ai-system-label">
+                    ANALYZE
+                </span>
+
+
+                <h3>
+                    Track Progress
+                </h3>
+
+
+                <p>
+                    Review your results, recognize your strengths,
+                    and identify the concepts you need to practise.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         SMART LEARNING SECTION
+    ====================================================== -->
+
+    <section class="section ai-smart-learning">
+
+        <div class="ai-smart-panel">
+
+
+            <!-- LEFT CONTENT -->
+
+            <div class="ai-smart-content">
+
+                <span class="section-label">
+                    SMART LEARNING
+                </span>
+
+
+                <h2>
+                    Don't just memorize.
+                    <br>
+                    <span>Understand the system.</span>
+                </h2>
+
+
+                <p>
+                    AI Tora brings learning and assessment
+                    together in a structured experience.
+                    Study a concept, practise it, test yourself,
+                    and use your results to decide what to learn next.
+                </p>
+
+
+
+                <!-- SMART LEARNING POINTS -->
+
+                <div class="ai-smart-points">
+
+
+                    <!-- POINT 01 -->
+
+                    <div class="ai-smart-point">
+
+                        <span>
+                            01
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Build foundations
+                            </strong>
+
+                            <p>
+                                Start with clear explanations
+                                before attempting questions.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- POINT 02 -->
+
+                    <div class="ai-smart-point">
+
+                        <span>
+                            02
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Practise actively
+                            </strong>
+
+                            <p>
+                                Strengthen your understanding
+                                through focused exercises.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- POINT 03 -->
+
+                    <div class="ai-smart-point">
+
+                        <span>
+                            03
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Measure your progress
+                            </strong>
+
+                            <p>
+                                Use your results to identify
+                                strengths and areas for improvement.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- RIGHT VISUAL -->
+
+            <div class="ai-smart-visual">
+
+                <div class="smart-screen">
+
+
+                    <!-- SCREEN HEADER -->
+
+                    <div class="smart-screen-header">
+
+                        <span
+                            class="smart-window-dot"
+                            aria-hidden="true"
+                        ></span>
+
+                        <span
+                            class="smart-window-dot"
+                            aria-hidden="true"
+                        ></span>
+
+                        <span
+                            class="smart-window-dot"
+                            aria-hidden="true"
+                        ></span>
+
+
+                        <span class="smart-screen-title">
+                            learning_engine.exe
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- SCREEN CONTENT -->
+
+                    <div class="smart-screen-body">
+
+
+                        <div class="smart-line">
+
+                            <span>01</span>
+
+                            <div></div>
+
+                        </div>
+
+
+                        <div class="smart-line">
+
+                            <span>02</span>
+
+                            <div></div>
+
+                        </div>
+
+
+                        <div class="smart-line">
+
+                            <span>03</span>
+
+                            <div></div>
+
+                        </div>
+
+
+                        <div class="smart-line active">
+
+                            <span>04</span>
+
+                            <div></div>
+
+                        </div>
+
+
+
+                        <!-- DECORATIVE PROGRESS VISUAL -->
+
+                        <div class="smart-progress">
+
+                            <div class="smart-progress-label">
+
+                                <span>
+                                    Learning progress
+                                </span>
+
+                                <span>
+                                    65%
+                                </span>
+
+                            </div>
+
+
+                            <div
+                                class="smart-progress-bar"
+                                role="img"
+                                aria-label="Illustrative learning progress: 65 percent"
+                            >
+
+                                <span></span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         FINAL CALL TO ACTION
+    ====================================================== -->
+
+    <section class="section ai-final-section">
+
+        <div class="ai-final-cta">
+
+            <div
+                class="ai-cta-glow"
+                aria-hidden="true"
+            ></div>
+
+
+            <div class="ai-cta-content">
+
+                <span class="section-label">
+                    READY WHEN YOU ARE
+                </span>
+
+
+                <h2>
+                    Choose a topic.
+                    <br>
+                    Start building.
+                </h2>
+
+
+                <p>
+                    Your next skill starts with one small step.
+                    Pick a topic and begin learning with AI Tora.
+                </p>
+
+
+                <div class="hero-actions">
+
+                    <a
+                        href="#topics"
+                        class="btn btn-primary"
+                    >
+                        Explore Topics
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+
+                    <a
+                        href="{{ url_for('practice_category', category='Python Programming') }}"
+                        class="btn btn-secondary"
+                    >
+                        Practise Now
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+
+<!-- Shared AI Tora footer -->
+<footer class="tora-shared-footer">
+    <div class="tora-shared-footer-inner">
+        <div class="tora-shared-footer-brand">
+            <a href="{{ url_for('home') }}" aria-label="AI Tora home">
+                <img
+                    class="tora-shared-footer-logo"
+                    src="{{ url_for('static', filename='images/ai-tora-logo.png') }}"
+                    alt="">
+                <span>AI Tora<span class="tora-shared-footer-period">.</span></span>
+            </a>
+            <p>Learn smarter. Build your future.</p>
+        </div>
+
+        <nav class="tora-shared-footer-links" aria-label="Footer navigation">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('learn') }}">Learn</a>
+            <a href="{{ url_for('ai_assistant') }}">AI Tutor</a>
+            <a href="{{ url_for('quizzes') }}">Quizzes</a>
+            {% if session.get('account_id') %}
+                <a href="{{ url_for('leaderboard') }}">Leaderboard</a>
+                <a href="{{ url_for('profile') }}">Profile</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Sign In</a>
+                <a href="{{ url_for('signup') }}">Get Started</a>
+            {% endif %}
+        </nav>
+
+        <p class="tora-shared-footer-copy">
+            © {{ now.year if now is defined else 2026 }} AI Tora. Learn, practise, and grow.
+        </p>
+    </div>
+</footer>
+
+
+
+<!-- =========================================================
+     EXISTING JAVASCRIPT
+========================================================= -->
+
+<script
+    src="{{ url_for('static', filename='js/script.js') }}"
+></script>
+
+
+</body>
+</html>

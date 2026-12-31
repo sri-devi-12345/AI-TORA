@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Tutor | AI Tora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/ai_assistant.css') }}">
+</head>
+
+<body>
+
+    <!-- Rename Conversation Dialog -->
+    <div id="renameDialog" class="custom-dialog-overlay" hidden>
+        <div class="custom-dialog" role="dialog"
+             aria-modal="true" aria-labelledby="renameDialogTitle">
+
+            <h3 id="renameDialogTitle">Rename conversation</h3>
+            <p>Give your conversation a new name.</p>
+
+            <input
+                type="text"
+                id="renameInput"
+                maxlength="100"
+                placeholder="Enter conversation name"
+            >
+
+            <div class="custom-dialog-actions">
+                <button type="button" id="cancelRename">Cancel</button>
+                <button type="button" id="confirmRename">
+                    Save changes
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Delete Confirmation Dialog -->
+    <div id="deleteDialog" class="custom-dialog-overlay" hidden>
+        <div class="custom-dialog" role="dialog"
+             aria-modal="true" aria-labelledby="deleteDialogTitle">
+
+            <h3 id="deleteDialogTitle">Delete conversation?</h3>
+
+            <p id="deleteDialogMessage">
+                This conversation and its messages will be permanently deleted.
+            </p>
+
+            <div class="custom-dialog-actions">
+                <button type="button" id="cancelDelete">Cancel</button>
+
+                <button type="button"
+                        id="confirmDelete"
+                        class="danger-button">
+                    Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="ai-app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <!-- Sidebar Header -->
+            <div class="sidebar-top">
+
+                <a href="{{ url_for('home') }}" class="brand">
+
+                    <img
+                        src="{{ url_for('static', filename='images/ai-tora-logo.png') }}"
+                        alt="AI Tora Logo"
+                        class="ai-tora-sidebar-logo"
+                    >
+
+                    <span>AI <strong>Tora</strong></span>
+
+                </a>
+
+                <button
+                    class="icon-button mobile-close"
+                    id="closeSidebar"
+                    aria-label="Close sidebar">
+                    ✕
+                </button>
+
+            </div>
+
+
+            <!-- New Chat Button -->
+            <button class="new-chat-button" id="newChatButton">
+
+                <span>＋</span>
+                <span>New chat</span>
+
+            </button>
+
+
+            <!-- Chat History -->
+            <div class="sidebar-label">
+                YOUR LEARNING SPACE
+            </div>
+
+            <div class="chat-history" id="chatHistory">
+
+                <div class="history-empty" id="historyEmpty">
+                    Your conversations will appear here.
+                </div>
+
+            </div>
+
+
+            <!-- Sidebar Footer -->
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-avatar">
+                    ✦
+                </div>
+
+                <div class="sidebar-user">
+
+                    <strong>AI Tora</strong>
+
+                    <span>Your learning companion</span>
+
+                </div>
+
+                <a
+                    href="{{ url_for('home') }}"
+                    class="home-link"
+                    title="Back to home">
+                    ↗
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- SIDEBAR RESIZER -->
+        <div
+            class="sidebar-resizer"
+            id="sidebarResizer"
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="Resize sidebar"
+            tabindex="0"
+            title="Drag to resize sidebar">
+        </div>
+
+
+        <!-- MOBILE SIDEBAR OVERLAY -->
+        <div
+            class="sidebar-overlay"
+            id="sidebarOverlay">
+        </div>
+
+
+        <!-- MAIN CHAT AREA -->
+        <main class="chat-main">
+
+
+            <!-- CHAT HEADER -->
+            <header class="chat-header">
+
+                <div class="header-left">
+
+                    <button
+                        class="icon-button menu-button"
+                        id="openSidebar"
+                        aria-label="Open sidebar">
+                        ☰
+                    </button>
+
+                    <div>
+
+                        <div class="header-title" id="chatTitle">
+                            AI Tutor
+                        </div>
+
+                        <div class="header-subtitle">
+
+                            <span class="status-dot"></span>
+
+                            Ready to help you learn
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="header-right">
+
+                    <span class="topic-badge">
+                        ✦ Learning mode
+                    </span>
+
+                </div>
+
+            </header>
+
+
+            <!-- CHAT SCROLL AREA -->
+            <section class="chat-scroll" id="chatScroll">
+
+
+                <!-- WELCOME SCREEN -->
+                <div class="welcome-screen" id="welcomeScreen">
+
+
+                    <!-- Welcome Orb -->
+                    <div class="welcome-orb">
+
+                        <span>✦</span>
+
+                        <div class="orb-spark spark-one">
+                            ✧
+                        </div>
+
+                        <div class="orb-spark spark-two">
+                            ✦
+                        </div>
+
+                    </div>
+
+
+                    <!-- Welcome Heading -->
+                    <div class="welcome-eyebrow">
+                        YOUR PERSONAL LEARNING COMPANION
+                    </div>
+
+                    <h1>
+                        Hey there!<br>
+
+                        <span>What are we learning today?</span>
+                    </h1>
+
+
+                    <p class="welcome-description">
+                        Ask questions, understand difficult concepts,
+                        explore code, and build your skills one step at a time.
+                    </p>
+
+
+                    <!-- SUGGESTION CARDS -->
+                    <div class="suggestion-grid">
+
+
+                        <!-- Python -->
+                        <button
+                            class="suggestion-card"
+                            data-prompt="Teach me Python programming from the beginning.">
+
+                            <span class="suggestion-icon purple">
+                                ⌘
+                            </span>
+
+                            <span class="suggestion-title">
+                                Learn Python
+                            </span>
+
+                            <span class="suggestion-description">
+                                Start coding from scratch
+                            </span>
+
+                            <span class="suggestion-arrow">
+                                ↗
+                            </span>
+
+                        </button>
+
+
+                        <!-- Artificial Intelligence -->
+                        <button
+                            class="suggestion-card"
+                            data-prompt="Explain artificial intelligence in simple English with examples.">
+
+                            <span class="suggestion-icon pink">
+                                ✧
+                            </span>
+
+                            <span class="suggestion-title">
+                                Explore AI
+                            </span>
+
+                            <span class="suggestion-description">
+                                Understand intelligent systems
+                            </span>
+
+                            <span class="suggestion-arrow">
+                                ↗
+                            </span>
+
+                        </button>
+
+
+                        <!-- Web Development -->
+                        <button
+                            class="suggestion-card"
+                            data-prompt="Teach me HTML and CSS by helping me build a simple webpage.">
+
+                            <span class="suggestion-icon blue">
+                                ⌘
+                            </span>
+
+                            <span class="suggestion-title">
+                                Build a website
+                            </span>
+
+                            <span class="suggestion-description">
+                                Learn web development
+                            </span>
+
+                            <span class="suggestion-arrow">
+                                ↗
+                            </span>
+
+                        </button>
+
+
+                        <!-- SQL -->
+                        <button
+                            class="suggestion-card"
+                            data-prompt="Explain SQL databases with beginner-friendly examples and practice questions.">
+
+                            <span class="suggestion-icon orange">
+                                ◇
+                            </span>
+
+                            <span class="suggestion-title">
+                                Understand SQL
+                            </span>
+
+                            <span class="suggestion-description">
+                                Learn databases step by step
+                            </span>
+
+                            <span class="suggestion-arrow">
+                                ↗
+                            </span>
+
+                        </button>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- CHAT MESSAGES -->
+                <div
+                    class="messages"
+                    id="messages"
+                    aria-live="polite">
+                </div>
+
+
+            </section>
+
+
+            <!-- MESSAGE INPUT AREA -->
+            <footer class="composer-area">
+
+
+                <!-- Message Composer -->
+                <div class="composer" id="composer">
+
+
+                    <!-- Text Input -->
+                    <textarea
+                        id="messageInput"
+                        rows="1"
+                        maxlength="5000"
+                        placeholder="Ask AI Tora anything about your learning..."
+                        aria-label="Your message">
+                    </textarea>
+
+
+                    <!-- Composer Toolbar -->
+                    <div class="composer-toolbar">
+
+
+                        <!-- Keyboard Hint -->
+                        <div class="composer-hint">
+
+                            <span class="keyboard-icon">
+                                ↵
+                            </span>
+
+                            <span>
+                                Enter to send · Shift + Enter for a new line
+                            </span>
+
+                        </div>
+
+
+                        <!-- Composer Actions -->
+                        <div class="composer-actions">
+
+
+                            <!-- Character Counter -->
+                            <span
+                                class="character-count"
+                                id="characterCount">
+                                0 / 5000
+                            </span>
+
+
+                            <!-- Send Button -->
+                            <button
+                                class="send-button"
+                                id="sendButton"
+                                aria-label="Send message"
+                                disabled>
+
+                                <span>↑</span>
+
+                            </button>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- AI Disclaimer -->
+                <p class="disclaimer">
+                    AI Tora can make mistakes. Check important information
+                    and test generated code before using it.
+                </p>
+
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- AI TORA CHAT JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='js/ai_assistant.js') }}"></script>
+
+</body>
+</html>

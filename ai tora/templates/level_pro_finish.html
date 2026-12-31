@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Level Complete | AI Tora</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/final-challenge.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}">
+</head>
+<body>
+    {% include 'navbar.html' %}
+    <main class="fc-page">
+        <section class="fc-success-card">
+            <div class="fc-trophy" aria-hidden="true">🏆</div>
+            <p class="fc-eyebrow">AI TORA · PRO LEVEL</p>
+            <h1>You did it!</h1>
+            <p class="fc-lead">You have completed every Pro module and passed its practice quizzes in <strong>{{ topic.title }}</strong>.</p>
+            <div class="fc-rule-note">
+                <span>✓</span>
+                <p>Your Pro achievement stands on its own. You do <strong>not</strong> need to complete Beginner, Intermediate or Advanced first.</p>
+            </div>
+            <div class="fc-next-box">
+                <span class="fc-next-label">YOUR NEXT MISSION</span>
+                <h2>The Pro Final Challenge</h2>
+                <p>15 AI-generated questions with code-output, debugging, multiple-select, true/false, fill-in-the-blank and real-world scenarios.</p>
+                <div class="fc-stats-row">
+                    <span>15 questions</span><span>Mixed formats</span><span>Pass above 70%</span>
+                </div>
+                <a class="fc-button fc-button-primary" href="{{ url_for('level_path_final_challenge', topic_id=topic.id) }}">Start final challenge <span>→</span></a>
+            </div>
+            <a class="fc-text-link" href="{{ url_for('level_learning_path', topic_id=topic.id) }}">← Review Pro learning path</a>
+        </section>
+    </main>
+    {% include 'footer.html' %}
+    <script>
+        const menuButton = document.querySelector('.tora-menu-toggle');
+        const primaryNav = document.querySelector('.tora-primary-nav');
+        if (menuButton && primaryNav) menuButton.addEventListener('click', () => {
+            const open = menuButton.getAttribute('aria-expanded') === 'true';
+            menuButton.setAttribute('aria-expanded', String(!open));
+            primaryNav.classList.toggle('is-open', !open);
+        });
+    </script>
+</body>
+</html>

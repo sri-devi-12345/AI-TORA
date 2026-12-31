@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title> AI Tora  | Quiz</title>
+
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/quiz.css') }}">
+          <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/navbar.css') }}"
+>
+</head>
+
+<body class="quiz-page">
+
+
+
+
+    <!-- QUIZ WORKSPACE -->
+    <main class="ai-quiz-workspace">
+
+        <!-- BACK + STATUS -->
+        <div class="quiz-workspace-top">
+
+            <a href="{{ url_for('quizzes') }}"
+               class="quiz-back-link">
+                <span>←</span>
+                Back to Quizzes
+            </a>
+
+            <div class="quiz-live-status">
+                <span class="quiz-live-dot"></span>
+                LIVE SESSION
+            </div>
+
+        </div>
+
+
+        <!-- QUIZ HEADER -->
+        <section class="ai-quiz-header">
+
+            <div class="quiz-header-content">
+
+                <div class="ai-hero-badge">
+                    <span class="ai-badge-dot"></span>
+                    AI LEARNING LAB
+                </div>
+
+                <span class="quiz-topic-label">
+                    {{ selected_category or "GENERAL QUIZ" }}
+                </span>
+
+                <h1>
+                    Test your
+                    <span>knowledge.</span>
+                </h1>
+
+                <p>
+                    Think carefully, choose the best answer,
+                    and track your progress as you learn.
+                </p>
+
+            </div>
+
+
+           
+
+            
+
+        </section>
+
+
+        <!-- QUIZ PROGRESS -->
+        <section class="ai-quiz-progress">
+
+            <div class="quiz-progress-top">
+
+                <div class="quiz-question-counter">
+
+                    <span class="counter-icon">
+                        ◈
+                    </span>
+
+                    <span id="question-count">
+                        Question 1 / {{ questions|length }}
+                    </span>
+
+                </div>
+
+                <span id="progress-percent">
+                    0%
+                </span>
+
+            </div>
+
+
+            <div class="ai-quiz-progress-track">
+
+                <div id="quiz-progress-fill"
+                     class="ai-quiz-progress-fill">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUESTION AREA -->
+        <section class="ai-question-card">
+
+            <!-- TECH HEADER -->
+            <div class="question-card-header">
+
+                <div class="question-system">
+
+                    <span class="system-dot"></span>
+
+                    <span>
+                        QUESTION NODE
+                    </span>
+
+                </div>
+
+                <span id="question-category"
+                      class="question-category">
+                    {{ selected_category or "Quiz" }}
+                </span>
+
+            </div>
+
+
+            <!-- QUESTION -->
+            <div class="question-content">
+
+                <div class="question-number-display">
+                    Q
+                </div>
+
+                <h2 id="question">
+                    Loading question...
+                </h2>
+
+            </div>
+
+
+            <!-- ANSWERS -->
+            <div class="ai-answers-section">
+
+                <div class="answers-heading">
+                    SELECT ONE ANSWER
+                </div>
+
+                <div id="answers"
+                     class="answers-container">
+                </div>
+
+            </div>
+
+
+            <!-- HINT -->
+            <div class="ai-hint-area">
+
+                <button type="button"
+                        id="hint-btn"
+                        class="ai-hint-btn">
+
+                    <span class="hint-icon">
+                        ?
+                    </span>
+
+                    <span>
+                        Show Hint
+                    </span>
+
+                </button>
+
+                <p id="hint-text"
+                   class="hint-text">
+                </p>
+
+            </div>
+
+
+            <!-- NEXT -->
+            <div class="ai-quiz-actions">
+
+                <div class="quiz-action-info">
+
+                    <span class="action-status-dot"></span>
+
+                    <span>
+                        Select an answer to continue
+                    </span>
+
+                </div>
+
+                <button type="button"
+                        id="next-btn"
+                        class="ai-next-btn"
+                        disabled>
+
+                    <span>
+                        Next Question
+                    </span>
+
+                    <span class="next-arrow">
+                        →
+                    </span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUIZ SYSTEM INFO -->
+        <section class="quiz-system-info">
+
+            <div class="quiz-info-card">
+
+                <div class="quiz-info-icon">
+                    ✓
+                </div>
+
+                <div>
+                    <strong>
+                        Smart Assessment
+                    </strong>
+
+                    <p>
+                        Your answers help Quizera track your
+                        learning performance.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="quiz-info-card">
+
+                <div class="quiz-info-icon">
+                    ⚡
+                </div>
+
+                <div>
+                    <strong>
+                        Stay Focused
+                    </strong>
+
+                    <p>
+                        The quiz is designed to keep you
+                        engaged and challenged.</p>
+                </div>
+
+            </div>
+
+
+            <div class="quiz-info-card">
+
+                <div class="quiz-info-icon">
+                    ◈
+                </div>
+
+                <div>
+                    <strong>
+                        Track Progress
+                    </strong>
+
+                    <p>
+                        Your result can be saved to your
+                        AI Tora learning profile.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+   <!-- QUIZ RESULT SCREEN -->
+<section id="quiz-result-screen" class="quiz-result-screen" style="display: none;">
+
+    <div class="quiz-result-header">
+        <div class="ai-hero-badge">
+            <span class="ai-badge-dot"></span>
+            QUIZ COMPLETED
+        </div>
+
+        <h1 id="result-title">Quiz Completed!</h1>
+
+        <p id="result-message">
+            Your learning journey continues.
+        </p>
+
+        <div class="result-score-display">
+            <span id="final-score">0</span>
+            <span class="result-score-divider">/</span>
+            <span id="total-score">30</span>
+        </div>
+
+        <p id="result-percentage">0% Score</p>
+
+        <div id="result-animation" class="result-animation"></div>
+    </div>
+
+    <div class="quiz-review-section">
+        <h2>Review Your Answers</h2>
+        <p>Check your answers and learn from every question.</p>
+
+        <div id="answer-review-list" class="answer-review-list"></div>
+    </div>
+
+    <div class="quiz-result-actions">
+        <button type="button" id="retry-quiz-btn">
+            Try Again
+        </button>
+
+        <button type="button" id="leaderboard-btn">
+            View Leaderboard
+        </button>
+    </div>
+
+</section>
+
+    <!-- QUESTIONS DATA -->
+    <script id="quiz-data"
+            type="application/json">{{ questions|tojson }}</script>
+
+
+    <div id="quiz-category"
+         data-category="{{ selected_category or 'General' }}">
+    </div>
+
+
+    <!-- QUIZ JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+
+</body>
+</html>

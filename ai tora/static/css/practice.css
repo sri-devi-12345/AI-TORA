@@ -1,0 +1,1173 @@
+/* =========================================================
+   AI TORA — CYBER PRACTICE LAB
+   Scoped to the Practice page only
+========================================================= */
+
+.tora-practice-page {
+    --cyber-bg: #070911;
+    --cyber-panel: #0d1220;
+    --cyber-panel-light: #121a2b;
+    --cyber-border: rgba(124, 109, 255, 0.22);
+    --cyber-violet: #8b5cf6;
+    --cyber-cyan: #48e8ff;
+    --cyber-orange: #ff8a24;
+    --cyber-white: #f5f7ff;
+    --cyber-muted: #9ba7c0;
+
+    background: var(--cyber-bg);
+    color: var(--cyber-white);
+    font-family: "Space Grotesk", sans-serif;
+    overflow-x: hidden;
+}
+
+/* Keep sizing predictable */
+.tora-practice-page *,
+.tora-practice-page *::before,
+.tora-practice-page *::after {
+    box-sizing: border-box;
+}
+
+.tora-practice-page main {
+    position: relative;
+    isolation: isolate;
+}
+
+/* =========================================================
+   CYBER BACKGROUND
+========================================================= */
+
+.tora-practice-page main::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            rgba(94, 108, 255, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(94, 108, 255, 0.035) 1px,
+            transparent 1px
+        );
+
+    background-size: 42px 42px;
+    mask-image: linear-gradient(
+        to bottom,
+        black,
+        rgba(0, 0, 0, 0.45),
+        transparent 85%
+    );
+}
+
+/* =========================================================
+   SECTION LAYOUT
+========================================================= */
+
+.tora-practice-page .section {
+    position: relative;
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+    padding-top: 90px;
+    padding-bottom: 35px;
+}
+
+.tora-practice-page .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 38px;
+}
+
+.tora-practice-page .section-header.center {
+    justify-content: center;
+    text-align: center;
+}
+
+.tora-practice-page .section-header h2 {
+    color: var(--cyber-white);
+    font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.045em;
+    margin: 12px 0;
+}
+
+.tora-practice-page .section-header p {
+    max-width: 650px;
+    color: var(--cyber-muted);
+    line-height: 1.8;
+    margin-top: 10px;
+}
+
+.tora-practice-page .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--cyber-cyan);
+    font-family: "DM Mono", monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.tora-practice-page .section-label::before {
+    content: "";
+    display: inline-block;
+    width: 20px;
+    height: 2px;
+    background: var(--cyber-orange);
+    box-shadow: 0 0 10px rgba(255, 138, 36, 0.5);
+}
+
+/* =========================================================
+   PRACTICE HERO
+========================================================= */
+
+.tora-practice-page .practice-ai-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 105px 24px 95px;
+    background:
+        radial-gradient(
+            ellipse at 78% 45%,
+            rgba(94, 53, 190, 0.2),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 15% 15%,
+            rgba(31, 113, 164, 0.12),
+            transparent 38%
+        ),
+        #080b15;
+    border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.tora-practice-page .practice-ai-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        110deg,
+        transparent 25%,
+        rgba(139, 92, 246, 0.05) 50%,
+        transparent 75%
+    );
+}
+
+.tora-practice-page .ai-hero-container {
+    width: min(1180px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(35px, 6vw, 85px);
+}
+
+.tora-practice-page .ai-hero-content {
+    min-width: 0;
+}
+
+.tora-practice-page .ai-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 15px;
+    border: 1px solid rgba(72, 232, 255, 0.23);
+    border-radius: 5px;
+    background: rgba(72, 232, 255, 0.055);
+    color: var(--cyber-cyan);
+    font-family: "DM Mono", monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+}
+
+.tora-practice-page .ai-status-dot,
+.tora-practice-page .practice-live-dot,
+.tora-practice-page .practice-ready-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--cyber-cyan);
+    box-shadow: 0 0 12px rgba(72, 232, 255, 0.8);
+}
+
+.tora-practice-page .ai-hero-content h1 {
+    margin: 27px 0 22px;
+    color: var(--cyber-white);
+    font-size: clamp(3rem, 6.3vw, 5.5rem);
+    font-weight: 700;
+    line-height: 0.99;
+    letter-spacing: -0.065em;
+}
+
+.tora-practice-page .ai-hero-content h1 span {
+    display: inline-block;
+    color: var(--cyber-violet);
+    text-shadow: 0 0 35px rgba(139, 92, 246, 0.25);
+}
+
+.tora-practice-page .ai-hero-content > p {
+    max-width: 540px;
+    margin: 0;
+    color: var(--cyber-muted);
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+.tora-practice-page .hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.tora-practice-page .btn {
+    min-height: 46px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 19px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.tora-practice-page .btn-primary {
+    color: #080b12;
+    background: var(--cyber-orange);
+    border-color: var(--cyber-orange);
+    box-shadow: 0 0 24px rgba(255, 138, 36, 0.12);
+}
+
+.tora-practice-page .btn-secondary {
+    color: var(--cyber-white);
+    background: rgba(255, 255, 255, 0.025);
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+.tora-practice-page .btn:hover {
+    transform: translateY(-3px);
+}
+
+.tora-practice-page .btn-primary:hover {
+    background: #ffa24e;
+    box-shadow: 0 0 28px rgba(255, 138, 36, 0.28);
+}
+
+.tora-practice-page .btn-secondary:hover {
+    border-color: var(--cyber-cyan);
+    background: rgba(72, 232, 255, 0.06);
+}
+
+/* =========================================================
+   HERO MINI STATS
+========================================================= */
+
+.tora-practice-page .ai-hero-mini-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    margin-top: 42px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.tora-practice-page .ai-hero-mini-stats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 105px;
+    padding: 0 24px;
+    border-right: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.tora-practice-page .ai-hero-mini-stats > div:first-child {
+    padding-left: 0;
+}
+
+.tora-practice-page .ai-hero-mini-stats > div:last-child {
+    border-right: 0;
+}
+
+.tora-practice-page .ai-hero-mini-stats strong {
+    color: var(--cyber-cyan);
+    font-family: "DM Mono", monospace;
+    font-size: 1.45rem;
+}
+
+.tora-practice-page .ai-hero-mini-stats span {
+    color: var(--cyber-muted);
+    font-size: 0.77rem;
+}
+
+/* =========================================================
+   PRACTICE ENGINE VISUAL
+========================================================= */
+
+.tora-practice-page .hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+}
+
+.tora-practice-page .practice-ai-visual {
+    position: relative;
+    width: min(100%, 460px);
+    aspect-ratio: 1 / 1;
+    display: grid;
+    place-items: center;
+}
+
+.tora-practice-page .practice-ring {
+    position: absolute;
+    width: 78%;
+    aspect-ratio: 1;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.tora-practice-page .practice-ring-one {
+    animation: toraPracticeRotate 26s linear infinite;
+    box-shadow:
+        inset 0 0 35px rgba(139, 92, 246, 0.035),
+        0 0 35px rgba(139, 92, 246, 0.035);
+}
+
+.tora-practice-page .practice-ring-two {
+    width: 61%;
+    border-color: rgba(72, 232, 255, 0.25);
+    border-style: dashed;
+    animation: toraPracticeRotateReverse 32s linear infinite;
+}
+
+.tora-practice-page .practice-core {
+    position: relative;
+    z-index: 2;
+    width: 55%;
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 15px;
+    border: 1px solid rgba(139, 92, 246, 0.42);
+    border-radius: 18px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(24, 29, 52, 0.98),
+            rgba(9, 12, 24, 0.98)
+        );
+    box-shadow:
+        0 0 60px rgba(139, 92, 246, 0.14),
+        inset 0 0 30px rgba(139, 92, 246, 0.045);
+    text-align: center;
+}
+
+.tora-practice-page .practice-core-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--cyber-cyan);
+    font-family: "DM Mono", monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+}
+
+.tora-practice-page .practice-core-icon {
+    margin: 20px 0;
+    color: var(--cyber-orange);
+    font-family: "DM Mono", monospace;
+    font-size: clamp(4rem, 7vw, 6rem);
+    line-height: 1;
+    text-shadow: 0 0 30px rgba(255, 138, 36, 0.38);
+}
+
+.tora-practice-page .practice-core-lines {
+    width: 70%;
+    display: grid;
+    gap: 7px;
+}
+
+.tora-practice-page .practice-core-lines span {
+    display: block;
+    height: 3px;
+    border-radius: 5px;
+    background: linear-gradient(
+        90deg,
+        var(--cyber-violet),
+        var(--cyber-cyan)
+    );
+    opacity: 0.7;
+}
+
+.tora-practice-page .practice-core-lines span:nth-child(2) {
+    width: 75%;
+    margin: auto;
+}
+
+.tora-practice-page .practice-core-lines span:nth-child(3) {
+    width: 48%;
+    margin: auto;
+}
+
+.tora-practice-page .practice-core-text {
+    margin-top: 18px;
+    color: var(--cyber-muted);
+    font-family: "DM Mono", monospace;
+    font-size: 0.53rem;
+    letter-spacing: 0.09em;
+}
+
+.tora-practice-page .practice-floating {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 190px;
+    padding: 13px 16px;
+    border: 1px solid rgba(139, 92, 246, 0.27);
+    border-radius: 8px;
+    background: rgba(12, 17, 32, 0.96);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(12px);
+    animation: toraPracticeFloat 5s ease-in-out infinite;
+}
+
+.tora-practice-page .practice-float-one {
+    top: 16%;
+    right: -1%;
+}
+
+.tora-practice-page .practice-float-two {
+    bottom: 17%;
+    left: -2%;
+    animation-delay: -1.5s;
+}
+
+.tora-practice-page .practice-float-three {
+    right: -3%;
+    bottom: 9%;
+    animation-delay: -3s;
+}
+
+.tora-practice-page .practice-mini-icon {
+    display: grid;
+    place-items: center;
+    width: 33px;
+    height: 33px;
+    flex-shrink: 0;
+    border: 1px solid rgba(72, 232, 255, 0.25);
+    border-radius: 7px;
+    background: rgba(72, 232, 255, 0.08);
+    color: var(--cyber-cyan);
+    font-size: 1.1rem;
+}
+
+.tora-practice-page .practice-floating strong {
+    display: block;
+    color: var(--cyber-white);
+    font-size: 0.8rem;
+}
+
+.tora-practice-page .practice-floating small {
+    display: block;
+    margin-top: 3px;
+    color: var(--cyber-muted);
+    font-size: 0.66rem;
+}
+
+@keyframes toraPracticeRotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes toraPracticeRotateReverse {
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+@keyframes toraPracticeFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* =========================================================
+   TOPIC COUNT BADGE
+========================================================= */
+
+.tora-practice-page .badge-primary {
+    flex-shrink: 0;
+    padding: 11px 15px;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    border-radius: 5px;
+    background: rgba(139, 92, 246, 0.08);
+    color: var(--cyber-cyan);
+    font-family: "DM Mono", monospace;
+    font-size: 0.78rem;
+}
+
+/* =========================================================
+   PRACTICE TOPIC GRID
+========================================================= */
+
+.tora-practice-page .ai-practice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.tora-practice-page .ai-practice-card {
+    position: relative;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    overflow: hidden;
+    border: 1px solid var(--cyber-border);
+    border-radius: 10px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(17, 23, 40, 0.97),
+            rgba(10, 13, 24, 0.98)
+        );
+    color: var(--cyber-white);
+    text-decoration: none;
+    transition:
+        transform 0.28s ease,
+        border-color 0.28s ease,
+        box-shadow 0.28s ease;
+}
+
+.tora-practice-page .ai-practice-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        var(--cyber-orange),
+        var(--cyber-cyan)
+    );
+    transition: width 0.35s ease;
+}
+
+.tora-practice-page .ai-practice-card::after {
+    content: "";
+    position: absolute;
+    top: -70px;
+    right: -70px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: rgba(139, 92, 246, 0.055);
+    filter: blur(20px);
+    pointer-events: none;
+}
+
+.tora-practice-page .ai-practice-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(72, 232, 255, 0.52);
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.22),
+        0 0 28px rgba(139, 92, 246, 0.09);
+}
+
+.tora-practice-page .ai-practice-card:hover::before {
+    width: 100%;
+}
+
+.tora-practice-page .ai-practice-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.tora-practice-page .ai-practice-icon {
+    display: grid;
+    place-items: center;
+    min-width: 53px;
+    height: 53px;
+    padding: 6px;
+    border: 1px solid rgba(139, 92, 246, 0.4);
+    border-radius: 9px;
+    background: rgba(139, 92, 246, 0.11);
+    color: var(--cyber-cyan);
+    font-family: "DM Mono", monospace;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.tora-practice-page .ai-practice-card:hover .ai-practice-icon {
+    border-color: rgba(72, 232, 255, 0.55);
+    background: rgba(72, 232, 255, 0.1);
+    color: var(--cyber-white);
+}
+
+.tora-practice-page .ai-practice-arrow {
+    color: var(--cyber-muted);
+    font-size: 1.35rem;
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.tora-practice-page .ai-practice-card:hover .ai-practice-arrow {
+    transform: translate(3px, -3px);
+    color: var(--cyber-orange);
+}
+
+.tora-practice-page .ai-practice-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    color: var(--cyber-muted);
+    font-family: "DM Mono", monospace;
+    font-size: 0.63rem;
+    letter-spacing: 0.08em;
+}
+
+.tora-practice-page .practice-ready-dot {
+    width: 6px;
+    height: 6px;
+    background: #60e6b2;
+    box-shadow: 0 0 10px rgba(96, 230, 178, 0.5);
+}
+
+.tora-practice-page .ai-practice-card h3 {
+    margin: 14px 0 9px;
+    color: var(--cyber-white);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+}
+
+.tora-practice-page .ai-practice-card p {
+    flex: 1;
+    margin: 0;
+    color: var(--cyber-muted);
+    font-size: 0.88rem;
+    line-height: 1.75;
+}
+
+.tora-practice-page .ai-practice-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--cyber-muted);
+    font-family: "DM Mono", monospace;
+    font-size: 0.7rem;
+}
+
+.tora-practice-page .ai-practice-footer span:last-child {
+    color: var(--cyber-orange);
+    transition: color 0.2s ease;
+}
+
+.tora-practice-page .ai-practice-card:hover .ai-practice-footer span:last-child {
+    color: var(--cyber-cyan);
+}
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.tora-practice-page .empty-state {
+    grid-column: 1 / -1;
+    padding: 60px 25px;
+    border: 1px dashed rgba(139, 92, 246, 0.35);
+    border-radius: 10px;
+    background: rgba(139, 92, 246, 0.035);
+    text-align: center;
+}
+
+.tora-practice-page .empty-state-icon {
+    margin-bottom: 15px;
+    font-size: 2.5rem;
+}
+
+.tora-practice-page .empty-state h2 {
+    color: var(--cyber-white);
+}
+
+.tora-practice-page .empty-state p {
+    margin: 12px 0 24px;
+    color: var(--cyber-muted);
+}
+
+/* =========================================================
+   FOUR-STEP PRACTICE FLOW
+========================================================= */
+
+.tora-practice-page .ai-practice-flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.tora-practice-page .ai-practice-flow-card {
+    position: relative;
+    min-width: 0;
+    padding: 27px 22px;
+    overflow: hidden;
+    border: 1px solid var(--cyber-border);
+    border-radius: 9px;
+    background: var(--cyber-panel);
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.tora-practice-page .ai-practice-flow-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(139, 92, 246, 0.6);
+}
+
+.tora-practice-page .practice-flow-number {
+    position: absolute;
+    top: 15px;
+    right: 17px;
+    color: rgba(139, 92, 246, 0.24);
+    font-family: "DM Mono", monospace;
+    font-size: 1.8rem;
+    font-weight: 500;
+}
+
+.tora-practice-page .practice-flow-icon {
+    display: grid;
+    place-items: center;
+    width: 47px;
+    height: 47px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(72, 232, 255, 0.28);
+    border-radius: 8px;
+    background: rgba(72, 232, 255, 0.06);
+    color: var(--cyber-cyan);
+    font-size: 1.35rem;
+}
+
+.tora-practice-page .practice-flow-label {
+    color: var(--cyber-orange);
+    font-family: "DM Mono", monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+}
+
+.tora-practice-page .ai-practice-flow-card h3 {
+    margin: 10px 0;
+    color: var(--cyber-white);
+    font-size: 1.15rem;
+}
+
+.tora-practice-page .ai-practice-flow-card p {
+    margin: 0;
+    color: var(--cyber-muted);
+    font-size: 0.84rem;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   SMART PRACTICE TIP
+========================================================= */
+
+.tora-practice-page .ai-practice-tip {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 32px;
+    overflow: hidden;
+    border: 1px solid rgba(72, 232, 255, 0.23);
+    border-radius: 10px;
+    background:
+        linear-gradient(
+            110deg,
+            rgba(72, 232, 255, 0.045),
+            rgba(139, 92, 246, 0.08),
+            rgba(13, 18, 32, 0.95)
+        );
+}
+
+.tora-practice-page .ai-practice-tip-icon {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+    border: 1px solid rgba(72, 232, 255, 0.38);
+    border-radius: 13px;
+    background: rgba(72, 232, 255, 0.07);
+    color: var(--cyber-cyan);
+    font-family: "DM Mono", monospace;
+    font-size: 1.45rem;
+    box-shadow: 0 0 30px rgba(72, 232, 255, 0.06);
+}
+
+.tora-practice-page .ai-practice-tip-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.tora-practice-page .ai-practice-tip h2 {
+    margin: 10px 0;
+    color: var(--cyber-white);
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    letter-spacing: -0.04em;
+}
+
+.tora-practice-page .ai-practice-tip p {
+    margin: 0;
+    color: var(--cyber-muted);
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   FINAL CALL TO ACTION
+========================================================= */
+
+.tora-practice-page .ai-final-cta {
+    position: relative;
+    isolation: isolate;
+    padding: clamp(35px, 6vw, 75px);
+    overflow: hidden;
+    border: 1px solid rgba(139, 92, 246, 0.32);
+    border-radius: 12px;
+    background:
+        linear-gradient(
+            125deg,
+            rgba(19, 20, 43, 0.98),
+            rgba(10, 13, 25, 0.98)
+        );
+}
+
+.tora-practice-page .ai-cta-glow {
+    position: absolute;
+    z-index: -1;
+    top: -140px;
+    right: -80px;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: rgba(139, 92, 246, 0.16);
+    filter: blur(75px);
+    pointer-events: none;
+}
+
+.tora-practice-page .ai-cta-content {
+    position: relative;
+    max-width: 720px;
+}
+
+.tora-practice-page .ai-final-cta h2 {
+    margin: 18px 0;
+    color: var(--cyber-white);
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.055em;
+}
+
+.tora-practice-page .ai-final-cta p {
+    max-width: 560px;
+    color: var(--cyber-muted);
+    line-height: 1.85;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.tora-practice-page footer {
+    margin-top: 100px;
+    padding: 48px 24px 25px;
+    border-top: 1px solid rgba(139, 92, 246, 0.2);
+    background: #05070d;
+    text-align: center;
+}
+
+.tora-practice-page .footer-logo {
+    color: var(--cyber-white);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+.tora-practice-page .footer-logo span {
+    color: var(--cyber-orange);
+}
+
+.tora-practice-page .footer-text {
+    color: var(--cyber-muted);
+    font-size: 0.82rem;
+    line-height: 1.8;
+}
+
+.tora-practice-page .footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin: 23px 0;
+}
+
+.tora-practice-page .footer-links a {
+    color: var(--cyber-muted);
+    font-size: 0.82rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.tora-practice-page .footer-links a:hover {
+    color: var(--cyber-orange);
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+.tora-practice-page a:focus-visible,
+.tora-practice-page button:focus-visible {
+    outline: 2px solid var(--cyber-cyan);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tora-practice-page .practice-ring,
+    .tora-practice-page .practice-floating {
+        animation: none;
+    }
+
+    .tora-practice-page *,
+    .tora-practice-page *::before,
+    .tora-practice-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+    .tora-practice-page .ai-hero-container {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+        gap: 25px;
+    }
+
+    .tora-practice-page .ai-practice-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tora-practice-page .ai-practice-flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tora-practice-page .practice-floating {
+        max-width: 165px;
+        padding: 10px;
+    }
+
+    .tora-practice-page .practice-core {
+        min-height: 210px;
+    }
+
+    .tora-practice-page .ai-practice-tip {
+        flex-wrap: wrap;
+    }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+    .tora-practice-page .section {
+        width: calc(100% - 32px);
+        padding-top: 65px;
+        padding-bottom: 25px;
+    }
+
+    .tora-practice-page .practice-ai-hero {
+        padding: 65px 20px;
+    }
+
+    .tora-practice-page .ai-hero-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    .tora-practice-page .ai-hero-content h1 {
+        font-size: clamp(2.8rem, 12vw, 4.3rem);
+    }
+
+    .tora-practice-page .ai-hero-content > p {
+        font-size: 0.93rem;
+    }
+
+    .tora-practice-page .ai-hero-mini-stats {
+        justify-content: space-between;
+        gap: 14px 0;
+    }
+
+    .tora-practice-page .ai-hero-mini-stats > div {
+        min-width: 0;
+        padding: 0 12px;
+    }
+
+    .tora-practice-page .ai-hero-mini-stats > div:first-child {
+        padding-left: 0;
+    }
+
+    .tora-practice-page .ai-hero-mini-stats strong {
+        font-size: 1.2rem;
+    }
+
+    .tora-practice-page .hero-visual {
+        margin-top: 5px;
+    }
+
+    .tora-practice-page .practice-ai-visual {
+        width: min(100%, 370px);
+    }
+
+    .tora-practice-page .practice-core {
+        width: 57%;
+        min-height: 185px;
+        padding: 15px 8px;
+    }
+
+    .tora-practice-page .practice-core-icon {
+        margin: 13px 0;
+        font-size: 4rem;
+    }
+
+    .tora-practice-page .practice-float-one {
+        right: 0;
+    }
+
+    .tora-practice-page .practice-float-two {
+        left: 0;
+    }
+
+    .tora-practice-page .practice-float-three {
+        right: 0;
+        bottom: 5%;
+    }
+
+    .tora-practice-page .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .tora-practice-page .ai-practice-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tora-practice-page .ai-practice-flow {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tora-practice-page .ai-practice-tip {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 24px;
+    }
+
+    .tora-practice-page .ai-practice-tip-icon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .tora-practice-page .ai-final-cta {
+        padding: 30px 23px;
+    }
+
+    .tora-practice-page .footer-links {
+        gap: 15px 20px;
+    }
+}
+
+/* =========================================================
+   SMALL PHONES
+========================================================= */
+
+@media (max-width: 380px) {
+    .tora-practice-page .section {
+        width: calc(100% - 24px);
+    }
+
+    .tora-practice-page .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .tora-practice-page .hero-actions .btn {
+        width: 100%;
+    }
+
+    .tora-practice-page .practice-floating {
+        gap: 7px;
+        max-width: 145px;
+        padding: 8px;
+    }
+
+    .tora-practice-page .practice-floating small {
+        font-size: 0.6rem;
+    }
+
+    .tora-practice-page .ai-practice-card {
+        padding: 20px;
+    }
+}

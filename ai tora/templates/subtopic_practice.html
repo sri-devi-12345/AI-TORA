@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ category }} | AI Tora Practice</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/quiz.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/navbar.css') }}">
+     <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/subtopic-practice-cyber.css') }}">   
+
+    <style>
+        .subtopic-practice-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .subtopic-practice-header {
+            margin-bottom: 30px;
+        }
+
+        .subtopic-question {
+            background: white;
+            border: 1px solid #e9e2f7;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 22px;
+        }
+
+        .subtopic-question h3 {
+            margin-bottom: 18px;
+            color: #30234b;
+        }
+
+        .subtopic-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px;
+            margin: 9px 0;
+            border: 1px solid #e9e2f7;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .subtopic-option:hover {
+            background: #f6f2ff;
+            border-color: #a78bfa;
+        }
+
+        .subtopic-option input {
+            accent-color: #7652d8;
+        }
+
+        .subtopic-submit {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: #7652d8;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .subtopic-submit:hover {
+            background: #6240bd;
+        }
+    </style>
+</head>
+
+<body class="quiz-page">
+
+<main class="subtopic-practice-container">
+
+    <header class="subtopic-practice-header">
+
+        <a href="{{ url_for('learn_topic', topic_id=topic.id) }}">
+            ← Back to Learning
+        </a>
+
+        <h1>{{ category }} Practice</h1>
+
+        <p>
+            Answer every question correctly to unlock your next subtopic.
+        </p>
+
+        <p>
+            Total Questions: {{ questions|length }}
+        </p>
+
+    </header>
+
+    {% if questions %}
+
+    <form id="subtopic-practice-form">
+
+        {% for question in questions %}
+
+        <section class="subtopic-question"
+                 data-question-id="{{ question.id }}">
+
+            <h3>
+                {{ loop.index }}. {{ question.question }}
+            </h3>
+
+            {% for number in range(1, 5) %}
+
+            <label class="subtopic-option">
+
+                <input
+                    type="radio"
+                    name="question_{{ question.id }}"
+                    value="{{ number }}"
+                >
+
+                <span>
+                    {{ question['option' ~ number] }}
+                </span>
+
+            </label>
+
+            {% endfor %}
+
+            {% if question.hint %}
+
+            <details>
+                <summary>Show Hint</summary>
+                <p>{{ question.hint }}</p>
+            </details>
+
+            {% endif %}
+
+        </section>
+
+        {% endfor %}
+
+        <button type="submit" class="subtopic-submit">
+            Submit Practice
+        </button>
+
+    </form>
+
+    {% else %}
+
+    <p>No questions are available for this subtopic yet.</p>
+
+    {% endif %}
+
+</main>
+
+{% if questions %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("subtopic-practice-form");
+
+    function showPracticeModal(title, message, type = "info", onClose = null) {
+        const oldModal = document.querySelector(".practice-modal-overlay");
+        if (oldModal) oldModal.remove();
+
+        const overlay = document.createElement("div");
+        overlay.className = "practice-modal-overlay";
+
+        const modal = document.createElement("div");
+        modal.className = `practice-modal ${type}`;
+
+        const heading = document.createElement("h2");
+        heading.textContent = title;
+
+        const description = document.createElement("p");
+        description.textContent = message;
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = "Continue";
+
+        button.addEventListener("click", function () {
+            overlay.remove();
+            if (onClose) onClose();
+        });
+
+        modal.append(heading, description, button);
+        overlay.appendChild(modal);
+        document.body.appendChild(overlay);
+
+        button.focus();
+    }
+
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const answers = [];
+        const questionCards = document.querySelectorAll(
+            ".subtopic-question[data-question-id]"
+        );
+
+        for (const card of questionCards) {
+            const questionId = card.dataset.questionId;
+            const selected = card.querySelector(
+                'input[type="radio"]:checked'
+            );
+
+            if (!selected) {
+                showPracticeModal(
+                    "Questions Incomplete",
+                    "Please select an answer for every question."
+                );
+                card.scrollIntoView({ behavior: "smooth", block: "center" });
+                return;
+            }
+
+            answers.push({
+                question_id: questionId,
+                answer: selected.value
+            });
+        }
+
+        const submitButton = form.querySelector(".subtopic-submit");
+        submitButton.disabled = true;
+        submitButton.textContent = "Checking Answers...";
+
+        try {
+            const response = await fetch("{{ complete_url }}", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    topic_id: {{ topic.id }},
+                    subtopic_index: {{ subtopic_index }},
+                    answers: answers
+                })
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                showPracticeModal(
+                    "Subtopic Completed!",
+                    "Excellent work! Your next subtopic is now unlocked.",
+                    "success",
+                    function () {
+                        window.location.href = result.redirect_url ||
+                            "{{ url_for('learn_topic', topic_id=topic.id) }}";
+                    }
+                );
+            } else {
+                showPracticeModal(
+                    "Not Quite There!",
+                    result.message || "Some answers need correction. Try again!"
+                );
+            }
+        } catch (error) {
+            console.error("Practice submission error:", error);
+
+            showPracticeModal(
+                "Connection Error",
+                "Something went wrong. Please try submitting again."
+            );
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit Practice";
+        }
+    });
+});
+</script>
+
+{% endif %}
+
+</body>
+</html>
